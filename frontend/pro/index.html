@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Cases | UNIMED AI</title>
+  <meta name="description" content="Cases">
+  <meta name="theme-color" content="#0e2a47">
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="preload" href="/assets/fonts/atkinson-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/atkinson-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/main.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div id="app-shell">
+    <main class="main" id="main">
+
+  <div class="main-head"><h1>Shared screenings</h1><p class="muted">Screenings patients have asked a professional to review.</p></div>
+  <div id="pro-status"></div>
+  <div class="tabs" role="tablist">
+    <button role="tab" aria-selected="true" data-scope="mine">Assigned to me</button>
+    <button role="tab" aria-selected="false" data-scope="pool">Waiting for anyone</button>
+    <button role="tab" aria-selected="false" data-scope="done">Reviewed</button>
+  </div>
+  <section class="panel"><ul class="list" id="cases"><li class="loading">Loading...</li></ul></section>
+
+    </main>
+  </div>
+  <script type="module" src="/assets/js/pages/pro-cases.js"></script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Reset your password | UNIMED AI</title>
+  <meta name="description" content="Reset your password for UNIMED AI">
+  <meta name="theme-color" content="#0e2a47">
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="preload" href="/assets/fonts/atkinson-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/atkinson-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/main.css">
+</head>
+<body>
+  <div class="auth">
+    <aside class="auth-side">
+      <a class="brand" href="/"><span><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9 3h17a3 3 0 0 1 3 3v20a3 3 0 0 1-3 3H9l-6-6V9z" fill="#ffffff"/><circle cx="8.5" cy="16" r="2" fill="#0e2a47"/><path d="M19 10v12M13 16h12" stroke="#0e2a47" stroke-width="3" stroke-linecap="round"/></svg></span>UNIMED AI</a>
+      <div>
+        <blockquote>It happens.</blockquote>
+        <p>We'll email you a link to choose a new password.</p>
+      </div>
+      <p class="small">In an emergency, call <a href="tel:112" style="color:#fff">112</a>.</p>
+    </aside>
+    <main class="auth-main" id="main">
+      <div class="auth-form">
+
+    <h1>Reset your password</h1>
+    <p class="muted">Enter the email you signed up with and we'll send you a reset link.</p>
+    <form id="forgot-form" novalidate>
+      <div class="form-error" role="alert" tabindex="-1" hidden></div>
+      <div class="field"><label for="email">Email</label><input class="input" id="email" name="email" type="email" autocomplete="email" required></div>
+      <p style="margin-top:1.5rem"><button class="btn btn-block" type="submit">Send reset link</button></p>
+      <p><a href="/login/">Back to sign in</a></p>
+    </form>
+
+      </div>
+    </main>
+  </div>
+  <script type="module" src="/assets/js/pages/forgot.js"></script>
+</body>
+</html>

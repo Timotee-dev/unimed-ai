@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Administration | UNIMED AI</title>
+  <meta name="description" content="Administration">
+  <meta name="theme-color" content="#0e2a47">
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="preload" href="/assets/fonts/atkinson-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/atkinson-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/main.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div id="app-shell">
+    <main class="main" id="main">
+
+  <div class="main-head"><h1>Administration</h1><p class="muted">Platform activity and management. Medical details are not shown here.</p></div>
+  <div class="tabs" role="tablist" id="admin-tabs">
+    <button role="tab" aria-selected="true" data-tab="overview">Overview</button>
+    <button role="tab" aria-selected="false" data-tab="verifications">Verifications</button>
+    <button role="tab" aria-selected="false" data-tab="users">Users</button>
+    <button role="tab" aria-selected="false" data-tab="screenings">Screenings</button>
+    <button role="tab" aria-selected="false" data-tab="models">AI models</button>
+    <button role="tab" aria-selected="false" data-tab="rules">Warning-sign rules</button>
+    <button role="tab" aria-selected="false" data-tab="questions">Questions</button>
+    <button role="tab" aria-selected="false" data-tab="reports">Reports</button>
+    <button role="tab" aria-selected="false" data-tab="messages">Messages</button>
+    <button role="tab" aria-selected="false" data-tab="audit">Audit log</button>
+  </div>
+  <div id="admin-panel"><p class="loading">Loading...</p></div>
+
+    </main>
+  </div>
+  <script type="module" src="/assets/js/pages/admin.js"></script>
+</body>
+</html>

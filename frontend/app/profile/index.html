@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Profile | UNIMED AI</title>
+  <meta name="description" content="Profile">
+  <meta name="theme-color" content="#0e2a47">
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="preload" href="/assets/fonts/atkinson-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/atkinson-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/main.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div id="app-shell">
+    <main class="main" id="main">
+
+  <div class="main-head"><h1>Your profile</h1><p class="muted">Health details are optional. They make your screening more accurate and are encrypted.</p></div>
+  <form id="profile-form" class="panel" novalidate>
+    <div class="form-error" role="alert" tabindex="-1" hidden></div>
+    <h2>Personal details</h2>
+    <div class="grid-2">
+      <div class="field"><label for="first_name">First name</label><input class="input" id="first_name" name="first_name" autocomplete="given-name"></div>
+      <div class="field" style="margin-top:0"><label for="last_name">Last name</label><input class="input" id="last_name" name="last_name" autocomplete="family-name"></div>
+      <div class="field" style="margin-top:0"><label for="phone">Phone</label><input class="input" id="phone" name="phone" type="tel" autocomplete="tel"></div>
+      <div class="field" style="margin-top:0"><label for="matric_or_staff_number">Matric or staff number</label><input class="input" id="matric_or_staff_number" name="matric_or_staff_number"></div>
+    </div>
+    <h2 style="margin-top:2rem">Health details</h2>
+    <div class="grid-2">
+      <div class="field"><label for="date_of_birth">Date of birth</label><input class="input" id="date_of_birth" name="date_of_birth" type="date"></div>
+      <div class="field" style="margin-top:0"><label for="sex">Sex</label><select class="input" id="sex" name="sex"><option value="">Prefer not to say</option><option value="female">Female</option><option value="male">Male</option></select></div>
+      <div class="field" style="margin-top:0"><label for="genotype">Genotype</label><select class="input" id="genotype" name="genotype"><option value="">Not set</option><option>AA</option><option>AS</option><option>AC</option><option>SS</option><option>SC</option><option value="unknown">I don't know</option></select></div>
+      <div class="field" style="margin-top:0"><label for="blood_group">Blood group</label><select class="input" id="blood_group" name="blood_group"><option value="">Not set</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option><option value="unknown">I don't know</option></select></div>
+    </div>
+    <div class="field"><label for="allergies">Allergies</label><textarea class="input" id="allergies" name="allergies" placeholder="e.g. penicillin, groundnuts" style="min-height:70px"></textarea></div>
+    <div class="field"><label for="chronic_conditions">Long-term conditions</label><textarea class="input" id="chronic_conditions" name="chronic_conditions" placeholder="e.g. asthma, sickle cell disease" style="min-height:70px"></textarea></div>
+    <div class="field"><label for="current_medications">Medicines you take regularly</label><textarea class="input" id="current_medications" name="current_medications" style="min-height:70px"></textarea></div>
+    <h2 style="margin-top:2rem">Emergency contact</h2>
+    <div class="grid-2">
+      <div class="field"><label for="emergency_contact_name">Name</label><input class="input" id="emergency_contact_name" name="emergency_contact_name"></div>
+      <div class="field" style="margin-top:0"><label for="emergency_contact_phone">Phone</label><input class="input" id="emergency_contact_phone" name="emergency_contact_phone" type="tel"></div>
+    </div>
+    <p style="margin-top:1.5rem"><button class="btn" type="submit">Save profile</button></p>
+  </form>
+
+  <section class="panel" style="margin-top:1.5rem" id="consents-panel">
+    <h2>Your consents</h2>
+    <p class="muted">A record of what you've agreed to. You can withdraw any sharing consent here.</p>
+    <ul class="list" id="consents"></ul>
+  </section>
+
+  <form class="panel" style="margin-top:1.5rem" id="password-form" novalidate>
+    <div class="form-error" role="alert" tabindex="-1" hidden></div>
+    <h2>Change password</h2>
+    <div class="grid-2">
+      <div class="field"><label for="current_password">Current password</label><input class="input" id="current_password" name="current_password" type="password" autocomplete="current-password"></div>
+      <div class="field" style="margin-top:0"><label for="new_password">New password</label><input class="input" id="new_password" name="new_password" type="password" autocomplete="new-password"></div>
+    </div>
+    <p style="margin-top:1.25rem"><button class="btn btn-quiet" type="submit">Change password</button></p>
+  </form>
+
+  <section class="panel" style="margin-top:1.5rem" id="pro-panel">
+    <h2>Are you a health professional?</h2>
+    <div id="pro-body"></div>
+  </section>
+
+  <section class="panel" style="margin-top:1.5rem;border-color:var(--t-emergency)" id="delete">
+    <h2>Delete account</h2>
+    <p class="muted">This permanently deletes your account, health profile, screenings, results and referrals. It can't be undone.</p>
+    <button class="btn btn-danger" type="button" id="delete-btn">Delete my account</button>
+  </section>
+
+    </main>
+  </div>
+  <script type="module" src="/assets/js/pages/profile.js"></script>
+</body>
+</html>

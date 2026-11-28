@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Home | UNIMED AI</title>
+  <meta name="description" content="Home">
+  <meta name="theme-color" content="#0e2a47">
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="preload" href="/assets/fonts/atkinson-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/atkinson-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/main.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div id="app-shell">
+    <main class="main" id="main">
+
+  <div class="main-head">
+    <h1 id="greeting">Hello</h1>
+    <p class="muted" id="greeting-sub">How are you feeling today?</p>
+  </div>
+  <div id="verify-banner"></div>
+  <section class="start">
+    <div><h2>Not feeling well?</h2><p>Describe your symptoms and get your next steps in about two minutes.</p></div>
+    <a class="btn" href="/app/screening/new/">Start a screening</a>
+  </section>
+  <div class="dash">
+    <section class="panel">
+      <div class="row-between"><h2 style="margin:0">Recent screenings</h2><a href="/app/history/">See all</a></div>
+      <ul class="list" id="recent" style="margin-top:.75rem"><li class="loading">Loading...</li></ul>
+    </section>
+    <div class="stack" style="--gap:1.5rem">
+      <section class="panel" id="profile-card">
+        <h2>Your health profile</h2>
+        <div class="progress" aria-hidden="true"><span id="profile-bar" style="width:0"></span></div>
+        <p class="muted" id="profile-text" style="margin-top:.75rem"></p>
+        <a class="btn btn-quiet btn-small" href="/app/profile/">Update profile</a>
+      </section>
+      <section class="panel panel-mist">
+        <h2>Health tips</h2>
+        <ul class="list" id="tips"></ul>
+      </section>
+      <section class="notice notice-warn">
+        <span class="notice-icon" data-icon="alert"></span>
+        <div><p><strong>This is a screening, not a diagnosis.</strong> If you feel very unwell, call <a href="tel:112">112</a> or go to the nearest hospital. Don't wait for an app.</p></div>
+      </section>
+    </div>
+  </div>
+
+    </main>
+  </div>
+  <script type="module" src="/assets/js/pages/dashboard.js"></script>
+</body>
+</html>

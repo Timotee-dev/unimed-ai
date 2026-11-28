@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Health and safety | UNIMED AI</title>
+  <meta name="description" content="The limits of UNIMED AI screening, emergency numbers, and the conditions it can recognise.">
+  <meta name="theme-color" content="#0e2a47">
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="preload" href="/assets/fonts/atkinson-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/atkinson-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/main.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header id="site-header"></header>
+  <main id="main">
+
+<div class="wrap page-head">
+  <h1>What UNIMED AI can and can't do</h1>
+  <p class="lede">A screening tool is only safe if you know its limits. Please read this before you rely on a result.</p>
+</div>
+<div class="wrap" style="padding-bottom:4rem">
+  <div class="emergency-screen" style="margin-bottom:2.5rem">
+    <h2 style="color:#fff;font-size:var(--step-3)">Don't use this app in an emergency</h2>
+    <p>If someone is struggling to breathe, unconscious, having a seizure, bleeding heavily or has severe chest pain, call for help now.</p>
+    <div class="row"><a class="btn" href="tel:112">Call 112</a></div>
+  </div>
+  <div class="split">
+    <div class="prose">
+      <h2 style="margin-top:0">Limits you should know</h2>
+      <ul>
+        <li><strong>It is not a diagnosis.</strong> Only a health worker who examines and tests you can diagnose you.</li>
+        <li><strong>It only knows what you tell it.</strong> It can't check your temperature, look at your throat or test your blood.</li>
+        <li><strong>It recognises a fixed list of conditions</strong>, shown on this page. Anything else will usually come back as "not enough information".</li>
+        <li><strong>It hasn't been clinically validated yet.</strong> It is tested on written case descriptions, not on real patient records.</li>
+        <li><strong>It isn't designed for children under 16</strong>, whose symptoms and danger signs differ.</li>
+      </ul>
+      <h2>Go to a health worker if</h2>
+      <ul>
+        <li>You feel worse, whatever the screening said</li>
+        <li>Symptoms last longer than the result says they should</li>
+        <li>You're pregnant, have sickle cell disease, diabetes, HIV or another long-term condition and feel unwell</li>
+        <li>You just feel something is wrong. Trust that.</li>
+      </ul>
+    </div>
+    <div>
+      <h2 style="font-size:var(--step-2)">Conditions it can recognise</h2>
+      <p class="muted">Loaded from the live system.</p>
+      <ul class="list" id="condition-list"><li class="loading">Loading...</li></ul>
+    </div>
+  </div>
+</div>
+
+  </main>
+  <footer id="site-footer"></footer>
+  <script type="module" src="/assets/js/pages/safety.js"></script>
+</body>
+</html>

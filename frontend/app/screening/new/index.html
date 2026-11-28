@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>New screening | UNIMED AI</title>
+  <meta name="description" content="New screening">
+  <meta name="theme-color" content="#0e2a47">
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="preload" href="/assets/fonts/atkinson-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/atkinson-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/main.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div id="app-shell">
+    <main class="main" id="main">
+
+  <ol class="stepper" aria-label="Screening progress">
+    <li aria-current="step">Your symptoms</li><li>A few questions</li><li>Your result</li>
+  </ol>
+  <div class="main-head">
+    <h1>What's bothering you?</h1>
+    <p class="muted">Describe it in your own words, pick from the list, or both.</p>
+  </div>
+  <form id="screening-form" novalidate>
+    <div class="form-error" role="alert" tabindex="-1" hidden></div>
+    <section class="panel">
+      <div class="field">
+        <label for="description">In your own words</label>
+        <textarea class="input" id="description" name="description" maxlength="1000" placeholder="e.g. I've had a headache and fever since yesterday, and my body is weak"></textarea>
+        <div id="recognised" aria-live="polite" class="chips" style="margin-top:.5rem"></div>
+      </div>
+    </section>
+
+    <section class="panel" style="margin-top:1.25rem">
+      <h2>Or choose your symptoms</h2>
+      <div class="field picker-search">
+        <label for="symptom-search" class="sr-only">Search symptoms</label>
+        <input class="input" id="symptom-search" type="search" placeholder="Search, e.g. stomach pain, catarrh, swollen feet" autocomplete="off">
+      </div>
+      <div id="picker" class="picker-results"><p class="loading">Loading symptoms...</p></div>
+    </section>
+
+    <section class="panel" style="margin-top:1.25rem">
+      <fieldset class="fieldset">
+        <legend>How long have you had these symptoms?</legend>
+        <div class="choices" id="duration">
+          <label class="choice"><input type="radio" name="duration" value="less_than_day" required><span>Less than a day</span></label>
+          <label class="choice"><input type="radio" name="duration" value="1_3_days"><span>1 to 3 days</span></label>
+          <label class="choice"><input type="radio" name="duration" value="4_7_days"><span>4 to 7 days</span></label>
+          <label class="choice"><input type="radio" name="duration" value="more_than_week"><span>More than a week</span></label>
+        </div>
+      </fieldset>
+      <fieldset class="fieldset" style="margin-top:1.5rem">
+        <legend>How bad do you feel right now?</legend>
+        <div class="choices">
+          <label class="choice"><input type="radio" name="severity" value="mild" required><span><b>Mild</b>I can carry on as normal</span></label>
+          <label class="choice"><input type="radio" name="severity" value="moderate"><span><b>Moderate</b>It's affecting my day</span></label>
+          <label class="choice"><input type="radio" name="severity" value="severe"><span><b>Severe</b>I can barely function</span></label>
+        </div>
+      </fieldset>
+      <details class="more" id="more">
+        <summary>Add temperature or pregnancy details</summary>
+        <div class="grid-2" style="margin-top:1rem">
+          <div class="field"><label for="temperature_c">Temperature, if you measured it (&deg;C)</label><input class="input" id="temperature_c" name="temperature_c" type="number" inputmode="decimal" step="0.1" min="34" max="43" placeholder="e.g. 38.4"></div>
+          <fieldset class="fieldset" id="pregnancy-field">
+            <legend>Could you be pregnant?</legend>
+            <div class="answer-set">
+              <label><input type="radio" name="is_pregnant" value="yes"><span>Yes</span></label>
+              <label><input type="radio" name="is_pregnant" value="no"><span>No</span></label>
+              <label><input type="radio" name="is_pregnant" value="unsure"><span>Not sure</span></label>
+            </div>
+          </fieldset>
+        </div>
+      </details>
+    </section>
+
+    <div class="selected-bar">
+      <div class="row-between">
+        <div id="selected-summary" class="muted">No symptoms added yet</div>
+        <button class="btn" type="submit" id="start-btn">Continue</button>
+      </div>
+    </div>
+  </form>
+
+    </main>
+  </div>
+  <script type="module" src="/assets/js/pages/screening-new.js"></script>
+</body>
+</html>

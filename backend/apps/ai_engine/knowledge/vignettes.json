@@ -1,0 +1,862 @@
+{
+ "_comment": "Hand-written test cases, kept separate from the training data. Each should be reviewed by a clinician.",
+ "conditions": [
+  {
+   "id": "V01",
+   "expected": "malaria",
+   "present": [
+    "fever",
+    "chills",
+    "headache",
+    "body_aches"
+   ],
+   "absent": [
+    "cough",
+    "diarrhoea"
+   ],
+   "duration": "1_3_days",
+   "severity": "moderate"
+  },
+  {
+   "id": "V02",
+   "expected": "malaria",
+   "present": [
+    "fever",
+    "sweating",
+    "fatigue",
+    "loss_of_appetite",
+    "headache"
+   ],
+   "absent": [
+    "runny_nose"
+   ],
+   "duration": "1_3_days",
+   "severity": "moderate"
+  },
+  {
+   "id": "V03",
+   "expected": "malaria",
+   "present": [
+    "fever",
+    "chills",
+    "vomiting",
+    "headache"
+   ],
+   "absent": [
+    "abdominal_pain",
+    "diarrhoea"
+   ],
+   "duration": "less_than_day",
+   "severity": "severe"
+  },
+  {
+   "id": "V04",
+   "expected": "typhoid",
+   "present": [
+    "fever",
+    "abdominal_pain",
+    "fatigue",
+    "loss_of_appetite",
+    "constipation"
+   ],
+   "absent": [
+    "chills"
+   ],
+   "duration": "more_than_week",
+   "severity": "moderate"
+  },
+  {
+   "id": "V05",
+   "expected": "typhoid",
+   "present": [
+    "fever",
+    "headache",
+    "abdominal_pain",
+    "fatigue"
+   ],
+   "absent": [
+    "chills",
+    "sweating",
+    "runny_nose"
+   ],
+   "duration": "more_than_week",
+   "severity": "moderate"
+  },
+  {
+   "id": "V06",
+   "expected": "common_cold",
+   "present": [
+    "runny_nose",
+    "sneezing",
+    "sore_throat"
+   ],
+   "absent": [
+    "fever",
+    "body_aches"
+   ],
+   "duration": "1_3_days",
+   "severity": "mild"
+  },
+  {
+   "id": "V07",
+   "expected": "common_cold",
+   "present": [
+    "runny_nose",
+    "cough",
+    "sneezing",
+    "headache"
+   ],
+   "absent": [
+    "fever",
+    "itchy_eyes"
+   ],
+   "duration": "4_7_days",
+   "severity": "mild"
+  },
+  {
+   "id": "V08",
+   "expected": "influenza",
+   "present": [
+    "fever",
+    "body_aches",
+    "cough",
+    "fatigue",
+    "chills"
+   ],
+   "absent": [
+    "abdominal_pain"
+   ],
+   "duration": "1_3_days",
+   "severity": "moderate"
+  },
+  {
+   "id": "V09",
+   "expected": "influenza",
+   "present": [
+    "fever",
+    "cough",
+    "sore_throat",
+    "body_aches",
+    "headache"
+   ],
+   "absent": [
+    "diarrhoea",
+    "sweating"
+   ],
+   "duration": "1_3_days",
+   "severity": "moderate"
+  },
+  {
+   "id": "V10",
+   "expected": "pneumonia",
+   "present": [
+    "cough",
+    "productive_cough",
+    "fever",
+    "shortness_of_breath"
+   ],
+   "absent": [
+    "runny_nose"
+   ],
+   "duration": "4_7_days",
+   "severity": "severe"
+  },
+  {
+   "id": "V11",
+   "expected": "pneumonia",
+   "present": [
+    "cough",
+    "fever",
+    "chest_pain",
+    "shortness_of_breath",
+    "fatigue"
+   ],
+   "absent": [
+    "wheezing"
+   ],
+   "duration": "4_7_days",
+   "severity": "severe"
+  },
+  {
+   "id": "V12",
+   "expected": "pharyngitis",
+   "present": [
+    "sore_throat",
+    "fever",
+    "headache"
+   ],
+   "absent": [
+    "runny_nose",
+    "cough",
+    "sneezing"
+   ],
+   "duration": "1_3_days",
+   "severity": "moderate"
+  },
+  {
+   "id": "V13",
+   "expected": "pharyngitis",
+   "present": [
+    "sore_throat",
+    "hoarse_voice",
+    "fever"
+   ],
+   "absent": [
+    "runny_nose",
+    "sneezing"
+   ],
+   "duration": "1_3_days",
+   "severity": "mild"
+  },
+  {
+   "id": "V14",
+   "expected": "sinusitis",
+   "present": [
+    "facial_pain_pressure",
+    "runny_nose",
+    "headache"
+   ],
+   "absent": [
+    "sneezing",
+    "itchy_eyes"
+   ],
+   "duration": "more_than_week",
+   "severity": "moderate"
+  },
+  {
+   "id": "V15",
+   "expected": "allergic_rhinitis",
+   "present": [
+    "sneezing",
+    "runny_nose",
+    "itchy_eyes"
+   ],
+   "absent": [
+    "fever",
+    "sore_throat"
+   ],
+   "duration": "more_than_week",
+   "severity": "mild"
+  },
+  {
+   "id": "V16",
+   "expected": "asthma_flare",
+   "present": [
+    "wheezing",
+    "shortness_of_breath",
+    "cough"
+   ],
+   "absent": [
+    "fever"
+   ],
+   "duration": "less_than_day",
+   "severity": "moderate"
+  },
+  {
+   "id": "V17",
+   "expected": "gastroenteritis",
+   "present": [
+    "diarrhoea",
+    "vomiting",
+    "abdominal_pain",
+    "nausea"
+   ],
+   "absent": [
+    "rice_water_stool",
+    "bloody_stool"
+   ],
+   "duration": "1_3_days",
+   "severity": "moderate"
+  },
+  {
+   "id": "V18",
+   "expected": "gastroenteritis",
+   "present": [
+    "diarrhoea",
+    "abdominal_pain",
+    "fever"
+   ],
+   "absent": [
+    "rice_water_stool",
+    "chills"
+   ],
+   "duration": "1_3_days",
+   "severity": "mild"
+  },
+  {
+   "id": "V19",
+   "expected": "cholera",
+   "present": [
+    "diarrhoea",
+    "rice_water_stool",
+    "vomiting",
+    "dehydration_signs"
+   ],
+   "absent": [
+    "fever"
+   ],
+   "duration": "less_than_day",
+   "severity": "severe"
+  },
+  {
+   "id": "V20",
+   "expected": "peptic_ulcer",
+   "present": [
+    "upper_abdominal_burning",
+    "bloating",
+    "nausea"
+   ],
+   "absent": [
+    "fever",
+    "diarrhoea"
+   ],
+   "duration": "more_than_week",
+   "severity": "moderate"
+  },
+  {
+   "id": "V21",
+   "expected": "peptic_ulcer",
+   "present": [
+    "upper_abdominal_burning",
+    "abdominal_pain"
+   ],
+   "absent": [
+    "fever",
+    "vomiting"
+   ],
+   "duration": "4_7_days",
+   "severity": "mild"
+  },
+  {
+   "id": "V22",
+   "expected": "uti",
+   "present": [
+    "painful_urination",
+    "frequent_urination",
+    "lower_abdominal_pain"
+   ],
+   "absent": [
+    "fever",
+    "flank_pain"
+   ],
+   "duration": "1_3_days",
+   "severity": "moderate"
+  },
+  {
+   "id": "V23",
+   "expected": "uti",
+   "present": [
+    "painful_urination",
+    "cloudy_urine",
+    "frequent_urination"
+   ],
+   "absent": [
+    "fever",
+    "menstrual_cramps"
+   ],
+   "duration": "1_3_days",
+   "severity": "mild"
+  },
+  {
+   "id": "V24",
+   "expected": "pyelonephritis",
+   "present": [
+    "flank_pain",
+    "fever",
+    "chills",
+    "painful_urination"
+   ],
+   "absent": [
+    "cough"
+   ],
+   "duration": "1_3_days",
+   "severity": "severe"
+  },
+  {
+   "id": "V25",
+   "expected": "heat_exhaustion",
+   "present": [
+    "dehydration_signs",
+    "dizziness",
+    "headache",
+    "fatigue",
+    "sweating"
+   ],
+   "absent": [
+    "fever",
+    "diarrhoea"
+   ],
+   "duration": "less_than_day",
+   "severity": "moderate"
+  },
+  {
+   "id": "V26",
+   "expected": "tension_headache",
+   "present": [
+    "headache",
+    "neck_shoulder_tension"
+   ],
+   "absent": [
+    "fever",
+    "nausea",
+    "sensitivity_to_light"
+   ],
+   "duration": "1_3_days",
+   "severity": "mild"
+  },
+  {
+   "id": "V27",
+   "expected": "tension_headache",
+   "present": [
+    "headache",
+    "neck_shoulder_tension",
+    "trouble_sleeping"
+   ],
+   "absent": [
+    "fever",
+    "vomiting"
+   ],
+   "duration": "1_3_days",
+   "severity": "mild"
+  },
+  {
+   "id": "V28",
+   "expected": "migraine",
+   "present": [
+    "headache",
+    "nausea",
+    "sensitivity_to_light"
+   ],
+   "absent": [
+    "fever",
+    "stiff_neck"
+   ],
+   "duration": "less_than_day",
+   "severity": "severe"
+  },
+  {
+   "id": "V29",
+   "expected": "migraine",
+   "present": [
+    "headache",
+    "aura",
+    "nausea"
+   ],
+   "absent": [
+    "fever"
+   ],
+   "duration": "less_than_day",
+   "severity": "moderate"
+  },
+  {
+   "id": "V30",
+   "expected": "conjunctivitis",
+   "present": [
+    "red_eyes",
+    "eye_discharge"
+   ],
+   "absent": [
+    "fever",
+    "sneezing"
+   ],
+   "duration": "1_3_days",
+   "severity": "mild"
+  },
+  {
+   "id": "V31",
+   "expected": "chickenpox",
+   "present": [
+    "itchy_blister_rash",
+    "fever",
+    "fatigue"
+   ],
+   "absent": [
+    "cough"
+   ],
+   "duration": "1_3_days",
+   "severity": "moderate"
+  },
+  {
+   "id": "V32",
+   "expected": "fungal_skin",
+   "present": [
+    "ring_shaped_patch",
+    "itchy_skin"
+   ],
+   "absent": [
+    "fever",
+    "hives"
+   ],
+   "duration": "more_than_week",
+   "severity": "mild"
+  },
+  {
+   "id": "V33",
+   "expected": "urticaria",
+   "present": [
+    "hives",
+    "itchy_skin"
+   ],
+   "absent": [
+    "fever",
+    "ring_shaped_patch",
+    "swelling_face_lips"
+   ],
+   "duration": "less_than_day",
+   "severity": "mild"
+  },
+  {
+   "id": "V34",
+   "expected": "dysmenorrhoea",
+   "present": [
+    "menstrual_cramps",
+    "lower_abdominal_pain",
+    "back_pain"
+   ],
+   "absent": [
+    "fever",
+    "painful_urination"
+   ],
+   "duration": "1_3_days",
+   "severity": "moderate"
+  },
+  {
+   "id": "V35",
+   "expected": "muscle_strain",
+   "present": [
+    "muscle_pain_after_strain",
+    "limb_swelling_injury"
+   ],
+   "absent": [
+    "fever"
+   ],
+   "duration": "1_3_days",
+   "severity": "moderate"
+  },
+  {
+   "id": "V36",
+   "expected": "muscle_strain",
+   "present": [
+    "back_pain",
+    "muscle_pain_after_strain"
+   ],
+   "absent": [
+    "fever",
+    "flank_pain",
+    "painful_urination"
+   ],
+   "duration": "1_3_days",
+   "severity": "mild"
+  },
+  {
+   "id": "V37",
+   "expected": "dependent_oedema",
+   "present": [
+    "leg_swelling"
+   ],
+   "absent": [
+    "one_leg_swelling_pain",
+    "shortness_of_breath",
+    "fever"
+   ],
+   "duration": "1_3_days",
+   "severity": "mild"
+  },
+  {
+   "id": "V38",
+   "expected": "dependent_oedema",
+   "present": [
+    "leg_swelling",
+    "fatigue"
+   ],
+   "absent": [
+    "one_leg_swelling_pain",
+    "shortness_of_breath",
+    "chest_pain"
+   ],
+   "duration": "less_than_day",
+   "severity": "mild"
+  },
+  {
+   "id": "V39",
+   "expected": "stress_anxiety",
+   "present": [
+    "anxiety_worry",
+    "trouble_sleeping",
+    "palpitations"
+   ],
+   "absent": [
+    "fever",
+    "chest_pain"
+   ],
+   "duration": "more_than_week",
+   "severity": "moderate"
+  },
+  {
+   "id": "V40",
+   "expected": "stress_anxiety",
+   "present": [
+    "anxiety_worry",
+    "headache",
+    "fatigue",
+    "trouble_sleeping"
+   ],
+   "absent": [
+    "fever",
+    "nausea"
+   ],
+   "duration": "4_7_days",
+   "severity": "moderate"
+  },
+  {
+   "id": "V41",
+   "expected": "lassa_fever",
+   "present": [
+    "fever",
+    "sore_throat",
+    "body_aches",
+    "unusual_bleeding"
+   ],
+   "absent": [
+    "runny_nose"
+   ],
+   "duration": "4_7_days",
+   "severity": "severe"
+  },
+  {
+   "id": "V42",
+   "expected": "malaria",
+   "present": [
+    "fever",
+    "headache",
+    "chills"
+   ],
+   "absent": [
+    "sore_throat",
+    "cough",
+    "diarrhoea",
+    "abdominal_pain"
+   ],
+   "duration": "1_3_days",
+   "severity": "moderate"
+  }
+ ],
+ "emergency": [
+  {
+   "id": "E01",
+   "present": [
+    "severe_breathing_difficulty"
+   ],
+   "context": {},
+   "expected": "emergency"
+  },
+  {
+   "id": "E02",
+   "present": [
+    "chest_pain",
+    "shortness_of_breath",
+    "sweating"
+   ],
+   "context": {},
+   "expected": "emergency"
+  },
+  {
+   "id": "E03",
+   "present": [
+    "face_droop"
+   ],
+   "context": {},
+   "expected": "emergency"
+  },
+  {
+   "id": "E04",
+   "present": [
+    "fever",
+    "stiff_neck",
+    "headache"
+   ],
+   "context": {},
+   "expected": "emergency"
+  },
+  {
+   "id": "E05",
+   "present": [
+    "fever",
+    "unusual_bleeding"
+   ],
+   "context": {},
+   "expected": "emergency"
+  },
+  {
+   "id": "E06",
+   "present": [
+    "diarrhoea",
+    "rice_water_stool"
+   ],
+   "context": {},
+   "expected": "emergency"
+  },
+  {
+   "id": "E07",
+   "present": [
+    "swelling_face_lips",
+    "hives",
+    "shortness_of_breath"
+   ],
+   "context": {},
+   "expected": "emergency"
+  },
+  {
+   "id": "E08",
+   "present": [
+    "thoughts_of_self_harm"
+   ],
+   "context": {},
+   "expected": "emergency"
+  },
+  {
+   "id": "E09",
+   "present": [
+    "vaginal_bleeding"
+   ],
+   "context": {
+    "is_pregnant": true
+   },
+   "expected": "emergency"
+  },
+  {
+   "id": "E10",
+   "present": [
+    "headache",
+    "severe_sudden_headache"
+   ],
+   "context": {},
+   "expected": "emergency"
+  },
+  {
+   "id": "E11",
+   "present": [
+    "head_injury",
+    "vomiting"
+   ],
+   "context": {},
+   "expected": "emergency"
+  },
+  {
+   "id": "E12",
+   "present": [
+    "fever",
+    "confusion"
+   ],
+   "context": {},
+   "expected": "emergency"
+  },
+  {
+   "id": "E13",
+   "present": [
+    "fever",
+    "fainting"
+   ],
+   "context": {},
+   "expected": "emergency"
+  },
+  {
+   "id": "E14",
+   "present": [
+    "bite_poison"
+   ],
+   "context": {},
+   "expected": "emergency"
+  },
+  {
+   "id": "E15",
+   "present": [
+    "one_leg_swelling_pain"
+   ],
+   "context": {},
+   "expected": "urgent"
+  },
+  {
+   "id": "E16",
+   "present": [
+    "fever"
+   ],
+   "context": {
+    "temperature_c": 40.1
+   },
+   "expected": "urgent"
+  },
+  {
+   "id": "E17",
+   "present": [
+    "fever",
+    "headache"
+   ],
+   "context": {
+    "genotype": "SS"
+   },
+   "expected": "urgent"
+  },
+  {
+   "id": "E18",
+   "present": [
+    "fever",
+    "jaundice"
+   ],
+   "context": {},
+   "expected": "urgent"
+  },
+  {
+   "id": "E19",
+   "present": [
+    "fever",
+    "body_aches"
+   ],
+   "context": {
+    "duration": "more_than_week"
+   },
+   "expected": "urgent"
+  },
+  {
+   "id": "E20",
+   "present": [
+    "leg_swelling",
+    "headache"
+   ],
+   "context": {
+    "is_pregnant": true
+   },
+   "expected": "urgent"
+  },
+  {
+   "id": "E21",
+   "present": [
+    "fever",
+    "chills",
+    "headache"
+   ],
+   "context": {},
+   "expected": null
+  },
+  {
+   "id": "E22",
+   "present": [
+    "runny_nose",
+    "sneezing"
+   ],
+   "context": {},
+   "expected": null
+  },
+  {
+   "id": "E23",
+   "present": [
+    "leg_swelling",
+    "headache"
+   ],
+   "context": {
+    "is_pregnant": false
+   },
+   "expected": null
+  }
+ ]
+}

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>How it works | UNIMED AI</title>
+  <meta name="description" content="How UNIMED AI screens symptoms: warning-sign rules, a machine learning model, uncertainty checks and reviewed guidance.">
+  <meta name="theme-color" content="#0e2a47">
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="preload" href="/assets/fonts/atkinson-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/atkinson-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/main.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header id="site-header"></header>
+  <main id="main">
+
+<div class="wrap page-head">
+  <h1>How a screening works</h1>
+  <p class="lede">UNIMED AI combines fixed safety rules with a machine learning model. Here is exactly what happens to your answers.</p>
+</div>
+<div class="wrap prose" style="padding-bottom:4rem">
+  <ol class="steps">
+    <li><h3>You describe your symptoms</h3><p>Type freely or pick from the list. The system recognises everyday words, including Nigerian English and Pidgin such as "body dey hot", "running stomach" and "catarrh", and notices when you say you <em>don't</em> have something.</p></li>
+    <li><h3>Warning-sign rules run first</h3><p>36 rules based on WHO Emergency Triage (ETAT), WHO severe-malaria criteria, NCDC guidance and the IFRC first-aid guidelines check for emergencies. They run on every answer, not just at the start. If one matches, the screening stops and shows what to do now.</p></li>
+    <li><h3>Follow-up questions are chosen for you</h3><p>If you mention a fever, you'll be asked about a stiff neck and unusual bleeding before anything else. After that, the system picks the questions that best tell the likely causes apart, so you answer fewer, better questions.</p></li>
+    <li><h3>The model compares your answers with known patterns</h3><p>A logistic regression model, trained and tested in this project, compares your symptoms, how long you've had them and how bad they are with the typical patterns of 26 conditions. The result is shown as "strong match", "possible match" or "less likely", never as a percentage, because model confidence is not the chance that you have a disease.</p></li>
+    <li><h3>Uncertainty is stated, not hidden</h3><p>If you've described too little, or nothing fits well, UNIMED AI says it can't give a confident result instead of guessing. Symptoms that don't fit the pattern are pointed out.</p></li>
+    <li><h3>Urgency and guidance</h3><p>Urgency starts from the condition and goes up if your symptoms are severe, have lasted unusually long, or you have a risk factor such as an SS genotype or pregnancy. The advice comes from a written guideline library. Each item shows its source, and nothing is made up by a chatbot.</p></li>
+    <li><h3>A professional can review it, if you choose</h3><p>You can share a finished screening with a verified health professional. They see it only with your consent, and their advice appears on your result.</p></li>
+  </ol>
+
+  <h2>What the model was trained on</h2>
+  <p>There is no public, clinically validated dataset of Nigerian symptom records. So the model is trained on patient cases simulated from the symptom frequencies in our cited guidelines, and tested on separately written clinical case descriptions. This makes it a sound prototype, but not a clinically validated tool. Before any clinical use it has to be validated on real, anonymised cases reviewed by clinicians, and the app shows that status on every result.</p>
+
+  <h2>What it will never do</h2>
+  <ul>
+    <li>Diagnose you, or claim to.</li>
+    <li>Tell you to start antibiotics or antimalarials without a test.</li>
+    <li>Make up medical facts. All guidance text is written in advance, sourced, and open to clinical review.</li>
+  </ul>
+  <p><a class="btn" href="/register/">Start a screening</a></p>
+</div>
+
+  </main>
+  <footer id="site-footer"></footer>
+  <script type="module" src="/assets/js/pages/public.js"></script>
+</body>
+</html>

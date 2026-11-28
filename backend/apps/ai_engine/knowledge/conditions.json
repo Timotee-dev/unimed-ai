@@ -1,0 +1,1047 @@
+[
+  {
+    "code": "malaria",
+    "name": "Malaria (uncomplicated)",
+    "category": "infection",
+    "baseline_urgency": "see_soon",
+    "relative_prevalence": 3.0,
+    "duration_days": [
+      1,
+      7
+    ],
+    "summary": "A parasite infection spread by mosquito bites. It is very common in Nigeria and usually starts with fever, chills, headache and body aches.",
+    "symptoms": {
+      "fever": 0.95,
+      "chills": 0.8,
+      "headache": 0.8,
+      "fatigue": 0.75,
+      "body_aches": 0.7,
+      "sweating": 0.55,
+      "loss_of_appetite": 0.5,
+      "nausea": 0.4,
+      "vomiting": 0.3,
+      "dizziness": 0.25,
+      "abdominal_pain": 0.15,
+      "pale_skin": 0.15,
+      "diarrhoea": 0.1
+    },
+    "self_care": [
+      "Get a malaria test (RDT or microscopy) at a clinic or pharmacy today. Treatment should follow a positive test.",
+      "Drink plenty of clean water or oral rehydration solution.",
+      "Paracetamol can ease fever and aches if you normally take it safely. Follow the dose on the pack.",
+      "Rest, and sleep under an insecticide-treated net."
+    ],
+    "avoid": [
+      "Don't start antimalarial drugs without a test result. Many fevers are not malaria.",
+      "Don't use leftover or shared medicine."
+    ],
+    "seek_care": [
+      "You can't keep fluids or medicine down",
+      "You become confused, very drowsy or too weak to stand",
+      "Your eyes turn yellow or your urine becomes very dark",
+      "The fever lasts more than 3 days despite treatment"
+    ],
+    "sources": [
+      {
+        "name": "WHO Malaria fact sheet",
+        "url": "https://www.who.int/news-room/fact-sheets/detail/malaria"
+      },
+      {
+        "name": "WHO Guidelines for malaria (test before treatment)",
+        "url": "https://www.who.int/publications/i/item/guidelines-for-malaria"
+      }
+    ]
+  },
+  {
+    "code": "typhoid",
+    "name": "Typhoid (enteric) fever",
+    "category": "infection",
+    "baseline_urgency": "see_soon",
+    "relative_prevalence": 1.2,
+    "duration_days": [
+      5,
+      21
+    ],
+    "summary": "A bacterial infection spread through contaminated food or water. Fever usually climbs over several days with stomach pain, headache and weakness.",
+    "symptoms": {
+      "fever": 0.9,
+      "fatigue": 0.75,
+      "abdominal_pain": 0.65,
+      "loss_of_appetite": 0.65,
+      "headache": 0.6,
+      "body_aches": 0.4,
+      "constipation": 0.35,
+      "diarrhoea": 0.3,
+      "nausea": 0.3,
+      "chills": 0.3,
+      "bloating": 0.25,
+      "vomiting": 0.2,
+      "cough": 0.15
+    },
+    "self_care": [
+      "See a health worker for assessment. Typhoid needs a proper diagnosis and the right antibiotic.",
+      "Drink plenty of safe water and eat light, well-cooked food.",
+      "Wash your hands with soap after using the toilet and before handling food."
+    ],
+    "avoid": [
+      "Don't buy antibiotics without a prescription. Wrong or incomplete courses make typhoid harder to treat.",
+      "Widal tests alone are unreliable; ask about a blood culture where available."
+    ],
+    "seek_care": [
+      "Severe or worsening stomach pain",
+      "Blood in stool or black stool",
+      "Confusion or extreme weakness",
+      "Fever lasting more than a week"
+    ],
+    "sources": [
+      {
+        "name": "WHO Typhoid fact sheet",
+        "url": "https://www.who.int/news-room/fact-sheets/detail/typhoid"
+      }
+    ]
+  },
+  {
+    "code": "common_cold",
+    "name": "Common cold",
+    "category": "respiratory",
+    "baseline_urgency": "self_care",
+    "relative_prevalence": 2.0,
+    "duration_days": [
+      1,
+      10
+    ],
+    "summary": "A mild viral infection of the nose and throat. It usually clears up on its own within 7 to 10 days.",
+    "symptoms": {
+      "runny_nose": 0.9,
+      "sneezing": 0.7,
+      "sore_throat": 0.6,
+      "cough": 0.55,
+      "headache": 0.3,
+      "fatigue": 0.25,
+      "fever": 0.2,
+      "hoarse_voice": 0.2,
+      "productive_cough": 0.2
+    },
+    "self_care": [
+      "Rest and drink warm fluids.",
+      "Steam inhalation or saline nose drops can ease a blocked nose.",
+      "Honey in warm water can soothe a sore throat and cough (not for children under 1)."
+    ],
+    "avoid": [
+      "Antibiotics don't work on colds."
+    ],
+    "seek_care": [
+      "Symptoms last more than 10 days or get worse after improving",
+      "You become short of breath",
+      "High fever above 39°C"
+    ],
+    "sources": [
+      {
+        "name": "NHS: Common cold",
+        "url": "https://www.nhs.uk/conditions/common-cold/"
+      }
+    ]
+  },
+  {
+    "code": "influenza",
+    "name": "Flu (influenza)",
+    "category": "respiratory",
+    "baseline_urgency": "self_care",
+    "relative_prevalence": 1.0,
+    "duration_days": [
+      2,
+      10
+    ],
+    "summary": "A viral infection that comes on quickly with fever, body aches, cough and tiredness. Most people recover in about a week.",
+    "symptoms": {
+      "fever": 0.85,
+      "body_aches": 0.8,
+      "fatigue": 0.8,
+      "cough": 0.75,
+      "headache": 0.7,
+      "chills": 0.6,
+      "sore_throat": 0.5,
+      "runny_nose": 0.45,
+      "loss_of_appetite": 0.4
+    },
+    "self_care": [
+      "Rest, stay home and drink plenty of fluids.",
+      "Paracetamol can help with fever and aches if you normally take it safely.",
+      "Cover coughs and wash hands to protect others."
+    ],
+    "avoid": [
+      "Antibiotics don't treat flu."
+    ],
+    "seek_care": [
+      "Difficulty breathing or chest pain",
+      "Symptoms improve then come back worse",
+      "You have asthma, diabetes, sickle cell disease or are pregnant"
+    ],
+    "sources": [
+      {
+        "name": "WHO Influenza (seasonal) fact sheet",
+        "url": "https://www.who.int/news-room/fact-sheets/detail/influenza-(seasonal)"
+      }
+    ]
+  },
+  {
+    "code": "pneumonia",
+    "name": "Chest infection (possible pneumonia)",
+    "category": "respiratory",
+    "baseline_urgency": "urgent",
+    "relative_prevalence": 0.5,
+    "duration_days": [
+      2,
+      21
+    ],
+    "summary": "An infection of the lungs. It often causes cough with phlegm, fever and difficulty breathing, and needs medical assessment.",
+    "symptoms": {
+      "cough": 0.9,
+      "fever": 0.85,
+      "shortness_of_breath": 0.75,
+      "productive_cough": 0.7,
+      "fatigue": 0.7,
+      "chest_pain": 0.5,
+      "chills": 0.5,
+      "loss_of_appetite": 0.4,
+      "sweating": 0.35
+    },
+    "self_care": [
+      "See a health worker today for an examination.",
+      "Sit upright, rest and keep drinking fluids."
+    ],
+    "avoid": [
+      "Don't delay care if breathing gets harder."
+    ],
+    "seek_care": [
+      "Breathing becomes difficult or fast",
+      "Lips or fingertips look blue",
+      "Confusion or drowsiness"
+    ],
+    "sources": [
+      {
+        "name": "WHO Pneumonia fact sheet",
+        "url": "https://www.who.int/news-room/fact-sheets/detail/pneumonia"
+      }
+    ]
+  },
+  {
+    "code": "pharyngitis",
+    "name": "Sore throat or tonsillitis",
+    "category": "respiratory",
+    "baseline_urgency": "self_care",
+    "relative_prevalence": 1.0,
+    "duration_days": [
+      2,
+      10
+    ],
+    "summary": "Inflammation of the throat or tonsils, usually from a virus. It often gets better within a week.",
+    "symptoms": {
+      "sore_throat": 0.95,
+      "fever": 0.6,
+      "headache": 0.35,
+      "fatigue": 0.35,
+      "loss_of_appetite": 0.3,
+      "hoarse_voice": 0.25,
+      "body_aches": 0.2,
+      "cough": 0.15
+    },
+    "self_care": [
+      "Gargle with warm salt water a few times a day.",
+      "Drink warm fluids and rest your voice.",
+      "Paracetamol can ease pain if you normally take it safely."
+    ],
+    "avoid": [
+      "Don't take leftover antibiotics."
+    ],
+    "seek_care": [
+      "Difficulty swallowing saliva or opening your mouth",
+      "Difficulty breathing",
+      "Symptoms last more than a week or are very severe"
+    ],
+    "sources": [
+      {
+        "name": "NHS: Tonsillitis",
+        "url": "https://www.nhs.uk/conditions/tonsillitis/"
+      }
+    ]
+  },
+  {
+    "code": "sinusitis",
+    "name": "Sinus infection (sinusitis)",
+    "category": "respiratory",
+    "baseline_urgency": "self_care",
+    "relative_prevalence": 0.6,
+    "duration_days": [
+      5,
+      28
+    ],
+    "summary": "Swelling of the sinuses, often after a cold. It causes a blocked nose and pressure around the face.",
+    "symptoms": {
+      "facial_pain_pressure": 0.85,
+      "runny_nose": 0.8,
+      "headache": 0.6,
+      "cough": 0.35,
+      "fatigue": 0.35,
+      "fever": 0.25,
+      "productive_cough": 0.2
+    },
+    "self_care": [
+      "Steam inhalation and saline nose rinses can help drainage.",
+      "Rest and drink plenty of fluids.",
+      "A warm cloth over the face can ease pressure."
+    ],
+    "avoid": [],
+    "seek_care": [
+      "Swelling or redness around the eyes",
+      "Severe headache or high fever",
+      "Symptoms beyond 10 days without improvement"
+    ],
+    "sources": [
+      {
+        "name": "NHS: Sinusitis",
+        "url": "https://www.nhs.uk/conditions/sinusitis-sinus-infection/"
+      }
+    ]
+  },
+  {
+    "code": "allergic_rhinitis",
+    "name": "Nasal allergy (hay fever)",
+    "category": "allergy",
+    "baseline_urgency": "self_care",
+    "relative_prevalence": 0.8,
+    "duration_days": [
+      1,
+      60
+    ],
+    "summary": "An allergic reaction to dust, pollen, smoke or harmattan haze that causes sneezing, a runny nose and itchy eyes.",
+    "symptoms": {
+      "sneezing": 0.85,
+      "runny_nose": 0.85,
+      "itchy_eyes": 0.7,
+      "red_eyes": 0.3,
+      "cough": 0.2
+    },
+    "self_care": [
+      "Avoid known triggers like dust, smoke and strong scents.",
+      "Rinse your nose with saline water.",
+      "A pharmacist can advise on non-drowsy antihistamines."
+    ],
+    "avoid": [],
+    "seek_care": [
+      "Wheezing or difficulty breathing",
+      "Symptoms interfere with sleep or study despite self-care"
+    ],
+    "sources": [
+      {
+        "name": "NHS: Allergic rhinitis",
+        "url": "https://www.nhs.uk/conditions/allergic-rhinitis/"
+      }
+    ]
+  },
+  {
+    "code": "asthma_flare",
+    "name": "Asthma flare-up",
+    "category": "respiratory",
+    "baseline_urgency": "see_soon",
+    "relative_prevalence": 0.5,
+    "duration_days": [
+      0,
+      3
+    ],
+    "summary": "Narrowing of the airways that causes wheezing, chest tightness and breathlessness.",
+    "symptoms": {
+      "wheezing": 0.85,
+      "shortness_of_breath": 0.85,
+      "cough": 0.7,
+      "chest_pain": 0.35
+    },
+    "self_care": [
+      "If you have a reliever inhaler, use it as your health worker showed you.",
+      "Sit upright and breathe slowly.",
+      "Move away from smoke, dust or other triggers."
+    ],
+    "avoid": [
+      "Don't lie flat during an attack."
+    ],
+    "seek_care": [
+      "The inhaler isn't helping or you need it more than every 4 hours",
+      "You can't speak in full sentences",
+      "Lips or fingertips look blue"
+    ],
+    "sources": [
+      {
+        "name": "Global Initiative for Asthma (GINA)",
+        "url": "https://ginasthma.org/"
+      }
+    ]
+  },
+  {
+    "code": "gastroenteritis",
+    "name": "Stomach infection (gastroenteritis)",
+    "category": "digestive",
+    "baseline_urgency": "self_care",
+    "relative_prevalence": 1.5,
+    "duration_days": [
+      1,
+      5
+    ],
+    "summary": "Diarrhoea and vomiting usually caused by a virus or contaminated food. The main danger is dehydration.",
+    "symptoms": {
+      "diarrhoea": 0.9,
+      "abdominal_pain": 0.75,
+      "nausea": 0.7,
+      "vomiting": 0.6,
+      "loss_of_appetite": 0.5,
+      "fatigue": 0.4,
+      "fever": 0.35,
+      "dehydration_signs": 0.35,
+      "body_aches": 0.15
+    },
+    "self_care": [
+      "Drink oral rehydration solution (ORS) in small, frequent sips after each loose stool.",
+      "If you have no ORS: mix 6 level teaspoons of sugar and half a level teaspoon of salt in 1 litre of clean water.",
+      "Keep eating light food when you can.",
+      "Wash hands with soap after the toilet."
+    ],
+    "avoid": [
+      "Avoid anti-diarrhoea drugs if there is blood in the stool or a high fever."
+    ],
+    "seek_care": [
+      "Blood in stool",
+      "Signs of dehydration: very little urine, dizziness, very dry mouth",
+      "Vomiting everything for more than a day",
+      "Diarrhoea lasting more than 3 days"
+    ],
+    "sources": [
+      {
+        "name": "WHO Diarrhoeal disease fact sheet",
+        "url": "https://www.who.int/news-room/fact-sheets/detail/diarrhoeal-disease"
+      }
+    ]
+  },
+  {
+    "code": "cholera",
+    "name": "Possible cholera",
+    "category": "infection",
+    "baseline_urgency": "urgent",
+    "relative_prevalence": 0.2,
+    "duration_days": [
+      0,
+      3
+    ],
+    "summary": "A bacterial infection from contaminated water that causes large amounts of watery diarrhoea. It can cause severe dehydration within hours.",
+    "symptoms": {
+      "diarrhoea": 0.95,
+      "rice_water_stool": 0.9,
+      "dehydration_signs": 0.85,
+      "vomiting": 0.7,
+      "fatigue": 0.5,
+      "dizziness": 0.4,
+      "unable_to_keep_fluids": 0.4,
+      "body_aches": 0.2
+    },
+    "self_care": [
+      "Start drinking ORS immediately and keep drinking on the way to a clinic.",
+      "Go to the nearest health facility today."
+    ],
+    "avoid": [
+      "Don't wait at home to see if it improves."
+    ],
+    "seek_care": [
+      "Immediately: cholera needs urgent rehydration"
+    ],
+    "sources": [
+      {
+        "name": "WHO Cholera fact sheet",
+        "url": "https://www.who.int/news-room/fact-sheets/detail/cholera"
+      },
+      {
+        "name": "Nigeria Centre for Disease Control",
+        "url": "https://ncdc.gov.ng/"
+      }
+    ]
+  },
+  {
+    "code": "peptic_ulcer",
+    "name": "Stomach ulcer or indigestion",
+    "category": "digestive",
+    "baseline_urgency": "see_soon",
+    "relative_prevalence": 1.0,
+    "duration_days": [
+      3,
+      90
+    ],
+    "summary": "Burning pain in the upper stomach from acid irritation or an ulcer. Often linked to skipped meals, painkillers like ibuprofen, or H. pylori infection.",
+    "symptoms": {
+      "upper_abdominal_burning": 0.85,
+      "abdominal_pain": 0.6,
+      "bloating": 0.55,
+      "nausea": 0.4,
+      "loss_of_appetite": 0.3,
+      "vomiting": 0.15
+    },
+    "self_care": [
+      "Eat small, regular meals and don't skip meals.",
+      "Cut down on spicy food, alcohol, smoking and coffee.",
+      "A pharmacist can advise on antacids for short-term relief."
+    ],
+    "avoid": [
+      "Avoid ibuprofen, diclofenac and aspirin, which can make ulcers worse."
+    ],
+    "seek_care": [
+      "Vomiting blood or black, tar-like stool",
+      "Severe, sudden stomach pain",
+      "Unexplained weight loss or difficulty swallowing",
+      "Symptoms lasting more than 2 weeks"
+    ],
+    "sources": [
+      {
+        "name": "NHS: Stomach ulcer",
+        "url": "https://www.nhs.uk/conditions/stomach-ulcer/"
+      }
+    ]
+  },
+  {
+    "code": "uti",
+    "name": "Urinary tract infection",
+    "category": "urinary",
+    "baseline_urgency": "see_soon",
+    "relative_prevalence": 1.0,
+    "duration_days": [
+      1,
+      7
+    ],
+    "summary": "A bacterial infection of the bladder that causes burning and frequent urination.",
+    "symptoms": {
+      "painful_urination": 0.9,
+      "frequent_urination": 0.8,
+      "lower_abdominal_pain": 0.6,
+      "cloudy_urine": 0.55,
+      "blood_in_urine": 0.2,
+      "fever": 0.2,
+      "flank_pain": 0.1
+    },
+    "self_care": [
+      "See a health worker for a urine test and the right treatment.",
+      "Drink plenty of water.",
+      "Don't hold urine for long periods."
+    ],
+    "avoid": [
+      "Don't use antibiotics without a prescription."
+    ],
+    "seek_care": [
+      "Fever, chills or pain in your side or back",
+      "Blood in urine",
+      "Symptoms in pregnancy"
+    ],
+    "sources": [
+      {
+        "name": "NHS: Urinary tract infections",
+        "url": "https://www.nhs.uk/conditions/urinary-tract-infections-utis/"
+      }
+    ]
+  },
+  {
+    "code": "pyelonephritis",
+    "name": "Kidney infection",
+    "category": "urinary",
+    "baseline_urgency": "urgent",
+    "relative_prevalence": 0.3,
+    "duration_days": [
+      1,
+      10
+    ],
+    "summary": "An infection that has spread to the kidneys, often causing fever and pain in the side or back. It needs prompt treatment.",
+    "symptoms": {
+      "flank_pain": 0.85,
+      "fever": 0.8,
+      "chills": 0.55,
+      "painful_urination": 0.55,
+      "frequent_urination": 0.5,
+      "nausea": 0.5,
+      "fatigue": 0.5,
+      "vomiting": 0.4
+    },
+    "self_care": [
+      "See a health worker today.",
+      "Keep drinking fluids."
+    ],
+    "avoid": [],
+    "seek_care": [
+      "Today. Kidney infections need prompt treatment"
+    ],
+    "sources": [
+      {
+        "name": "NHS: Kidney infection",
+        "url": "https://www.nhs.uk/conditions/kidney-infection/"
+      }
+    ]
+  },
+  {
+    "code": "heat_exhaustion",
+    "name": "Dehydration or heat exhaustion",
+    "category": "general",
+    "baseline_urgency": "self_care",
+    "relative_prevalence": 1.0,
+    "duration_days": [
+      0,
+      2
+    ],
+    "summary": "The body losing more water and salt than it takes in, often from heat, exercise or not drinking enough.",
+    "symptoms": {
+      "dehydration_signs": 0.9,
+      "fatigue": 0.75,
+      "dizziness": 0.7,
+      "headache": 0.6,
+      "sweating": 0.5,
+      "nausea": 0.35,
+      "fainting": 0.2,
+      "palpitations": 0.2
+    },
+    "self_care": [
+      "Move to a cool, shaded place and loosen tight clothing.",
+      "Sip water or ORS steadily.",
+      "Cool the skin with a damp cloth or fan."
+    ],
+    "avoid": [
+      "Avoid alcohol and heavy exercise until you recover."
+    ],
+    "seek_care": [
+      "No improvement after 30 minutes of cooling and fluids",
+      "Confusion, fainting or a seizure",
+      "Very hot skin with no sweating"
+    ],
+    "sources": [
+      {
+        "name": "IFRC International First Aid Guidelines 2020",
+        "url": "https://www.ifrc.org/document/international-first-aid-resuscitation-and-education-guidelines"
+      }
+    ]
+  },
+  {
+    "code": "tension_headache",
+    "name": "Tension headache",
+    "category": "neurological",
+    "baseline_urgency": "self_care",
+    "relative_prevalence": 1.5,
+    "duration_days": [
+      0,
+      7
+    ],
+    "summary": "The most common type of headache. It feels like a tight band around the head and is often linked to stress, poor sleep, screen time or skipped meals.",
+    "symptoms": {
+      "headache": 0.95,
+      "neck_shoulder_tension": 0.75,
+      "fatigue": 0.35,
+      "trouble_sleeping": 0.3,
+      "anxiety_worry": 0.3
+    },
+    "self_care": [
+      "Drink water, eat something, and take a break from screens.",
+      "Gently stretch your neck and shoulders.",
+      "Paracetamol can help if you normally take it safely.",
+      "Try to get regular sleep."
+    ],
+    "avoid": [
+      "Taking painkillers on more than 10 days a month can cause rebound headaches."
+    ],
+    "seek_care": [
+      "A sudden, severe headache",
+      "Headache with fever and a stiff neck",
+      "Headache after a head injury",
+      "Headaches that keep getting worse"
+    ],
+    "sources": [
+      {
+        "name": "WHO Headache disorders fact sheet",
+        "url": "https://www.who.int/news-room/fact-sheets/detail/headache-disorders"
+      }
+    ]
+  },
+  {
+    "code": "migraine",
+    "name": "Migraine",
+    "category": "neurological",
+    "baseline_urgency": "self_care",
+    "relative_prevalence": 0.7,
+    "duration_days": [
+      0,
+      3
+    ],
+    "summary": "A moderate to severe throbbing headache, often on one side, that may come with nausea and sensitivity to light.",
+    "symptoms": {
+      "headache": 0.95,
+      "sensitivity_to_light": 0.75,
+      "nausea": 0.7,
+      "vomiting": 0.35,
+      "aura": 0.35,
+      "dizziness": 0.3,
+      "blurred_vision": 0.2
+    },
+    "self_care": [
+      "Rest in a dark, quiet room.",
+      "Drink water and try to sleep.",
+      "A cold cloth on the forehead may help."
+    ],
+    "avoid": [],
+    "seek_care": [
+      "The worst headache of your life, or one that starts suddenly",
+      "Weakness, numbness or slurred speech",
+      "Migraines are new for you or are becoming more frequent"
+    ],
+    "sources": [
+      {
+        "name": "WHO Headache disorders fact sheet",
+        "url": "https://www.who.int/news-room/fact-sheets/detail/headache-disorders"
+      }
+    ]
+  },
+  {
+    "code": "conjunctivitis",
+    "name": "Eye infection (conjunctivitis / \"Apollo\")",
+    "category": "eyes",
+    "baseline_urgency": "self_care",
+    "relative_prevalence": 0.8,
+    "duration_days": [
+      2,
+      14
+    ],
+    "summary": "Redness and discharge in the eye, often from a virus. It spreads easily by touch.",
+    "symptoms": {
+      "red_eyes": 0.95,
+      "eye_discharge": 0.75,
+      "itchy_eyes": 0.55,
+      "runny_nose": 0.15
+    },
+    "self_care": [
+      "Clean the eyelids gently with cooled boiled water and a clean cloth.",
+      "Wash hands often and don't share towels or pillows.",
+      "Avoid touching or rubbing your eyes."
+    ],
+    "avoid": [
+      "Don't put urine, breast milk, kerosene or other home remedies in the eye."
+    ],
+    "seek_care": [
+      "Eye pain, sensitivity to light or blurred vision",
+      "Symptoms lasting more than a week",
+      "You wear contact lenses"
+    ],
+    "sources": [
+      {
+        "name": "NHS: Conjunctivitis",
+        "url": "https://www.nhs.uk/conditions/conjunctivitis/"
+      }
+    ]
+  },
+  {
+    "code": "chickenpox",
+    "name": "Chickenpox",
+    "category": "infection",
+    "baseline_urgency": "see_soon",
+    "relative_prevalence": 0.3,
+    "duration_days": [
+      3,
+      14
+    ],
+    "summary": "A viral infection that causes an itchy rash of blisters, often with a mild fever. It is very contagious.",
+    "symptoms": {
+      "itchy_blister_rash": 0.95,
+      "fever": 0.65,
+      "itchy_skin": 0.6,
+      "rash": 0.6,
+      "fatigue": 0.5,
+      "headache": 0.35,
+      "loss_of_appetite": 0.35
+    },
+    "self_care": [
+      "Stay away from others, especially pregnant women and babies, until all blisters have crusted.",
+      "Calamine lotion and cool baths can ease itching.",
+      "Keep fingernails short to avoid scratching."
+    ],
+    "avoid": [
+      "Don't take ibuprofen or aspirin with chickenpox."
+    ],
+    "seek_care": [
+      "Difficulty breathing or chest pain",
+      "Skin around blisters becomes red, hot and painful",
+      "You are pregnant or have a weak immune system"
+    ],
+    "sources": [
+      {
+        "name": "NHS: Chickenpox",
+        "url": "https://www.nhs.uk/conditions/chickenpox/"
+      }
+    ]
+  },
+  {
+    "code": "fungal_skin",
+    "name": "Fungal skin infection (ringworm)",
+    "category": "skin",
+    "baseline_urgency": "self_care",
+    "relative_prevalence": 0.8,
+    "duration_days": [
+      5,
+      90
+    ],
+    "summary": "A common fungal infection that causes itchy, scaly, ring-shaped patches. It thrives in heat and sweat.",
+    "symptoms": {
+      "ring_shaped_patch": 0.9,
+      "itchy_skin": 0.8,
+      "rash": 0.5
+    },
+    "self_care": [
+      "Keep the area clean and dry.",
+      "A pharmacist can recommend an antifungal cream.",
+      "Don't share towels, combs or clothing."
+    ],
+    "avoid": [
+      "Avoid steroid creams on suspected fungal patches. They can make them spread."
+    ],
+    "seek_care": [
+      "The rash spreads widely or affects the scalp",
+      "No improvement after 2 weeks of treatment"
+    ],
+    "sources": [
+      {
+        "name": "NHS: Ringworm",
+        "url": "https://www.nhs.uk/conditions/ringworm/"
+      }
+    ]
+  },
+  {
+    "code": "urticaria",
+    "name": "Allergic skin reaction (hives)",
+    "category": "allergy",
+    "baseline_urgency": "self_care",
+    "relative_prevalence": 0.6,
+    "duration_days": [
+      0,
+      3
+    ],
+    "summary": "Raised, itchy welts on the skin, often triggered by food, medicine, insect bites or heat.",
+    "symptoms": {
+      "hives": 0.9,
+      "itchy_skin": 0.85,
+      "rash": 0.5,
+      "swelling_face_lips": 0.15
+    },
+    "self_care": [
+      "Try to identify and avoid the trigger.",
+      "Cool compresses can ease itching.",
+      "A pharmacist can advise on antihistamines."
+    ],
+    "avoid": [],
+    "seek_care": [
+      "Swelling of the lips, tongue or throat, or difficulty breathing (emergency)",
+      "Hives lasting more than 6 weeks"
+    ],
+    "sources": [
+      {
+        "name": "NHS: Hives",
+        "url": "https://www.nhs.uk/conditions/hives/"
+      }
+    ]
+  },
+  {
+    "code": "dysmenorrhoea",
+    "name": "Period pain",
+    "category": "reproductive",
+    "baseline_urgency": "self_care",
+    "relative_prevalence": 1.0,
+    "sex": "female",
+    "duration_days": [
+      0,
+      4
+    ],
+    "summary": "Cramping pain in the lower belly around your period. It is common and usually manageable.",
+    "symptoms": {
+      "menstrual_cramps": 0.95,
+      "lower_abdominal_pain": 0.8,
+      "back_pain": 0.45,
+      "fatigue": 0.35,
+      "nausea": 0.3,
+      "headache": 0.3,
+      "diarrhoea": 0.15
+    },
+    "self_care": [
+      "A warm water bottle or warm cloth on the lower belly can ease cramps.",
+      "Gentle movement and stretching often help.",
+      "Paracetamol or ibuprofen can help if you normally take them safely."
+    ],
+    "avoid": [],
+    "seek_care": [
+      "Pain that stops you from going to class or work most months",
+      "Very heavy bleeding (soaking a pad every hour)",
+      "Pain with fever or unusual discharge"
+    ],
+    "sources": [
+      {
+        "name": "NHS: Period pain",
+        "url": "https://www.nhs.uk/conditions/period-pain/"
+      }
+    ]
+  },
+  {
+    "code": "muscle_strain",
+    "name": "Sprain or muscle strain",
+    "category": "musculoskeletal",
+    "baseline_urgency": "self_care",
+    "relative_prevalence": 1.0,
+    "duration_days": [
+      0,
+      14
+    ],
+    "summary": "An injury to a muscle or ligament from lifting, twisting, a fall or sport.",
+    "symptoms": {
+      "muscle_pain_after_strain": 0.9,
+      "limb_swelling_injury": 0.55,
+      "back_pain": 0.35,
+      "body_aches": 0.2
+    },
+    "self_care": [
+      "Rest the injured part for the first 2 to 3 days.",
+      "Apply ice wrapped in a cloth for 15 to 20 minutes every few hours.",
+      "Raise the injured limb above heart level when you can."
+    ],
+    "avoid": [
+      "Avoid heat, alcohol and massage in the first 2 days."
+    ],
+    "seek_care": [
+      "You can't put any weight on it",
+      "The limb looks bent or out of shape",
+      "Numbness, or severe pain that doesn't ease"
+    ],
+    "sources": [
+      {
+        "name": "IFRC International First Aid Guidelines 2020",
+        "url": "https://www.ifrc.org/document/international-first-aid-resuscitation-and-education-guidelines"
+      }
+    ]
+  },
+  {
+    "code": "dependent_oedema",
+    "name": "Swollen feet from heat or long standing",
+    "category": "cardiovascular",
+    "baseline_urgency": "self_care",
+    "relative_prevalence": 0.6,
+    "duration_days": [
+      0,
+      7
+    ],
+    "summary": "Mild swelling of both feet and ankles is common after long periods of standing, sitting or travelling, especially in hot weather.",
+    "symptoms": {
+      "leg_swelling": 0.95,
+      "fatigue": 0.15,
+      "body_aches": 0.15
+    },
+    "self_care": [
+      "Raise your feet above heart level for 20 to 30 minutes, a few times a day.",
+      "Walk around regularly instead of sitting or standing for long.",
+      "Reduce salty foods and drink enough water."
+    ],
+    "avoid": [],
+    "seek_care": [
+      "Only one leg is swollen, painful, warm or red",
+      "Swelling with breathlessness or chest pain (emergency)",
+      "You are pregnant and also have a headache or blurred vision",
+      "Swelling that doesn't improve in a few days"
+    ],
+    "sources": [
+      {
+        "name": "NHS: Swollen ankles, feet and legs (oedema)",
+        "url": "https://www.nhs.uk/conditions/oedema/"
+      }
+    ]
+  },
+  {
+    "code": "stress_anxiety",
+    "name": "Stress or anxiety",
+    "category": "mental_health",
+    "baseline_urgency": "self_care",
+    "relative_prevalence": 1.2,
+    "duration_days": [
+      1,
+      60
+    ],
+    "summary": "Stress and anxiety can cause real physical symptoms like headaches, poor sleep and a racing heart, especially around exams or major life changes.",
+    "symptoms": {
+      "anxiety_worry": 0.9,
+      "trouble_sleeping": 0.7,
+      "fatigue": 0.55,
+      "palpitations": 0.45,
+      "headache": 0.45,
+      "low_mood": 0.35,
+      "neck_shoulder_tension": 0.35,
+      "loss_of_appetite": 0.3,
+      "dizziness": 0.2
+    },
+    "self_care": [
+      "Try slow breathing: in for 4 counts, hold for 4, out for 6.",
+      "Keep a regular sleep time and limit caffeine and energy drinks.",
+      "Talk to someone you trust, or visit the university counselling unit.",
+      "Short walks and regular meals help more than you'd expect."
+    ],
+    "avoid": [
+      "Avoid using alcohol or unprescribed pills to cope."
+    ],
+    "seek_care": [
+      "Thoughts of harming yourself (get help immediately)",
+      "Anxiety or low mood that lasts more than 2 weeks or affects your studies",
+      "Panic attacks that keep coming back"
+    ],
+    "sources": [
+      {
+        "name": "WHO Mental health fact sheet",
+        "url": "https://www.who.int/news-room/fact-sheets/detail/mental-health-strengthening-our-response"
+      }
+    ]
+  },
+  {
+    "code": "lassa_fever",
+    "name": "Possible Lassa fever",
+    "category": "infection",
+    "baseline_urgency": "urgent",
+    "relative_prevalence": 0.15,
+    "duration_days": [
+      2,
+      21
+    ],
+    "summary": "A viral illness spread by rats and through contact with infected people. It is found in Nigeria and starts like malaria, so early testing matters.",
+    "symptoms": {
+      "fever": 0.95,
+      "fatigue": 0.7,
+      "body_aches": 0.6,
+      "headache": 0.55,
+      "sore_throat": 0.5,
+      "unusual_bleeding": 0.45,
+      "vomiting": 0.45,
+      "abdominal_pain": 0.4,
+      "diarrhoea": 0.35,
+      "chest_pain": 0.25,
+      "cough": 0.2,
+      "swelling_face_lips": 0.15
+    },
+    "self_care": [
+      "Go to a health facility today and mention any contact with rats or a sick person.",
+      "Avoid close contact with others until you've been seen.",
+      "Call the NCDC toll-free line 6232 for advice."
+    ],
+    "avoid": [
+      "Don't treat repeated fevers as malaria without a test."
+    ],
+    "seek_care": [
+      "Today. Early treatment saves lives"
+    ],
+    "sources": [
+      {
+        "name": "WHO Lassa fever fact sheet",
+        "url": "https://www.who.int/news-room/fact-sheets/detail/lassa-fever"
+      },
+      {
+        "name": "Nigeria Centre for Disease Control",
+        "url": "https://ncdc.gov.ng/"
+      }
+    ]
+  }
+]

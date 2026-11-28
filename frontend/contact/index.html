@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Contact | UNIMED AI</title>
+  <meta name="description" content="Contact the UNIMED AI team.">
+  <meta name="theme-color" content="#0e2a47">
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="preload" href="/assets/fonts/atkinson-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/atkinson-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/main.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header id="site-header"></header>
+  <main id="main">
+
+<div class="wrap page-head">
+  <h1>Contact the team</h1>
+  <p class="lede">Questions, feedback, partnership or clinical review. We read every message.</p>
+</div>
+<div class="wrap split" style="padding-bottom:4rem">
+  <form id="contact-form" class="panel" novalidate>
+    <div class="form-error" role="alert" tabindex="-1" hidden></div>
+    <div class="field"><label for="c-name">Your name</label><input class="input" id="c-name" name="name" required autocomplete="name"></div>
+    <div class="field"><label for="c-email">Email</label><input class="input" id="c-email" name="email" type="email" required autocomplete="email"></div>
+    <div class="field"><label for="c-subject">Subject</label><input class="input" id="c-subject" name="subject" required></div>
+    <div class="field"><label for="c-message">Message</label><textarea class="input" id="c-message" name="message" required maxlength="3000"></textarea></div>
+    <div class="sr-only" aria-hidden="true"><label for="c-website">Leave this empty</label><input id="c-website" name="website" tabindex="-1" autocomplete="off"></div>
+    <p style="margin-top:1.25rem"><button class="btn" type="submit">Send message</button></p>
+  </form>
+  <div class="prose">
+    <h2 style="margin-top:0;font-size:var(--step-2)">Not for medical emergencies</h2>
+    <p>We can't give medical advice by message. If you're unwell, <a href="/register/">start a screening</a> or visit the health centre. In an emergency, call <a href="tel:112">112</a>.</p>
+    <h2 style="font-size:var(--step-2)">Data requests</h2>
+    <p>To access, correct or delete your data, use your profile page. You can also write to us here and we'll respond within 30 days, as the Nigeria Data Protection Act requires.</p>
+  </div>
+</div>
+
+  </main>
+  <footer id="site-footer"></footer>
+  <script type="module" src="/assets/js/pages/contact.js"></script>
+</body>
+</html>

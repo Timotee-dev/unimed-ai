@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Create your account | UNIMED AI</title>
+  <meta name="description" content="Create your account for UNIMED AI">
+  <meta name="theme-color" content="#0e2a47">
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="preload" href="/assets/fonts/atkinson-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/atkinson-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/main.css">
+</head>
+<body>
+  <div class="auth">
+    <aside class="auth-side">
+      <a class="brand" href="/"><span><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9 3h17a3 3 0 0 1 3 3v20a3 3 0 0 1-3 3H9l-6-6V9z" fill="#ffffff"/><circle cx="8.5" cy="16" r="2" fill="#0e2a47"/><path d="M19 10v12M13 16h12" stroke="#0e2a47" stroke-width="3" stroke-linecap="round"/></svg></span>UNIMED AI</a>
+      <div>
+        <blockquote>Know when to rest, and when to go in.</blockquote>
+        <p>Free for students and staff. Your screenings are encrypted and only shared if you choose.</p>
+      </div>
+      <p class="small">In an emergency, call <a href="tel:112" style="color:#fff">112</a>.</p>
+    </aside>
+    <main class="auth-main" id="main">
+      <div class="auth-form">
+
+    <h1>Create your account</h1>
+    <p class="muted">Already have one? <a href="/login/">Sign in</a></p>
+    <form id="register-form" novalidate>
+      <div class="form-error" role="alert" tabindex="-1" hidden></div>
+      <div class="grid-2">
+        <div class="field"><label for="first_name">First name</label><input class="input" id="first_name" name="first_name" autocomplete="given-name" required></div>
+        <div class="field" style="margin-top:0"><label for="last_name">Last name</label><input class="input" id="last_name" name="last_name" autocomplete="family-name" required></div>
+      </div>
+      <div class="field"><label for="email">Email</label><input class="input" id="email" name="email" type="email" autocomplete="email" required></div>
+      <div class="field"><label for="password">Password</label><input class="input" id="password" name="password" type="password" autocomplete="new-password" minlength="8" required aria-describedby="pw-hint"><p class="hint" id="pw-hint">At least 8 characters. Avoid common passwords.</p></div>
+      <div class="field">
+        <label class="check"><input type="checkbox" name="accept_terms" required> <span>I'm 16 or older and I agree to the <a href="/terms/" target="_blank" rel="noopener">terms of use</a>.</span></label>
+      </div>
+      <div class="field" style="margin-top:.6rem">
+        <label class="check"><input type="checkbox" name="accept_data_processing" required> <span>I consent to UNIMED AI processing the health information I enter, as described in the <a href="/privacy/" target="_blank" rel="noopener">privacy notice</a>.</span></label>
+      </div>
+      <p style="margin-top:1.5rem"><button class="btn btn-block" type="submit">Create account</button></p>
+    </form>
+
+      </div>
+    </main>
+  </div>
+  <script type="module" src="/assets/js/pages/register.js"></script>
+</body>
+</html>

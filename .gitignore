@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.env
+*.sqlite3
+backend/staticfiles/
+backend/media/
+backend/apps/ai_engine/artifacts/*.joblib
+.venv/
+venv/
+.vscode/
+.DS_Store

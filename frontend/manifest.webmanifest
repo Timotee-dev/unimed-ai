@@ -1,0 +1,10 @@
+{
+  "name": "UNIMED AI",
+  "short_name": "UNIMED AI",
+  "description": "Health screening and first-aid guidance for the UNIMED community.",
+  "start_url": "/app/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#0e2a47",
+  "icons": [{ "src": "/assets/img/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

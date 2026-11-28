@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>UNIMED AI: health screening for students</title>
+  <meta name="description" content="Describe how you feel in your own words and get clear first-aid guidance and next steps. Built for students at the University of Medical Sciences, Ondo.">
+  <meta name="theme-color" content="#0e2a47">
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="preload" href="/assets/fonts/atkinson-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/atkinson-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/main.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header id="site-header"></header>
+  <main id="main">
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <h1>Unwell, and the clinic feels far away?</h1>
+      <p class="lede">Tell UNIMED AI what you're feeling in your own words. It checks for danger signs first, asks a few questions, then tells you how urgent it is and what to do while you get help.</p>
+      <div class="row">
+        <a class="btn" href="/register/">Start a free screening</a>
+        <a class="btn btn-quiet" href="/how-it-works/">See how it works</a>
+      </div>
+    </div>
+    <form class="try" id="try" novalidate>
+      <label for="try-text">Try it: describe how you feel</label>
+      <textarea class="input" id="try-text" maxlength="500" placeholder="e.g. my head dey pain me since yesterday and my feet are swollen, no fever"></textarea>
+      <div class="try-out" id="try-out" aria-live="polite">
+        <p>Symptoms we recognise will appear here as you type.</p>
+      </div>
+      <div class="try-foot">
+        <span class="small muted">Nothing you type here is saved.</span>
+        <button class="btn btn-small" type="submit" id="try-go" disabled>Continue with these</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Three steps, about two minutes</h2>
+      <p>You don't need medical words. Type it the way you'd tell a friend, in English or Pidgin.</p>
+    </div>
+    <ol class="flow">
+      <li><h3>Describe it</h3><p class="muted">Type how you feel, or pick symptoms from a list. Add how long it's been going on and how bad it is.</p></li>
+      <li><h3>Answer a few questions</h3><p class="muted">UNIMED AI asks only what it needs: first about warning signs, then whatever best separates one cause from another.</p></li>
+      <li><h3>Get your next steps</h3><p class="muted">See how urgent it is, what you can do now, what to avoid, and exactly when to get help. Every piece of advice shows its source.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="section section-mist">
+  <div class="wrap split">
+    <div>
+      <h2>Danger signs are checked before anything else</h2>
+      <p class="lede">Every answer you give is checked against 36 warning-sign rules drawn from WHO emergency triage, NCDC and IFRC first-aid guidance.</p>
+      <p class="muted">A stiff neck with fever, bleeding gums with fever, chest pain spreading to your arm. If anything like this comes up, the screening stops and tells you to get help, with a button to call 112.</p>
+      <p class="muted">These rules work separately from the AI model, so a wrong prediction can never hide an emergency.</p>
+    </div>
+    <ul class="ladder" aria-label="Urgency levels">
+      <li class="urg urg-emergency"><i class="bar"></i><div><b>Emergency: act now</b><span>Call 112 or go to the nearest emergency unit.</span></div></li>
+      <li class="urg urg-urgent"><i class="bar"></i><div><b>Get seen today</b><span>Visit the health centre or a hospital before the day ends.</span></div></li>
+      <li class="urg urg-see_soon"><i class="bar"></i><div><b>See a health worker in 1 to 3 days</b><span>Not an emergency, but it needs to be checked and maybe tested.</span></div></li>
+      <li class="urg urg-self_care"><i class="bar"></i><div><b>Self-care at home</b><span>Clear steps to feel better, and the signs that mean you should go in.</span></div></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Built around what students here actually get sick with</h2>
+      <p>UNIMED AI recognises 26 common conditions. It says so plainly when your symptoms don't fit any of them.</p>
+    </div>
+    <ul class="conditions">
+      <li>Malaria<small>The most common reason students visit the clinic</small></li>
+      <li>Typhoid fever<small>Slow-building fever with stomach pain</small></li>
+      <li>Lassa fever<small>Reported in Ondo State every dry season</small></li>
+      <li>Stomach infections and cholera<small>With step-by-step ORS guidance</small></li>
+      <li>Colds, flu and sore throat<small>And when a cough means more</small></li>
+      <li>Urinary tract infections<small>Common, and easy to treat early</small></li>
+      <li>Ulcer and indigestion pain<small>Plus which painkillers make it worse</small></li>
+      <li>Headaches and migraine<small>Including exam-season tension headaches</small></li>
+      <li>Eye infection ("Apollo")<small>And what never to put in your eye</small></li>
+      <li>Skin rashes, hives and ringworm<small>Itchy, spreading or ring-shaped</small></li>
+      <li>Period pain<small>When it's normal and when it isn't</small></li>
+      <li>Stress, anxiety and poor sleep<small>Real symptoms, taken seriously</small></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section section-mist">
+  <div class="wrap split">
+    <div>
+      <h2>Two numbers worth saving now</h2>
+      <p class="muted">Both are free to call from any network in Nigeria.</p>
+    </div>
+    <div class="numbers">
+      <a href="tel:112"><b>112</b><span>National emergency line</span></a>
+      <a href="tel:6232"><b>6232</b><span>NCDC infectious disease line</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap row-between">
+    <div>
+      <h2 style="margin-bottom:.25rem">Your screenings stay private</h2>
+      <p class="muted" style="margin:0">Encrypted, never sold, and deleted whenever you ask. A doctor only sees a screening if you choose to share it.</p>
+    </div>
+    <a class="btn" href="/register/">Create a free account</a>
+  </div>
+</section>
+
+  </main>
+  <footer id="site-footer"></footer>
+  <script type="module" src="/assets/js/pages/home.js"></script>
+</body>
+</html>

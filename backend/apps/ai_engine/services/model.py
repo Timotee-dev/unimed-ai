@@ -181,7 +181,7 @@ def train(snapshot, per_condition=700, seed=7):
     candidates = {
         "logistic_regression": LogisticRegression(C=0.8, max_iter=3000),
         "bernoulli_naive_bayes": BernoulliNB(alpha=0.5),
-        "random_forest": RandomForestClassifier(n_estimators=150, min_samples_leaf=3, random_state=seed, n_jobs=1),
+        "random_forest": RandomForestClassifier(n_estimators=250, min_samples_leaf=3, random_state=seed, n_jobs=-1),
     }
     comparison = {}
     for name, clf in candidates.items():

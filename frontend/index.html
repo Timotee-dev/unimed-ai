@@ -26,6 +26,7 @@
         <a class="btn" href="/register/">Start a free screening</a>
         <a class="btn btn-quiet" href="/how-it-works/">See how it works</a>
       </div>
+      <p class="hero-emergency">Someone needs help right now? <a href="/first-aid/">Open the first-aid guides</a>. No account needed.</p>
     </div>
     <form class="try" id="try" novalidate>
       <label for="try-text">Try it: describe how you feel</label>
@@ -60,11 +61,11 @@
     <div>
       <h2>Danger signs are checked before anything else</h2>
       <p class="lede">Every answer you give is checked against 36 warning-sign rules drawn from WHO emergency triage, NCDC and IFRC first-aid guidance.</p>
-      <p class="muted">A stiff neck with fever, bleeding gums with fever, chest pain spreading to your arm. If anything like this comes up, the screening stops and tells you to get help, with a button to call 112.</p>
+      <p class="muted">A stiff neck with fever, bleeding gums with fever, chest pain spreading to your arm. If anything like this comes up, the screening stops and tells you to get help, with a button to call <span data-line-name>the UNIMED Health Line</span>.</p>
       <p class="muted">These rules work separately from the AI model, so a wrong prediction can never hide an emergency.</p>
     </div>
     <ul class="ladder" aria-label="Urgency levels">
-      <li class="urg urg-emergency"><i class="bar"></i><div><b>Emergency: act now</b><span>Call 112 or go to the nearest emergency unit.</span></div></li>
+      <li class="urg urg-emergency"><i class="bar"></i><div><b>Emergency: act now</b><span>Call the health line or go to the nearest emergency unit.</span></div></li>
       <li class="urg urg-urgent"><i class="bar"></i><div><b>Get seen today</b><span>Visit the health centre or a hospital before the day ends.</span></div></li>
       <li class="urg urg-see_soon"><i class="bar"></i><div><b>See a health worker in 1 to 3 days</b><span>Not an emergency, but it needs to be checked and maybe tested.</span></div></li>
       <li class="urg urg-self_care"><i class="bar"></i><div><b>Self-care at home</b><span>Clear steps to feel better, and the signs that mean you should go in.</span></div></li>
@@ -99,10 +100,10 @@
   <div class="wrap split">
     <div>
       <h2>Two numbers worth saving now</h2>
-      <p class="muted">Both are free to call from any network in Nigeria.</p>
+      <p class="muted">Save both on your phone before you need them.</p>
     </div>
     <div class="numbers">
-      <a href="tel:112"><b>112</b><span>National emergency line</span></a>
+      <a href="#" data-line-card><b data-line-phone></b><span data-line-name>UNIMED Health Line</span></a>
       <a href="tel:6232"><b>6232</b><span>NCDC infectious disease line</span></a>
     </div>
   </div>

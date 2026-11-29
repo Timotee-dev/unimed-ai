@@ -1,0 +1,3 @@
+name,kind,address,town,phone,latitude,longitude,open_24h,has_emergency_unit,hours,services,verified_on
+EXAMPLE University Health Centre,health_centre,Main campus near the library,Ondo,0800 000 0000,7.0900,4.8400,yes,no,Open 24 hours,first aid; malaria test; consultation,2026-12-01
+EXAMPLE Pharmacy Name,pharmacy,12 Example Road,Ondo,0800 000 0000,7.0950,4.8350,no,no,Mon to Sat 8am to 9pm,medicines; blood pressure check,2026-12-01

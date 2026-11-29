@@ -15,6 +15,7 @@ every AIModelVersion and shows it to administrators.
 """
 import hashlib
 import json
+import logging
 from datetime import datetime
 from functools import lru_cache
 from pathlib import Path
@@ -38,6 +39,7 @@ SEVERITY_PRIOR = {
     "urgent": [0.15, 0.45, 0.40],
 }
 REPORT_RATE = 0.88     # chance a symptom the person has gets reported
+logger = logging.getLogger(__name__)
 NEGATIVE_RATE = 0.4    # chance any symptom they don't have gets an explicit "no" during follow-up
 SAFETY_ASK_RATE = 0.95 # warning signs linked to a reported symptom are almost always asked
 
@@ -181,7 +183,7 @@ def train(snapshot, per_condition=700, seed=7):
     candidates = {
         "logistic_regression": LogisticRegression(C=0.8, max_iter=3000),
         "bernoulli_naive_bayes": BernoulliNB(alpha=0.5),
-        "random_forest": RandomForestClassifier(n_estimators=250, min_samples_leaf=3, random_state=seed, n_jobs=-1),
+        "random_forest": RandomForestClassifier(n_estimators=150, min_samples_leaf=3, random_state=seed, n_jobs=1),
     }
     comparison = {}
     for name, clf in candidates.items():
@@ -273,12 +275,18 @@ def _load(path, sha, version_pk, version_label):
 
 
 def get_active_model():
+    """The live model, or None. A missing or corrupt artefact must never break a screening:
+    the engine then falls back to knowledge-base scoring and records that in the result trace."""
     from apps.ai_engine.models import AIModelVersion
 
     version = AIModelVersion.objects.filter(is_active=True).first()
     if version is None:
         return None
-    return _load(version.artifact_path, version.artifact_sha256, version.pk, version.version)
+    try:
+        return _load(version.artifact_path, version.artifact_sha256, version.pk, version.version)
+    except Exception:
+        logger.exception("Could not load screening model %s. Using knowledge-base scoring instead.", version.version)
+        return None
 
 
 def metrics_markdown(metrics, summary, version):

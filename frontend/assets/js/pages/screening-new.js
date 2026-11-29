@@ -1,6 +1,10 @@
 import { get, post } from "../api.js";
+import { mountBodyMap, REGIONS } from "../body-map.js";
+import { icons } from "../icons.js";
+import { fillIcons } from "../screening-ui.js";
 import { appShell } from "../shell.js";
 import { $, $$, busy, clearFormErrors, el, mount, showFormErrors } from "../ui.js";
+import { attachVoice } from "../voice.js";
 
 const COMMON = ["fever", "headache", "body_aches", "fatigue", "cough", "runny_nose", "sore_throat", "diarrhoea", "vomiting", "abdominal_pain", "painful_urination", "rash"];
 
@@ -12,6 +16,7 @@ const selected = new Set();
 let recognised = [];
 let symptomsByCode = {};
 let groups = [];
+let map = { reset: () => {} };
 
 const me = await get("/users/me/");
 const sex = me.profile.sex;
@@ -43,8 +48,20 @@ function renderBrowse() {
       el("div", { class: "chips", style: "margin-top:.6rem" }, g.symptoms.map(chip)))));
 }
 
+function renderRegion(key) {
+  const region = REGIONS[key];
+  const blocks = region.groups.map(([label, codes]) => {
+    const items = codes.map((c) => symptomsByCode[c]).filter(Boolean);
+    return items.length ? el("div", { class: "picker-group" }, label ? el("h4", { text: label }) : null, el("div", { class: "chips" }, items.map(chip))) : null;
+  });
+  const back = el("button", { type: "button", class: "btn btn-quiet btn-small", text: "Show all symptoms" });
+  back.addEventListener("click", () => { map.reset(); renderBrowse(); });
+  mount(picker, el("div", { class: "row-between", style: "margin-bottom:.5rem" }, el("h3", { style: "margin:0", text: region.label }), back), blocks);
+}
+
 async function search(query) {
   if (!query) return renderBrowse();
+  map.reset();
   const results = (await get(`/symptoms/?q=${encodeURIComponent(query)}`)).filter(applies);
   if (!results.length) {
     mount(picker, el("p", { class: "muted", text: `No symptom matches "${query}". Try a different word, or describe it in the box above.` }));
@@ -96,6 +113,17 @@ $("#symptom-search").addEventListener("input", (e) => {
 groups = (await get("/symptoms/")).map((g) => ({ ...g, symptoms: g.symptoms.filter(applies) })).filter((g) => g.symptoms.length);
 groups.forEach((g) => g.symptoms.forEach((s) => { symptomsByCode[s.code] = s; }));
 renderBrowse();
+map = mountBodyMap($("#bodymap"), $("#bodymap-extra"), renderRegion);
+fillIcons(form, icons);
+attachVoice($("#mic"), description, $("#mic-status"));
+$("#mic").hidden = !(window.SpeechRecognition || window.webkitSpeechRecognition);
+
+get("/surveillance/areas/").then((areas) => {
+  if (!areas.length) return;
+  const select = $("#area");
+  areas.forEach((a) => select.append(el("option", { value: String(a.id), text: a.name })));
+  $("#area-field").hidden = false;
+}).catch(() => {});
 
 try {
   const draft = sessionStorage.getItem("unimed.draft");
@@ -125,6 +153,7 @@ form.addEventListener("submit", async (e) => {
     temperature_c: temp ? Number(temp) : null,
     is_pregnant: pregnancy === "yes" ? true : pregnancy === "no" ? false : null,
   };
+  if (form.elements.area.value) body.area = Number(form.elements.area.value);
   const button = $("#start-btn");
   busy(button, true, "Checking...");
   try {

@@ -1,0 +1,1260 @@
+[
+ {
+  "code": "cpr",
+  "title": "Not breathing: CPR",
+  "severity": "emergency",
+  "order": 1,
+  "summary": "The person doesn't respond when you shout and tap their shoulders, and isn't breathing normally (or is only gasping).",
+  "steps": [
+   "Shout for help and get someone to call {EMERGENCY} and find an ambulance or transport. Put your phone on speaker.",
+   "Lay the person on their back on a firm surface.",
+   "Kneel beside them. Put the heel of one hand in the centre of the chest, on the breastbone, and your other hand on top. Lock your fingers.",
+   "With straight arms and your shoulders over your hands, push hard and fast: 5 to 6 cm deep, 100 to 120 times a minute. Let the chest come all the way back up after each push.",
+   "If you're trained and willing, give 2 rescue breaths after every 30 pushes: tilt the head back, lift the chin, pinch the nose and breathe in until the chest rises. If not, just keep pushing without stopping.",
+   "Don't stop until the person starts breathing normally, trained help takes over, or you're too exhausted to continue. Swap with someone every 2 minutes if you can.",
+   "If they start breathing normally, put them in the recovery position and keep checking their breathing."
+  ],
+  "do_not": [
+   "Don't stop pushing to check for a pulse.",
+   "Don't worry about hurting them. Doing nothing is far more dangerous than imperfect CPR."
+  ],
+  "get_help": [
+   "Always. Someone who isn't breathing needs emergency care immediately."
+  ],
+  "keywords": [
+   "cpr",
+   "not breathing",
+   "unconscious",
+   "collapsed",
+   "cardiac arrest",
+   "chest compressions",
+   "heart stopped",
+   "resuscitation"
+  ],
+  "medicines": [],
+  "tool": "cpr_metronome",
+  "source": {
+   "name": "IFRC International First Aid, Resuscitation and Education Guidelines 2020",
+   "url": "https://www.ifrc.org/document/international-first-aid-resuscitation-and-education-guidelines"
+  }
+ },
+ {
+  "code": "choking",
+  "title": "Choking",
+  "severity": "emergency",
+  "order": 2,
+  "summary": "The person suddenly can't speak, breathe or cough, and may grab their throat. Often happens while eating.",
+  "steps": [
+   "Ask \"Are you choking?\" If they can cough, tell them to keep coughing hard. Coughing is the best way to clear it.",
+   "If they can't cough or breathe: stand behind them, support their chest with one hand, lean them forward, and give up to 5 sharp blows between the shoulder blades with the heel of your other hand.",
+   "Check their mouth after each blow and remove anything you can see easily.",
+   "If it's still stuck: stand behind them, put your arms around their waist, make a fist and place it just above the belly button. Grab your fist with your other hand and pull sharply inwards and upwards, up to 5 times.",
+   "Keep alternating 5 back blows and 5 abdominal thrusts until the object comes out.",
+   "If they become unresponsive, call {EMERGENCY} and start CPR.",
+   "Anyone who needed abdominal thrusts should be checked by a doctor afterwards, even if they feel fine."
+  ],
+  "do_not": [
+   "Don't put your fingers blindly into their mouth.",
+   "Don't give abdominal thrusts to someone who is heavily pregnant. Use chest thrusts instead."
+  ],
+  "get_help": [
+   "The object doesn't come out",
+   "They become unresponsive",
+   "After abdominal thrusts, to check for internal injury"
+  ],
+  "keywords": [
+   "choking",
+   "can't breathe",
+   "food stuck",
+   "something stuck in throat",
+   "heimlich"
+  ],
+  "medicines": [],
+  "source": {
+   "name": "IFRC International First Aid Guidelines 2020",
+   "url": "https://www.ifrc.org/document/international-first-aid-resuscitation-and-education-guidelines"
+  }
+ },
+ {
+  "code": "recovery_position",
+  "title": "Unconscious but breathing: recovery position",
+  "severity": "emergency",
+  "order": 3,
+  "summary": "The person won't wake up but is breathing normally. This position keeps their airway open and stops them choking on vomit.",
+  "steps": [
+   "Call {EMERGENCY}, or get someone else to.",
+   "Kneel beside them. Place the arm nearest you at a right angle to their body, palm up.",
+   "Bring their far arm across their chest and hold the back of that hand against their near cheek.",
+   "With your other hand, bend their far knee up, keeping the foot flat on the ground.",
+   "Pull on the bent knee to roll them towards you onto their side.",
+   "Tilt their head back gently and lift the chin so the airway stays open. Adjust the top leg so the hip and knee are at right angles.",
+   "Stay with them and check their breathing every minute. If it stops, start CPR."
+  ],
+  "do_not": [
+   "Don't give them anything to eat or drink.",
+   "Don't leave them alone.",
+   "If you think they've injured their neck or back (a fall or road accident), only move them if you must to keep the airway open."
+  ],
+  "get_help": [
+   "Always. Unconsciousness needs emergency care."
+  ],
+  "keywords": [
+   "unconscious",
+   "passed out",
+   "won't wake up",
+   "recovery position",
+   "unresponsive breathing"
+  ],
+  "medicines": [],
+  "source": {
+   "name": "IFRC International First Aid Guidelines 2020",
+   "url": "https://www.ifrc.org/document/international-first-aid-resuscitation-and-education-guidelines"
+  }
+ },
+ {
+  "code": "severe_bleeding",
+  "title": "Heavy bleeding",
+  "severity": "emergency",
+  "order": 4,
+  "summary": "Blood is flowing or spurting from a wound and doesn't stop.",
+  "steps": [
+   "Protect yourself if you can: wear gloves or put your hand in a clean plastic bag.",
+   "Press firmly and directly on the wound with a clean cloth, pad or your hand. Keep pressing hard without letting go for at least 10 minutes.",
+   "If blood soaks through, put another pad on top and keep pressing. Don't remove the first one.",
+   "Have the person lie down, and raise their legs if they look pale or faint.",
+   "Call {EMERGENCY} or arrange transport to hospital while you keep pressure on.",
+   "Once it's under control, bandage the pad firmly in place.",
+   "If blood is spurting from an arm or leg and pressure isn't working, and you know how, a tight band (tourniquet) 5 to 7 cm above the wound can be used. Note the time you applied it."
+  ],
+  "do_not": [
+   "Don't remove an object stuck in the wound. Press around it instead.",
+   "Don't keep lifting the cloth to check whether it has stopped."
+  ],
+  "get_help": [
+   "Bleeding doesn't stop after 10 minutes of firm pressure",
+   "The wound is deep, gaping or spurting",
+   "The person becomes pale, cold, sweaty or confused (shock)"
+  ],
+  "keywords": [
+   "bleeding",
+   "blood",
+   "cut",
+   "wound",
+   "stab",
+   "accident",
+   "haemorrhage"
+  ],
+  "medicines": [],
+  "source": {
+   "name": "IFRC International First Aid Guidelines 2020",
+   "url": "https://www.ifrc.org/document/international-first-aid-resuscitation-and-education-guidelines"
+  }
+ },
+ {
+  "code": "shock",
+  "title": "Shock after injury or blood loss",
+  "severity": "emergency",
+  "order": 5,
+  "summary": "Pale, cold, clammy skin, fast weak pulse, fast breathing, dizziness or confusion after bleeding, a burn, severe vomiting or a serious injury.",
+  "steps": [
+   "Call {EMERGENCY}.",
+   "Treat the cause if you can, such as pressing on a bleeding wound.",
+   "Lay them down and raise their legs about 30 cm, unless you suspect a broken leg or a head, neck or back injury.",
+   "Loosen tight clothing and keep them warm with a cloth or wrapper.",
+   "Reassure them and stay with them. Check breathing regularly."
+  ],
+  "do_not": [
+   "Don't give food or drink. They may need surgery.",
+   "Don't let them walk around."
+  ],
+  "get_help": [
+   "Always. Shock is life-threatening."
+  ],
+  "keywords": [
+   "shock",
+   "pale cold clammy",
+   "fainting after injury",
+   "blood loss"
+  ],
+  "medicines": [],
+  "source": {
+   "name": "IFRC International First Aid Guidelines 2020",
+   "url": "https://www.ifrc.org/document/international-first-aid-resuscitation-and-education-guidelines"
+  }
+ },
+ {
+  "code": "heart_attack",
+  "title": "Possible heart attack",
+  "severity": "emergency",
+  "order": 6,
+  "summary": "Chest pain or heavy pressure that may spread to the arm, jaw, neck or back, often with sweating, breathlessness or feeling sick.",
+  "steps": [
+   "Call {EMERGENCY} and arrange urgent transport to a hospital. Say you suspect a heart attack.",
+   "Help them sit down in a comfortable half-sitting position with knees bent, leaning against a wall or chair.",
+   "If they're 16 or over and not allergic to aspirin, give one 300 mg aspirin tablet to chew slowly.",
+   "If they have prescribed angina medicine (a GTN spray or tablet), help them use it.",
+   "Loosen tight clothing and keep them calm and still.",
+   "Stay with them and watch their breathing. If they stop responding and stop breathing normally, start CPR."
+  ],
+  "do_not": [
+   "Don't let them walk to the clinic. Bring transport to them.",
+   "Don't give aspirin if they're allergic to it, under 16, or have been told by a doctor not to take it."
+  ],
+  "get_help": [
+   "Always, immediately. Treatment works best in the first hour."
+  ],
+  "keywords": [
+   "heart attack",
+   "chest pain",
+   "crushing chest",
+   "pain in left arm",
+   "cardiac"
+  ],
+  "medicines": [
+   "aspirin_heart"
+  ],
+  "source": {
+   "name": "NHS: Heart attack",
+   "url": "https://www.nhs.uk/conditions/heart-attack/symptoms"
+  }
+ },
+ {
+  "code": "stroke",
+  "title": "Possible stroke",
+  "severity": "emergency",
+  "order": 7,
+  "summary": "Sudden face drooping, arm or leg weakness on one side, slurred speech or confusion. Think FAST: Face, Arms, Speech, Time.",
+  "steps": [
+   "Check FAST: ask them to smile (Face), raise both arms (Arms) and repeat a simple sentence (Speech).",
+   "If any one is abnormal, call {EMERGENCY} and get them to a hospital immediately. Time matters: every minute counts.",
+   "Note the exact time the symptoms started. Doctors will need it.",
+   "Keep them comfortable, lying with head and shoulders slightly raised, or in the recovery position if they're drowsy.",
+   "Stay with them and reassure them. Watch their breathing."
+  ],
+  "do_not": [
+   "Don't give anything to eat or drink. Swallowing may be affected.",
+   "Don't give aspirin. Some strokes are bleeds, and aspirin makes them worse.",
+   "Don't wait to see whether it gets better."
+  ],
+  "get_help": [
+   "Always, immediately."
+  ],
+  "keywords": [
+   "stroke",
+   "face drooping",
+   "slurred speech",
+   "one side weak",
+   "paralysis",
+   "fast"
+  ],
+  "medicines": [],
+  "source": {
+   "name": "NHS: Stroke",
+   "url": "https://www.nhs.uk/conditions/stroke/"
+  }
+ },
+ {
+  "code": "seizure",
+  "title": "Seizure (convulsion, fit)",
+  "severity": "emergency",
+  "order": 8,
+  "summary": "The person falls, stiffens and jerks uncontrollably. They may bite their tongue, wet themselves or stop responding.",
+  "steps": [
+   "Stay calm and note the time it starts.",
+   "Move hard or sharp objects away. Cushion their head with something soft, like a folded cloth or bag.",
+   "Loosen anything tight around the neck.",
+   "When the jerking stops, roll them into the recovery position and check their breathing.",
+   "Stay with them, speak calmly, and let them rest until they're fully awake. Confusion afterwards is normal."
+  ],
+  "do_not": [
+   "Don't hold them down or try to stop the movements.",
+   "Don't put anything in their mouth, including spoons, fingers or water. They can't swallow their tongue.",
+   "Don't give food or drink until they're fully alert.",
+   "Don't apply 'native' remedies such as onions, urine or kerosene."
+  ],
+  "get_help": [
+   "It's their first seizure",
+   "It lasts longer than 5 minutes, or another starts straight after",
+   "They're injured, pregnant, have a fever, or don't wake up properly"
+  ],
+  "keywords": [
+   "seizure",
+   "convulsion",
+   "fits",
+   "fitting",
+   "epilepsy",
+   "jerking"
+  ],
+  "medicines": [],
+  "source": {
+   "name": "IFRC International First Aid Guidelines 2020",
+   "url": "https://www.ifrc.org/document/international-first-aid-resuscitation-and-education-guidelines"
+  }
+ },
+ {
+  "code": "fainting",
+  "title": "Fainting",
+  "severity": "urgent",
+  "order": 9,
+  "summary": "A brief loss of consciousness, often after standing for long, heat, pain, fear, skipping meals or dehydration.",
+  "steps": [
+   "If someone feels faint: help them sit or lie down before they fall.",
+   "Lay them flat and raise their legs about 30 cm on a bag or chair. Blood flows back to the brain.",
+   "Loosen tight clothing and give them fresh air. Move people back from around them.",
+   "Most people wake within a minute. Let them rest lying down for 10 to 15 minutes.",
+   "Once fully alert, give sips of water and something sweet if they haven't eaten.",
+   "Help them sit up slowly, then stand slowly."
+  ],
+  "do_not": [
+   "Don't make them get up quickly.",
+   "Don't splash water on their face or slap them.",
+   "Don't give drinks while they're not fully awake."
+  ],
+  "get_help": [
+   "They don't wake up within a minute or two (treat as unconscious and call {EMERGENCY})",
+   "They had chest pain, a racing heart or breathlessness before fainting",
+   "They fainted during exercise, are pregnant, or it keeps happening",
+   "They were injured in the fall"
+  ],
+  "keywords": [
+   "fainting",
+   "fainted",
+   "passed out",
+   "collapsed",
+   "blackout",
+   "dizzy"
+  ],
+  "medicines": [],
+  "source": {
+   "name": "IFRC International First Aid Guidelines 2020",
+   "url": "https://www.ifrc.org/document/international-first-aid-resuscitation-and-education-guidelines"
+  }
+ },
+ {
+  "code": "asthma_attack",
+  "title": "Asthma attack",
+  "severity": "emergency",
+  "order": 10,
+  "summary": "Wheezing, tight chest and difficulty breathing in someone with asthma. Their reliever inhaler isn't helping as usual.",
+  "steps": [
+   "Sit them up straight. Don't let them lie down. Keep them calm.",
+   "Help them use their blue reliever inhaler: 1 puff every 30 to 60 seconds, up to 10 puffs. Shake it between puffs and use a spacer if they have one.",
+   "Loosen tight clothing and move them away from smoke, dust or whatever triggered it.",
+   "If they feel worse at any point, or aren't better after 10 puffs, call {EMERGENCY} and get them to hospital.",
+   "If help hasn't arrived after 10 minutes and they're no better, repeat the puffs (1 every 30 to 60 seconds, up to 10).",
+   "Even if the attack settles, they should be seen by a health worker the same day."
+  ],
+  "do_not": [
+   "Don't let them lie flat.",
+   "Don't leave them alone."
+  ],
+  "get_help": [
+   "No better after 10 puffs",
+   "Lips or fingers turning blue",
+   "Too breathless to speak or eat",
+   "They become drowsy or exhausted"
+  ],
+  "keywords": [
+   "asthma attack",
+   "wheezing",
+   "inhaler",
+   "can't breathe",
+   "tight chest"
+  ],
+  "medicines": [
+   "salbutamol"
+  ],
+  "source": {
+   "name": "NHS: Asthma attack",
+   "url": "https://www.nhs.uk/conditions/asthma/asthma-attack"
+  }
+ },
+ {
+  "code": "breathing_difficulty",
+  "title": "Severe difficulty breathing",
+  "severity": "emergency",
+  "order": 11,
+  "summary": "Struggling for breath, unable to finish sentences, lips or fingertips turning blue, or using neck and shoulder muscles to breathe.",
+  "steps": [
+   "Call {EMERGENCY} and arrange transport to hospital now.",
+   "Sit them upright, leaning slightly forward with arms resting on a table or their knees. This makes breathing easier.",
+   "Loosen tight clothing. Open windows and move them away from smoke, dust or fumes.",
+   "If they have a prescribed inhaler, help them use it.",
+   "Keep them calm. Breathe slowly with them: in through the nose, out through pursed lips.",
+   "If they become unresponsive and stop breathing normally, start CPR."
+  ],
+  "do_not": [
+   "Don't lay them flat.",
+   "Don't give food or drink."
+  ],
+  "get_help": [
+   "Always, immediately."
+  ],
+  "keywords": [
+   "can't breathe",
+   "breathless",
+   "difficulty breathing",
+   "blue lips",
+   "gasping"
+  ],
+  "medicines": [],
+  "source": {
+   "name": "WHO Emergency Triage Assessment and Treatment (ETAT)",
+   "url": "https://www.who.int/publications/i/item/9789241510219"
+  }
+ },
+ {
+  "code": "anaphylaxis",
+  "title": "Severe allergic reaction (anaphylaxis)",
+  "severity": "emergency",
+  "order": 12,
+  "summary": "Swelling of the face, lips, tongue or throat, difficulty breathing, wheezing, or feeling faint, often minutes after a food, medicine or insect sting.",
+  "steps": [
+   "Call {EMERGENCY} immediately and say \"anaphylaxis\".",
+   "If they have an adrenaline auto-injector (EpiPen), help them use it in the outer thigh straight away. It works through clothing.",
+   "If they're struggling to breathe, sit them up. If they feel faint, lay them down with legs raised. If pregnant, lie them on their left side.",
+   "Remove the trigger if you can, such as scraping out a bee sting.",
+   "If there's no improvement after 5 minutes and they have a second auto-injector, use it.",
+   "If they stop breathing normally, start CPR."
+  ],
+  "do_not": [
+   "Don't make them stand or walk, even if they feel better.",
+   "Don't rely on antihistamine tablets. They're too slow for anaphylaxis."
+  ],
+  "get_help": [
+   "Always, even if the adrenaline works. Symptoms can return hours later."
+  ],
+  "keywords": [
+   "anaphylaxis",
+   "allergic reaction",
+   "swollen lips",
+   "swollen throat",
+   "epipen",
+   "allergy"
+  ],
+  "medicines": [],
+  "source": {
+   "name": "IFRC International First Aid Guidelines 2020",
+   "url": "https://www.ifrc.org/document/international-first-aid-resuscitation-and-education-guidelines"
+  }
+ },
+ {
+  "code": "mild_allergy",
+  "title": "Mild allergic reaction",
+  "severity": "minor",
+  "order": 30,
+  "summary": "Itchy rash or hives, sneezing, itchy watery eyes or a runny nose, without any breathing trouble or face swelling.",
+  "steps": [
+   "Move away from or stop the suspected trigger (food, soap, plant, dust, medicine).",
+   "Wash the skin with water if the trigger touched it.",
+   "A cool damp cloth on itchy skin helps.",
+   "A non-drowsy antihistamine tablet from the pharmacy can ease symptoms.",
+   "Watch closely for the next hour for any face, lip or throat swelling or breathing difficulty."
+  ],
+  "do_not": [
+   "Don't take the medicine again if you think it caused the reaction. Tell a health worker."
+  ],
+  "get_help": [
+   "Any swelling of lips, face or throat, wheezing or breathing difficulty: treat as anaphylaxis",
+   "Rash spreading widely or with fever"
+  ],
+  "keywords": [
+   "allergy",
+   "hives",
+   "itchy rash",
+   "reaction"
+  ],
+  "medicines": [
+   "cetirizine"
+  ],
+  "source": {
+   "name": "NHS: Allergies",
+   "url": "https://www.nhs.uk/conditions/allergies/"
+  }
+ },
+ {
+  "code": "low_blood_sugar",
+  "title": "Low blood sugar (hypoglycaemia)",
+  "severity": "urgent",
+  "order": 13,
+  "summary": "Shaking, sweating, hunger, confusion, irritability or drowsiness, especially in someone with diabetes or who hasn't eaten for a long time.",
+  "steps": [
+   "If they're awake and can swallow, give 15 to 20 g of fast sugar: a glass (150 to 200 ml) of a regular soft drink or fruit juice, 4 to 5 glucose tablets, or 3 to 4 teaspoons of sugar dissolved in water.",
+   "Let them sit and rest.",
+   "Check after 15 minutes. If they're not better, give sugar again.",
+   "Once improved, give a snack such as bread, biscuits or a meal.",
+   "If they have a glucose meter, check their level."
+  ],
+  "do_not": [
+   "Don't give anything by mouth if they're drowsy or unconscious. Put them in the recovery position and call {EMERGENCY}.",
+   "Don't use diet or sugar-free drinks."
+  ],
+  "get_help": [
+   "No improvement after two rounds of sugar",
+   "They become unconscious or have a seizure",
+   "It keeps happening"
+  ],
+  "keywords": [
+   "low blood sugar",
+   "hypoglycaemia",
+   "diabetes",
+   "shaking sweating",
+   "hypo"
+  ],
+  "medicines": [],
+  "source": {
+   "name": "IFRC International First Aid Guidelines 2020",
+   "url": "https://www.ifrc.org/document/international-first-aid-resuscitation-and-education-guidelines"
+  }
+ },
+ {
+  "code": "burns",
+  "title": "Burns and scalds",
+  "severity": "urgent",
+  "order": 14,
+  "summary": "A burn from fire, hot water, hot oil, steam, a hot surface or chemicals.",
+  "steps": [
+   "Stop the burning: move away from the heat. If clothes are on fire: stop, drop and roll.",
+   "Cool the burn under cool or lukewarm running water for 20 minutes. Start as soon as possible. It still helps up to 3 hours later.",
+   "Remove rings, watches and clothing near the burn, unless they're stuck to the skin.",
+   "Cover loosely with cling film (laid on, not wrapped tightly) or a clean, non-fluffy cloth.",
+   "Keep the person warm. Cool the burn, not the whole body.",
+   "Paracetamol or ibuprofen can ease the pain.",
+   "For chemical burns, brush off any dry powder, then rinse with lots of running water for at least 20 minutes."
+  ],
+  "do_not": [
+   "Don't use ice, iced water, toothpaste, palm oil, butter, egg or any cream.",
+   "Don't burst blisters.",
+   "Don't peel off clothing that's stuck to the burn."
+  ],
+  "get_help": [
+   "Larger than the person's palm",
+   "On the face, hands, feet, genitals or a joint",
+   "Deep burns (white, brown or black skin), or burns that don't hurt",
+   "Electrical or chemical burns",
+   "Burns with breathing in smoke, or a hoarse voice"
+  ],
+  "keywords": [
+   "burn",
+   "scald",
+   "hot water",
+   "fire",
+   "hot oil",
+   "chemical burn"
+  ],
+  "medicines": [
+   "paracetamol",
+   "ibuprofen"
+  ],
+  "source": {
+   "name": "IFRC International First Aid Guidelines 2020",
+   "url": "https://www.ifrc.org/document/international-first-aid-resuscitation-and-education-guidelines"
+  }
+ },
+ {
+  "code": "electric_shock",
+  "title": "Electric shock",
+  "severity": "emergency",
+  "order": 15,
+  "summary": "Someone has touched a live wire, faulty appliance or fallen power line.",
+  "steps": [
+   "Don't touch them until the power is off. Switch off at the socket or main switch, or pull the plug.",
+   "If you can't switch it off, push them away from the source using something dry that doesn't conduct electricity, like a wooden broom or plastic chair, while standing on dry material.",
+   "Once safe, check if they're breathing. If not, call {EMERGENCY} and start CPR.",
+   "If breathing but unconscious, put them in the recovery position.",
+   "Cool any burns with running water for 20 minutes."
+  ],
+  "do_not": [
+   "Don't go near high-voltage lines. Stay at least 18 metres away and call for help.",
+   "Don't touch them with bare hands while they're still in contact with the power."
+  ],
+  "get_help": [
+   "Always after an electric shock, even if they seem fine. It can affect the heart."
+  ],
+  "keywords": [
+   "electric shock",
+   "electrocuted",
+   "electrocution",
+   "nepa wire",
+   "live wire"
+  ],
+  "medicines": [],
+  "source": {
+   "name": "IFRC International First Aid Guidelines 2020",
+   "url": "https://www.ifrc.org/document/international-first-aid-resuscitation-and-education-guidelines"
+  }
+ },
+ {
+  "code": "head_injury",
+  "title": "Head injury",
+  "severity": "urgent",
+  "order": 16,
+  "summary": "A blow to the head from a fall, accident, fight or sport.",
+  "steps": [
+   "Have them sit or lie down and rest.",
+   "Hold a cold compress (ice wrapped in a cloth, or a cold wet towel) on any swelling for 10 to 20 minutes.",
+   "Press on any bleeding scalp wound with a clean cloth.",
+   "Someone should stay with them and watch them closely for the next 24 hours.",
+   "Paracetamol can help with a headache."
+  ],
+  "do_not": [
+   "Don't let them drink alcohol or take sleeping tablets for 24 hours.",
+   "Don't let them go back to sport the same day."
+  ],
+  "get_help": [
+   "They were knocked out, even briefly",
+   "Vomiting, worsening headache, confusion, drowsiness or a seizure",
+   "Blood or clear fluid from the ears or nose",
+   "Weakness, blurred vision or slurred speech",
+   "A serious accident such as a car crash or a fall from height"
+  ],
+  "keywords": [
+   "head injury",
+   "hit head",
+   "fell",
+   "knock on head",
+   "concussion"
+  ],
+  "medicines": [
+   "paracetamol"
+  ],
+  "source": {
+   "name": "NHS: Head injury and concussion",
+   "url": "https://www.nhs.uk/conditions/head-injury-and-concussion/"
+  }
+ },
+ {
+  "code": "fracture",
+  "title": "Possible broken bone",
+  "severity": "urgent",
+  "order": 17,
+  "summary": "Pain, swelling, an odd shape, or being unable to move or put weight on a limb after a fall or accident.",
+  "steps": [
+   "Keep the injured part still in the position you found it.",
+   "Support it with a folded cloth, rolled newspaper or sling so it can't move. Splint it to the next joint above and below if you need to move them.",
+   "For an arm, make a sling from a wrapper or scarf.",
+   "Apply a cold pack wrapped in a cloth for up to 20 minutes to reduce swelling.",
+   "If bone is sticking out, cover it with a clean cloth and press around (not on) it to control bleeding.",
+   "Get them to a hospital for an X-ray."
+  ],
+  "do_not": [
+   "Don't try to straighten the limb or push a bone back in.",
+   "Don't let them eat or drink if the injury looks serious. They may need surgery.",
+   "Don't go to a bone setter for a suspected fracture."
+  ],
+  "get_help": [
+   "Bone through the skin",
+   "The limb is cold, blue or numb below the injury",
+   "Suspected neck, back, hip or thigh injury: don't move them, call {EMERGENCY}"
+  ],
+  "keywords": [
+   "broken bone",
+   "fracture",
+   "dislocated",
+   "bone",
+   "fell"
+  ],
+  "medicines": [
+   "paracetamol"
+  ],
+  "source": {
+   "name": "IFRC International First Aid Guidelines 2020",
+   "url": "https://www.ifrc.org/document/international-first-aid-resuscitation-and-education-guidelines"
+  }
+ },
+ {
+  "code": "sprain",
+  "title": "Sprain or strain",
+  "severity": "minor",
+  "order": 31,
+  "summary": "A twisted ankle, wrist or knee, or a pulled muscle, with pain and swelling but the limb still works.",
+  "steps": [
+   "Rest: stop the activity and avoid putting weight on it for 2 to 3 days.",
+   "Ice: apply ice or a cold pack wrapped in a cloth for 15 to 20 minutes every 2 to 3 hours.",
+   "Compression: wrap with an elastic bandage, firm but not tight.",
+   "Elevation: keep it raised above the level of the heart when you can.",
+   "Paracetamol or ibuprofen can help with pain.",
+   "After 2 to 3 days, start moving it gently."
+  ],
+  "do_not": [
+   "Avoid heat, alcohol, running and massage for the first 3 days."
+  ],
+  "get_help": [
+   "You can't put any weight on it",
+   "It looks deformed, or is numb or cold",
+   "No improvement after a week"
+  ],
+  "keywords": [
+   "sprain",
+   "twisted ankle",
+   "strain",
+   "pulled muscle",
+   "swollen ankle"
+  ],
+  "medicines": [
+   "paracetamol",
+   "ibuprofen"
+  ],
+  "source": {
+   "name": "NHS: Sprains and strains",
+   "url": "https://www.nhs.uk/conditions/sprains-and-strains/"
+  }
+ },
+ {
+  "code": "nosebleed",
+  "title": "Nosebleed",
+  "severity": "minor",
+  "order": 32,
+  "summary": "Bleeding from one or both nostrils, often from dry air (harmattan), picking or a knock.",
+  "steps": [
+   "Sit down and lean forward, not back.",
+   "Pinch the soft part of the nose, just above the nostrils, firmly for 10 to 15 minutes without letting go.",
+   "Breathe through your mouth and spit out any blood.",
+   "A cold cloth on the bridge of the nose can help.",
+   "Once it stops, avoid blowing your nose, picking it or bending down for 24 hours."
+  ],
+  "do_not": [
+   "Don't tilt your head back. You'll swallow blood.",
+   "Don't stuff tissue deep into the nose."
+  ],
+  "get_help": [
+   "Still bleeding after 20 minutes of pressure",
+   "After a hard blow to the head",
+   "Very heavy bleeding, or you feel faint",
+   "With fever or bleeding gums (possible Lassa fever): go to hospital"
+  ],
+  "keywords": [
+   "nosebleed",
+   "nose bleeding",
+   "blood from nose"
+  ],
+  "medicines": [],
+  "source": {
+   "name": "NHS: Nosebleed",
+   "url": "https://www.nhs.uk/conditions/nosebleed/"
+  }
+ },
+ {
+  "code": "snakebite",
+  "title": "Snakebite",
+  "severity": "emergency",
+  "order": 18,
+  "summary": "Bitten by a snake. Treat every bite as dangerous until a health worker says otherwise.",
+  "steps": [
+   "Move away from the snake.",
+   "Keep the person as still and calm as possible. Movement spreads venom.",
+   "Remove rings, watches, bangles and tight clothing near the bite before swelling starts.",
+   "Keep the bitten limb still and at or below heart level. Splint it loosely if you can.",
+   "Get them to a hospital immediately and carry them if you can. Call {EMERGENCY}.",
+   "Remember what the snake looked like, or take a photo from a safe distance. Don't try to catch it."
+  ],
+  "do_not": [
+   "Don't cut the wound or suck out venom.",
+   "Don't tie a tight tourniquet.",
+   "Don't apply black stone, herbs, ice or electric shock.",
+   "Don't give alcohol or painkillers like aspirin or ibuprofen."
+  ],
+  "get_help": [
+   "Always, for every snakebite."
+  ],
+  "keywords": [
+   "snakebite",
+   "snake bite",
+   "bitten by snake",
+   "venom"
+  ],
+  "medicines": [],
+  "source": {
+   "name": "WHO Snakebite envenoming fact sheet",
+   "url": "https://www.who.int/news-room/fact-sheets/detail/snakebite-envenoming"
+  }
+ },
+ {
+  "code": "animal_bite",
+  "title": "Dog or animal bite",
+  "severity": "urgent",
+  "order": 19,
+  "summary": "A bite or scratch from a dog, cat, monkey, bat or other animal. Rabies is fatal once symptoms start, but preventable if treated early.",
+  "steps": [
+   "Wash the wound straight away with soap and running water for 15 minutes. This greatly lowers the rabies risk.",
+   "Apply an antiseptic such as povidone-iodine or alcohol if you have it.",
+   "Press on any bleeding with a clean cloth, then cover loosely.",
+   "Go to a hospital the same day for rabies vaccination and a tetanus check, even if the bite looks small.",
+   "Find out if the animal is vaccinated, and if possible have it watched for 10 days."
+  ],
+  "do_not": [
+   "Don't stitch or tightly close the wound at home.",
+   "Don't wait to see if the animal falls sick before getting the vaccine."
+  ],
+  "get_help": [
+   "Always, the same day, for rabies vaccination"
+  ],
+  "keywords": [
+   "dog bite",
+   "animal bite",
+   "rabies",
+   "cat bite",
+   "monkey bite"
+  ],
+  "medicines": [],
+  "source": {
+   "name": "WHO Rabies fact sheet",
+   "url": "https://www.who.int/news-room/fact-sheets/detail/rabies"
+  }
+ },
+ {
+  "code": "sting",
+  "title": "Insect or scorpion sting",
+  "severity": "minor",
+  "order": 33,
+  "summary": "A bee, wasp or scorpion sting, or an insect bite, with pain, redness and swelling at the spot.",
+  "steps": [
+   "Remove a bee sting by scraping it out sideways with a fingernail or card.",
+   "Wash the area with soap and water.",
+   "Apply a cold compress for 10 minutes to reduce swelling and pain.",
+   "Raise the area if you can.",
+   "Paracetamol can help with pain, and an antihistamine with itching.",
+   "Watch for signs of a severe allergic reaction for the next hour."
+  ],
+  "do_not": [
+   "Don't squeeze the sting. More venom can go in.",
+   "Don't scratch."
+  ],
+  "get_help": [
+   "Swelling of face, lips or throat, or difficulty breathing: emergency",
+   "A scorpion sting with severe pain, sweating, vomiting or muscle twitching",
+   "Many stings at once",
+   "Increasing redness, warmth or pus over the next days"
+  ],
+  "keywords": [
+   "sting",
+   "bee sting",
+   "scorpion",
+   "insect bite",
+   "wasp"
+  ],
+  "medicines": [
+   "paracetamol",
+   "cetirizine"
+  ],
+  "source": {
+   "name": "NHS: Insect bites and stings",
+   "url": "https://www.nhs.uk/conditions/insect-bites-and-stings/"
+  }
+ },
+ {
+  "code": "poisoning",
+  "title": "Poisoning or overdose",
+  "severity": "emergency",
+  "order": 20,
+  "summary": "Someone has swallowed a chemical, kerosene, pesticide (like Sniper), bleach, or too much of a medicine.",
+  "steps": [
+   "Call {EMERGENCY} and get them to hospital now.",
+   "Find out what they took, how much and when. Take the container, packet or tablets with you.",
+   "If they're unconscious but breathing, put them in the recovery position. If not breathing, start CPR. Avoid mouth-to-mouth if the poison may be on their lips.",
+   "If the poison is on skin or clothing, remove the clothing and rinse the skin with lots of water.",
+   "If they're awake and the substance burned their mouth, they can rinse and spit out water."
+  ],
+  "do_not": [
+   "Don't make them vomit.",
+   "Don't give milk, palm oil, salt water or anything else to 'neutralise' it unless a health worker says so.",
+   "Don't wait for symptoms to appear."
+  ],
+  "get_help": [
+   "Always."
+  ],
+  "keywords": [
+   "poison",
+   "poisoning",
+   "overdose",
+   "swallowed chemical",
+   "sniper",
+   "kerosene",
+   "bleach",
+   "too many tablets"
+  ],
+  "medicines": [],
+  "source": {
+   "name": "IFRC International First Aid Guidelines 2020",
+   "url": "https://www.ifrc.org/document/international-first-aid-resuscitation-and-education-guidelines"
+  }
+ },
+ {
+  "code": "eye_chemical",
+  "title": "Chemical or object in the eye",
+  "severity": "urgent",
+  "order": 21,
+  "summary": "A chemical, sand, dust or another object has got into the eye.",
+  "steps": [
+   "For a chemical: rinse the eye immediately under gently running clean water for at least 20 minutes. Hold the eyelids open and tilt the head so water runs away from the other eye.",
+   "Remove contact lenses if you can.",
+   "For dust or sand: blink, then rinse with clean water.",
+   "Cover the eye lightly with a clean pad and go to a health facility, especially after a chemical."
+  ],
+  "do_not": [
+   "Don't rub the eye.",
+   "Don't try to remove an object stuck in the eye.",
+   "Don't put breast milk, urine or other home remedies in the eye."
+  ],
+  "get_help": [
+   "Any chemical in the eye",
+   "An object that's stuck, or anything that hit the eye at speed",
+   "Pain, blurred vision or redness that doesn't settle after rinsing"
+  ],
+  "keywords": [
+   "chemical in eye",
+   "something in eye",
+   "eye injury",
+   "sand in eye"
+  ],
+  "medicines": [],
+  "source": {
+   "name": "IFRC International First Aid Guidelines 2020",
+   "url": "https://www.ifrc.org/document/international-first-aid-resuscitation-and-education-guidelines"
+  }
+ },
+ {
+  "code": "drowning",
+  "title": "Drowning",
+  "severity": "emergency",
+  "order": 22,
+  "summary": "Someone has been pulled from water and isn't breathing normally, or is coughing and struggling.",
+  "steps": [
+   "Get them out of the water without putting yourself in danger. Reach with a pole, rope or anything that floats.",
+   "Call {EMERGENCY}.",
+   "If not breathing normally: give 5 rescue breaths first, then start CPR (30 pushes, 2 breaths).",
+   "If breathing: put them in the recovery position and keep them warm.",
+   "Anyone who nearly drowned should go to hospital, even if they seem fine."
+  ],
+  "do_not": [
+   "Don't jump in to rescue them unless you're trained.",
+   "Don't try to press water out of their stomach."
+  ],
+  "get_help": [
+   "Always."
+  ],
+  "keywords": [
+   "drowning",
+   "drowned",
+   "pulled from water",
+   "swimming"
+  ],
+  "medicines": [],
+  "source": {
+   "name": "IFRC International First Aid Guidelines 2020",
+   "url": "https://www.ifrc.org/document/international-first-aid-resuscitation-and-education-guidelines"
+  }
+ },
+ {
+  "code": "heat_stroke",
+  "title": "Heat exhaustion and heat stroke",
+  "severity": "urgent",
+  "order": 23,
+  "summary": "Weakness, headache, dizziness, heavy sweating and thirst in hot weather. Heat stroke is when the skin becomes hot and the person becomes confused.",
+  "steps": [
+   "Move them to a cool, shaded place and lay them down with legs slightly raised.",
+   "Remove extra clothing.",
+   "Cool them fast: wet the skin with water and fan them, or place cool wet cloths on the neck, armpits and groin.",
+   "If they're awake, give water or ORS to sip.",
+   "They should start to feel better within 30 minutes."
+  ],
+  "do_not": [
+   "Don't give painkillers to bring down heat stroke. They don't work for it.",
+   "Don't give drinks if they're confused or drowsy."
+  ],
+  "get_help": [
+   "Confusion, fainting, seizure or no sweating despite heat: heat stroke, call {EMERGENCY}",
+   "No improvement after 30 minutes of cooling"
+  ],
+  "keywords": [
+   "heat stroke",
+   "heat exhaustion",
+   "too hot",
+   "sun",
+   "overheated"
+  ],
+  "medicines": [
+   "ors"
+  ],
+  "source": {
+   "name": "IFRC International First Aid Guidelines 2020",
+   "url": "https://www.ifrc.org/document/international-first-aid-resuscitation-and-education-guidelines"
+  }
+ },
+ {
+  "code": "dehydration",
+  "title": "Severe diarrhoea and dehydration",
+  "severity": "urgent",
+  "order": 24,
+  "summary": "Frequent watery stool or vomiting with thirst, dry mouth, dizziness and little or dark urine.",
+  "steps": [
+   "Start ORS immediately: sip a cup (200 to 400 ml) after every loose stool, plus small sips often between.",
+   "If you vomit, wait 10 minutes and then continue more slowly: one sip every minute or two.",
+   "No ORS? Mix 6 level teaspoons of sugar and half a level teaspoon of salt in 1 litre of clean, cooled boiled water.",
+   "Keep eating light food when you can, such as pap, rice, bananas or bread.",
+   "Wash hands with soap after using the toilet and before eating, to protect others."
+  ],
+  "do_not": [
+   "Don't take anti-diarrhoea tablets if there's blood in the stool or a high fever.",
+   "Don't rely on soft drinks or energy drinks. They can make diarrhoea worse."
+  ],
+  "get_help": [
+   "Can't keep any fluids down",
+   "Large amounts of rice-water stool (possible cholera): go now",
+   "Blood in stool",
+   "Very little or no urine for 8 hours, confusion or extreme weakness"
+  ],
+  "keywords": [
+   "diarrhoea",
+   "dehydration",
+   "running stomach",
+   "vomiting",
+   "cholera",
+   "ors"
+  ],
+  "medicines": [
+   "ors"
+  ],
+  "source": {
+   "name": "WHO Diarrhoeal disease fact sheet",
+   "url": "https://www.who.int/news-room/fact-sheets/detail/diarrhoeal-disease"
+  }
+ },
+ {
+  "code": "high_fever",
+  "title": "High fever in an adult",
+  "severity": "urgent",
+  "order": 25,
+  "summary": "A temperature of 38°C or more, feeling very hot, shivering or sweating.",
+  "steps": [
+   "Rest, and wear light clothing. Use a light cover if shivering.",
+   "Drink plenty of fluids, such as water, ORS or juice, even if you don't feel thirsty.",
+   "Take paracetamol to bring the fever down and ease aches.",
+   "Sponge the skin with lukewarm (not cold) water, or use a fan.",
+   "Get a malaria test if you live in or have travelled to a malaria area. That's anywhere in Nigeria."
+  ],
+  "do_not": [
+   "Don't sponge with cold water or ice. It causes shivering, which raises the temperature.",
+   "Don't start antimalarials or antibiotics without a test.",
+   "Don't take ibuprofen if you have bleeding from gums or nose (possible Lassa fever)."
+  ],
+  "get_help": [
+   "Fever with a stiff neck, a rash that doesn't fade, confusion or unusual bleeding: emergency",
+   "Fever above 39.5°C, or fever lasting more than 3 days",
+   "Fever in pregnancy or with sickle cell disease: same day"
+  ],
+  "keywords": [
+   "fever",
+   "high temperature",
+   "body hot",
+   "hot body"
+  ],
+  "medicines": [
+   "paracetamol"
+  ],
+  "source": {
+   "name": "NHS: High temperature (fever) in adults",
+   "url": "https://www.nhs.uk/conditions/fever-in-adults/"
+  }
+ },
+ {
+  "code": "sickle_crisis",
+  "title": "Sickle cell pain crisis",
+  "severity": "urgent",
+  "order": 26,
+  "summary": "Sudden pain in the bones, back, chest or joints in someone with SS or SC genotype.",
+  "steps": [
+   "Drink plenty of water. Aim for at least 2 to 3 litres a day while in pain.",
+   "Keep warm. A warm (not hot) compress on painful areas helps.",
+   "Take paracetamol for pain. Ibuprofen can be added if you've used it safely before and have no kidney problems.",
+   "Rest, and try gentle distraction such as music or slow breathing.",
+   "If the pain isn't controlled at home within a few hours, go to the clinic."
+  ],
+  "do_not": [
+   "Don't use cold compresses or cold baths. Cold can make a crisis worse.",
+   "Don't wait if you have chest pain, breathlessness or fever."
+  ],
+  "get_help": [
+   "Fever of 38°C or more",
+   "Chest pain or difficulty breathing (acute chest syndrome): emergency",
+   "Severe headache, weakness, or trouble speaking",
+   "Pain not controlled by home painkillers"
+  ],
+  "keywords": [
+   "sickle cell",
+   "crisis",
+   "ss genotype",
+   "bone pain",
+   "sickler"
+  ],
+  "medicines": [
+   "paracetamol",
+   "ibuprofen"
+  ],
+  "source": {
+   "name": "NHS: Sickle cell disease",
+   "url": "https://www.nhs.uk/conditions/sickle-cell-disease/"
+  }
+ },
+ {
+  "code": "panic_attack",
+  "title": "Panic attack",
+  "severity": "minor",
+  "order": 34,
+  "summary": "A sudden rush of fear with a racing heart, fast breathing, shaking, sweating and feeling unable to breathe. Frightening, but not dangerous.",
+  "steps": [
+   "Remind yourself, or them, that it will pass, usually within 10 to 20 minutes.",
+   "Breathe slowly: in through the nose for 4 counts, hold for 2, out through the mouth for 6 counts.",
+   "Focus on your senses: name 5 things you can see, 4 you can touch and 3 you can hear.",
+   "Sit somewhere quiet and loosen tight clothing.",
+   "Afterwards, rest and drink some water."
+  ],
+  "do_not": [
+   "Don't breathe into a paper bag.",
+   "Don't use alcohol or someone else's tablets to calm down."
+  ],
+  "get_help": [
+   "Chest pain spreading to the arm or jaw, or you're not sure it's panic: treat as a possible heart problem",
+   "Panic attacks keep happening: see the university counselling unit"
+  ],
+  "keywords": [
+   "panic attack",
+   "anxiety attack",
+   "can't calm down",
+   "heart racing fear"
+  ],
+  "medicines": [],
+  "source": {
+   "name": "NHS: Panic disorder",
+   "url": "https://www.nhs.uk/mental-health/conditions/panic-disorder/"
+  }
+ },
+ {
+  "code": "crisis_support",
+  "title": "Someone talking about ending their life",
+  "severity": "emergency",
+  "order": 27,
+  "summary": "Someone says they want to die, harm themselves or that there's no point living.",
+  "steps": [
+   "Take it seriously. Stay with them, or make sure someone they trust is with them.",
+   "Ask directly and calmly: \"Are you thinking about killing yourself?\" Asking doesn't put the idea in their head.",
+   "Listen without judging, arguing or lecturing. Let them talk.",
+   "Remove things they could use to harm themselves, such as tablets, pesticides, ropes or blades, if it's safe to do so.",
+   "Get help together: call {EMERGENCY}, go to the nearest hospital, or contact the university counselling unit.",
+   "If they've already taken something or hurt themselves, treat it as an emergency and get them to hospital."
+  ],
+  "do_not": [
+   "Don't leave them alone if they're in immediate danger.",
+   "Don't promise to keep it a secret."
+  ],
+  "get_help": [
+   "Always. You don't have to handle this alone."
+  ],
+  "keywords": [
+   "suicide",
+   "want to die",
+   "self harm",
+   "kill myself",
+   "hopeless"
+  ],
+  "medicines": [],
+  "source": {
+   "name": "WHO mhGAP Intervention Guide",
+   "url": "https://www.who.int/publications/i/item/9789241549790"
+  }
+ },
+ {
+  "code": "pregnancy_emergency",
+  "title": "Danger signs in pregnancy",
+  "severity": "emergency",
+  "order": 28,
+  "summary": "Bleeding, severe headache with blurred vision, fits, severe belly pain, fever or breathlessness in pregnancy.",
+  "steps": [
+   "Go to the nearest hospital with maternity services immediately, and call {EMERGENCY}.",
+   "Bring her antenatal card if she has one.",
+   "While waiting, have her lie on her left side.",
+   "If she has a fit, protect her head and turn her onto her left side when it stops.",
+   "For bleeding, use clean pads and keep the used ones to show the health worker."
+  ],
+  "do_not": [
+   "Don't give herbal mixtures or 'agbo'.",
+   "Don't wait for the bleeding or pain to settle."
+  ],
+  "get_help": [
+   "Always, immediately."
+  ],
+  "keywords": [
+   "pregnant",
+   "pregnancy bleeding",
+   "pregnancy emergency"
+  ],
+  "medicines": [],
+  "source": {
+   "name": "WHO Pregnancy, Childbirth, Postpartum and Newborn Care",
+   "url": "https://www.who.int/publications/i/item/9789241549356"
+  }
+ },
+ {
+  "code": "waiting_for_help",
+  "title": "While waiting for emergency help",
+  "severity": "emergency",
+  "order": 29,
+  "summary": "General steps to keep someone safe until they reach a hospital or help arrives.",
+  "steps": [
+   "Stay with the person and keep them still and calm.",
+   "Keep their airway clear. If they become drowsy or vomit, turn them onto their side (recovery position).",
+   "Don't give food or drink. They may need treatment that requires an empty stomach.",
+   "Keep them comfortably warm, not hot.",
+   "Write down what happened and when symptoms started, any medicines they take, and allergies. Give this to the health worker.",
+   "Keep checking breathing. If they stop responding and stop breathing normally, start CPR."
+  ],
+  "do_not": [
+   "Don't give herbal mixtures, alcohol or someone else's medicine.",
+   "Don't leave them alone."
+  ],
+  "get_help": [
+   "Get them to hospital as quickly as possible. Arrange transport while you follow these steps."
+  ],
+  "keywords": [
+   "emergency",
+   "waiting for ambulance",
+   "what to do"
+  ],
+  "medicines": [],
+  "source": {
+   "name": "IFRC International First Aid Guidelines 2020",
+   "url": "https://www.ifrc.org/document/international-first-aid-resuscitation-and-education-guidelines"
+  }
+ },
+ {
+  "code": "infection_precautions",
+  "title": "Fever with bleeding: protect yourself and others",
+  "severity": "emergency",
+  "order": 35,
+  "summary": "Fever with bleeding from gums, nose or eyes can be Lassa fever. Care for the person while protecting others.",
+  "steps": [
+   "Get them to a hospital now, and tell staff about the bleeding and fever as soon as you arrive.",
+   "Limit how many people are in close contact with them.",
+   "Avoid touching blood, vomit, urine or stool with bare hands. Use gloves or a plastic bag over your hand.",
+   "Wash your hands with soap and water after any contact.",
+   "Call the NCDC on 6232 for advice."
+  ],
+  "do_not": [
+   "Don't share their cups, plates, towels or bedding.",
+   "Don't give ibuprofen or aspirin. They make bleeding worse."
+  ],
+  "get_help": [
+   "Always, immediately."
+  ],
+  "keywords": [
+   "lassa",
+   "bleeding fever",
+   "infection control"
+  ],
+  "medicines": [],
+  "source": {
+   "name": "NCDC Lassa fever advisory",
+   "url": "https://ncdc.gov.ng/"
+  }
+ }
+]

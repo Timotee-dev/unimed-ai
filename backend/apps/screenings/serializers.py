@@ -1,6 +1,8 @@
 from django.conf import settings
 from rest_framework import serializers
 
+from apps.core.contacts import fill
+
 from .models import ResultReport, ScreeningQuestion, ScreeningResult, ScreeningSession
 
 DISCLAIMER = (
@@ -11,7 +13,7 @@ URGENCY_HINT = {
     "self_care": "You can look after this at home for now. Watch for the signs listed below.",
     "see_soon": "Not an emergency, but it should be checked and possibly tested.",
     "urgent": "Visit the health centre or a hospital before the day ends.",
-    "emergency": "Call 112 or go to the nearest emergency unit.",
+    "emergency": "Call {EMERGENCY} or go to the nearest emergency unit.",
 }
 
 
@@ -22,6 +24,14 @@ class StartScreeningSerializer(serializers.Serializer):
     severity = serializers.ChoiceField(choices=ScreeningSession.Severity.choices)
     temperature_c = serializers.DecimalField(max_digits=4, decimal_places=1, required=False, allow_null=True, min_value=34, max_value=43)
     is_pregnant = serializers.BooleanField(required=False, allow_null=True, default=None)
+    area = serializers.IntegerField(required=False, allow_null=True, default=None)
+
+    def validate_area(self, value):
+        from apps.surveillance.models import CampusArea
+
+        if value is not None and not CampusArea.objects.filter(pk=value, is_active=True).exists():
+            raise serializers.ValidationError("Choose an area from the list.")
+        return value
 
 
 class AnswerSerializer(serializers.Serializer):
@@ -66,13 +76,13 @@ class ResultSerializer(serializers.ModelSerializer):
     class Meta:
         model = ScreeningResult
         fields = [
-            "outcome", "urgency", "urgency_label", "urgency_hint", "kind", "headline", "explanation", "uncertainty_note",
+            "outcome", "urgency", "urgency_label", "urgency_hint", "kind", "headline", "explanation", "uncertainty_note", "first_aid",
             "ai_findings", "warning_signs", "risk_factors", "clinical_guidance", "model", "professional_assessment",
             "disclaimer", "created_at",
         ]
 
     def get_urgency_hint(self, obj):
-        return URGENCY_HINT.get(obj.urgency, "")
+        return fill(URGENCY_HINT.get(obj.urgency, ""))
 
     def get_kind(self, obj):
         return obj.engine_trace.get("kind", "medical")
@@ -131,13 +141,22 @@ class ScreeningSerializer(serializers.ModelSerializer):
     questions = serializers.SerializerMethodField()
     result = serializers.SerializerMethodField()
     referral = serializers.SerializerMethodField()
+    follow_up = serializers.SerializerMethodField()
+    area_name = serializers.SerializerMethodField()
 
     class Meta:
         model = ScreeningSession
         fields = [
             "id", "status", "status_label", "description", "duration", "duration_label", "severity", "severity_label",
-            "temperature_c", "is_pregnant", "round", "reported_symptoms", "questions", "result", "referral", "created_at", "completed_at",
+            "temperature_c", "is_pregnant", "area_name", "round", "reported_symptoms", "questions", "result", "referral",
+            "follow_up", "created_at", "completed_at",
         ]
+
+    def get_follow_up(self, obj):
+        return follow_up_data(getattr(obj, "follow_up", None))
+
+    def get_area_name(self, obj):
+        return obj.area.name if obj.area_id else None
 
     def get_reported_symptoms(self, obj):
         return reported_symptoms(obj)
@@ -206,6 +225,18 @@ class ResultReportSerializer(serializers.ModelSerializer):
         model = ResultReport
         fields = ["id", "reason", "details", "status", "created_at"]
         read_only_fields = ["id", "status", "created_at"]
+
+
+def follow_up_data(f):
+    if f is None:
+        return None
+    from django.utils import timezone
+
+    return {
+        "due_at": f.due_at, "is_due": f.answered_at is None and f.due_at <= timezone.now(),
+        "response": f.response or None, "response_label": f.get_response_display() if f.response else None,
+        "saw_health_worker": f.saw_health_worker, "note": f.note, "answered_at": f.answered_at,
+    }
 
 
 def disclaimer_version():

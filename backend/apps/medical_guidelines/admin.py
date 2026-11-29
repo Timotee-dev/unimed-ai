@@ -1,6 +1,6 @@
 from django.contrib import admin
 
-from .models import Condition, ConditionSymptom, MedicalGuideline
+from .models import Condition, ConditionSymptom, FirstAidProtocol, MedicalGuideline
 
 
 class ConditionSymptomInline(admin.TabularInline):
@@ -21,4 +21,11 @@ class ConditionAdmin(admin.ModelAdmin):
 class MedicalGuidelineAdmin(admin.ModelAdmin):
     list_display = ("title", "kind", "condition", "review_status", "source_name")
     list_filter = ("kind", "review_status")
+    search_fields = ("title", "summary")
+
+
+@admin.register(FirstAidProtocol)
+class FirstAidProtocolAdmin(admin.ModelAdmin):
+    list_display = ("title", "severity", "review_status", "order")
+    list_filter = ("severity", "review_status")
     search_fields = ("title", "summary")

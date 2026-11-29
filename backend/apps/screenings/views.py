@@ -118,3 +118,54 @@ class ResultReportView(APIView):
         report = serializer.save(result=result, user=request.user)
         record("screening.result_reported", request, target=report, reason=report.reason)
         return Response(ResultReportSerializer(report).data, status=status.HTTP_201_CREATED)
+
+
+class FollowUpDueView(APIView):
+    """Check-ins that are due. Creates one in-app reminder per check-in the first time it's seen."""
+
+    permission_classes = [IsPatient]
+
+    def get(self, request):
+        from django.utils import timezone
+
+        from apps.notifications.services import notify
+
+        from .models import FollowUp
+        from .serializers import follow_up_data
+
+        due = FollowUp.objects.filter(
+            session__user=request.user, answered_at__isnull=True, due_at__lte=timezone.now()
+        ).select_related("session__result")
+        out = []
+        for f in due:
+            if f.reminded_at is None:
+                notify(request.user, "follow_up.due", "How are you feeling now?", body="Tell us how you're doing since your last screening.",
+                       link=f"/app/screening/result/?id={f.session.public_id}")
+                f.reminded_at = timezone.now()
+                f.save(update_fields=["reminded_at"])
+            out.append({"screening": str(f.session.public_id), "headline": f.session.result.headline if hasattr(f.session, "result") else "",
+                        "screened_at": f.session.created_at, **follow_up_data(f)})
+        return Response(out)
+
+
+class FollowUpAnswerView(APIView):
+    permission_classes = [IsPatient]
+
+    def post(self, request, pk):
+        from rest_framework import serializers as s
+
+        from .serializers import follow_up_data
+
+        class AnswerFollowUp(s.Serializer):
+            response = s.ChoiceField(choices=["better", "same", "worse"])
+            saw_health_worker = s.BooleanField(required=False, allow_null=True, default=None)
+            note = s.CharField(required=False, allow_blank=True, max_length=1000, default="")
+
+        session = own_session(request, pk)
+        if not hasattr(session, "result"):
+            return error("Finish the screening first.")
+        data = AnswerFollowUp(data=request.data)
+        data.is_valid(raise_exception=True)
+        follow_up, advice = services.answer_follow_up(session, **data.validated_data)
+        record("screening.follow_up_answered", request, target=session, response=follow_up.response)
+        return Response({"follow_up": follow_up_data(follow_up), "advice": advice})

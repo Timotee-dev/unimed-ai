@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>First aid | UNIMED AI</title>
+  <meta name="description" content="Step-by-step first aid for emergencies and everyday problems: CPR, choking, bleeding, burns, seizures, fever and more.">
+  <meta name="theme-color" content="#0e2a47">
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="preload" href="/assets/fonts/atkinson-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/atkinson-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/main.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header id="site-header"></header>
+  <main id="main">
+
+<div class="wrap page-head">
+  <h1>First aid</h1>
+  <p class="lede">Clear steps for what to do right now, until you reach a hospital or help arrives. No account needed.</p>
+  <div class="fa-search">
+    <label for="fa-q" class="sr-only">What's happening?</label>
+    <input class="input" id="fa-q" type="search" placeholder="What's happening? e.g. not breathing, burn, fit, bleeding" autocomplete="off">
+  </div>
+  <p class="small muted" style="margin-top:.75rem">In an emergency, call <a href="#" data-line>the UNIMED Health Line</a> first, then follow the steps.</p>
+  <p class="row" style="margin-top:1rem"><a class="btn btn-danger btn-small" href="/sos/">SOS: get help now</a><a class="btn btn-quiet btn-small" href="/care/">Find care near you</a></p>
+  <p class="small" id="offline-ready" hidden><span class="badge badge-teal">Saved for offline use</span> These guides now work on this device without internet.</p>
+</div>
+<div class="wrap" style="padding-bottom:4rem">
+  <div id="fa-list"><p class="loading">Loading...</p></div>
+</div>
+
+  </main>
+  <footer id="site-footer"></footer>
+  <script type="module" src="/assets/js/pages/first-aid.js"></script>
+</body>
+</html>

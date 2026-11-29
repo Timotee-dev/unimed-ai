@@ -1,4 +1,5 @@
 from django.db import connection
+from django.utils import timezone
 
 from apps.audit.models import AuditLog
 from apps.core.testing import EngineTestCase
@@ -105,3 +106,48 @@ class ScreeningFlowTests(EngineTestCase):
         from rest_framework.test import APIClient
 
         self.assertIn(APIClient().get("/api/screenings/").status_code, (401, 403))
+
+
+class FollowUpTests(EngineTestCase):
+    def setUp(self):
+        self.user = self.make_user()
+        self.api = self.client_for(self.user)
+
+    def finish(self, data):
+        res = self.api.post("/api/screenings/", data, format="json").json()
+        if res["status"] == "awaiting_answers":
+            res = self.api.post(f"/api/screenings/{res['id']}/responses/", {"finish": True}, format="json").json()
+        return res
+
+    def test_follow_up_created_and_due_later(self):
+        from .models import FollowUp
+
+        body = self.finish(START)
+        self.assertFalse(body["follow_up"]["is_due"])
+        self.assertEqual(self.api.get("/api/screenings/follow-ups/").json(), [])
+        FollowUp.objects.update(due_at=timezone.now())
+        due = self.api.get("/api/screenings/follow-ups/").json()
+        self.assertEqual(len(due), 1)
+        self.assertEqual(self.user.notifications.filter(kind="follow_up.due").count(), 1)
+        self.api.get("/api/screenings/follow-ups/")  # no duplicate reminder
+        self.assertEqual(self.user.notifications.filter(kind="follow_up.due").count(), 1)
+
+    def test_emergency_follow_up_is_sooner(self):
+        body = self.finish({"symptoms": ["fever", "stiff_neck"], "duration": "less_than_day", "severity": "severe"})
+        from datetime import datetime
+
+        due = datetime.fromisoformat(body["follow_up"]["due_at"].replace("Z", "+00:00"))
+        self.assertLess((due - timezone.now()).total_seconds(), 7 * 3600)
+
+    def test_answer_worse_gives_escalation(self):
+        body = self.finish(START)
+        res = self.api.post(f"/api/screenings/{body['id']}/follow-up/", {"response": "worse", "saw_health_worker": False}, format="json").json()
+        self.assertEqual(res["follow_up"]["response"], "worse")
+        self.assertEqual(res["advice"]["level"], "act")
+        self.assertNotIn("{EMERGENCY}", " ".join(res["advice"]["steps"]))
+        self.assertEqual(self.api.get("/api/screenings/follow-ups/").json(), [])
+
+    def test_other_users_cannot_answer(self):
+        body = self.finish(START)
+        other = self.client_for(self.make_user(email="o@test.ng"))
+        self.assertEqual(other.post(f"/api/screenings/{body['id']}/follow-up/", {"response": "better"}, format="json").status_code, 404)

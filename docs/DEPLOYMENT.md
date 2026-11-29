@@ -40,8 +40,26 @@ python manage.py createsuperuser
 
 The superuser gets the admin role and can sign in at `/admin/` (the platform dashboard) or `/django-admin/` (Django's built-in admin). Don't run `seed_demo` in production, or delete the demo accounts afterwards.
 
+Then load the places the team has checked, and rename the starting campus areas (Admin, then Outbreak watch) to real hostel names:
+
+```
+python manage.py import_facilities docs/facilities-template.csv
+```
+
+## Follow-up reminders
+
+Create a Render **Cron Job** from the same repository, schedule `0 * * * *`, command `cd backend && python manage.py send_followup_reminders`, with the same environment variables as the web service. It emails people whose check-in is due. Without it, check-ins still appear in the app; only the email is skipped.
+
+## Notes
+
+* Licence documents from professional applications are stored in PostgreSQL, not on disk, so they survive redeploys. No Cloudinary account is needed.
+* Rate limits are per IP address for signed-out visitors, and a whole campus can share one address. Defaults are generous (`THROTTLE_ANON=1000/hour`, `THROTTLE_PUBLIC_READ=10000/hour`, `THROTTLE_AUTH=30/minute`). Adjust them with environment variables if needed.
+* The site asks the browser for location (SOS, Find care) and the microphone (voice input). Both need HTTPS, which Render provides.
+* After changing first-aid, SOS, Medical ID or Find care pages, styles or scripts, bump `VERSION` in `frontend/sw.js` so phones pick up the new offline copy.
+
 ## 5. Before real users
 
 * Have a UNIMED clinician review the warning-sign rules (Admin, then Warning-sign rules) and the guidance text, and record each sign-off.
+* Have a fluent speaker and a clinician check each Pidgin and Yoruba translation before approving it (Admin, then Translations).
 * Replace the demo accounts.
 * Check `python manage.py check --deploy` shows no warnings.

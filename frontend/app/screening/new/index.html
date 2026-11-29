@@ -28,19 +28,37 @@
     <div class="form-error" role="alert" tabindex="-1" hidden></div>
     <section class="panel">
       <div class="field">
-        <label for="description">In your own words</label>
+        <div class="row-between">
+          <label for="description">In your own words</label>
+          <button class="btn btn-quiet btn-small mic" type="button" id="mic" aria-pressed="false" hidden><span data-icon="mic"></span><span>Speak</span></button>
+        </div>
         <textarea class="input" id="description" name="description" maxlength="1000" placeholder="e.g. I've had a headache and fever since yesterday, and my body is weak"></textarea>
+        <p class="small muted" id="mic-status" aria-live="polite" style="margin:.35rem 0 0"></p>
         <div id="recognised" aria-live="polite" class="chips" style="margin-top:.5rem"></div>
       </div>
     </section>
 
     <section class="panel" style="margin-top:1.25rem">
       <h2>Or choose your symptoms</h2>
+      <p class="muted small" style="margin-top:-.25rem">Tap where it hurts, or search.</p>
+      <div class="bodymap">
+        <div>
+          <div id="bodymap"></div>
+          <div class="chips" id="bodymap-extra" style="margin-top:.75rem">
+            <button type="button" class="chip chip-pick" data-region="back" aria-pressed="false">Back</button>
+            <button type="button" class="chip chip-pick" data-region="skin" aria-pressed="false">Skin</button>
+            <button type="button" class="chip chip-pick" data-region="whole" aria-pressed="false">All over</button>
+            <button type="button" class="chip chip-pick" data-region="mind" aria-pressed="false">Mood and sleep</button>
+          </div>
+        </div>
+        <div class="bodymap-side">
       <div class="field picker-search">
         <label for="symptom-search" class="sr-only">Search symptoms</label>
         <input class="input" id="symptom-search" type="search" placeholder="Search, e.g. stomach pain, catarrh, swollen feet" autocomplete="off">
       </div>
       <div id="picker" class="picker-results"><p class="loading">Loading symptoms...</p></div>
+        </div>
+      </div>
     </section>
 
     <section class="panel" style="margin-top:1.25rem">
@@ -62,8 +80,13 @@
         </div>
       </fieldset>
       <details class="more" id="more">
-        <summary>Add temperature or pregnancy details</summary>
+        <summary>Add temperature, pregnancy or where you stay</summary>
         <div class="grid-2" style="margin-top:1rem">
+          <div class="field" id="area-field" hidden>
+            <label for="area">Where on campus do you stay? (optional)</label>
+            <select class="input" id="area" name="area"><option value="">Prefer not to say</option></select>
+            <p class="small muted" style="margin:.35rem 0 0">This helps the health centre spot illness spreading in one hostel. It isn't shown with your name.</p>
+          </div>
           <div class="field"><label for="temperature_c">Temperature, if you measured it (&deg;C)</label><input class="input" id="temperature_c" name="temperature_c" type="number" inputmode="decimal" step="0.1" min="34" max="43" placeholder="e.g. 38.4"></div>
           <fieldset class="fieldset" id="pregnancy-field">
             <legend>Could you be pregnant?</legend>

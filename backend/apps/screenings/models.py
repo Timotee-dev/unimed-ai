@@ -64,6 +64,8 @@ class ScreeningSession(models.Model):
     is_pregnant = models.BooleanField(null=True, blank=True)
     # Snapshot of profile facts at the time of screening (age band, sex, genotype)
     context = models.JSONField(default=dict, blank=True)
+    area = models.ForeignKey("surveillance.CampusArea", null=True, blank=True, on_delete=models.SET_NULL, related_name="screenings",
+                             help_text="Optional hostel or area, used only for anonymous outbreak counts")
     round = models.PositiveSmallIntegerField(default=0)
     pending_question_codes = models.JSONField(default=list, blank=True)
     model_version = models.ForeignKey("ai_engine.AIModelVersion", null=True, blank=True, on_delete=models.SET_NULL, related_name="+")
@@ -128,6 +130,7 @@ class ScreeningResult(models.Model):
     seek_care_if = models.JSONField(default=list)
     sources = models.JSONField(default=list)
     uncertainty_note = models.TextField(blank=True)
+    first_aid = models.JSONField(default=dict, blank=True, help_text="First-aid guides, symptom relief and medicine advice shown with the result")
     engine_trace = models.JSONField(default=dict, blank=True, help_text="Internal: inputs, scores and rules that produced this result")
     disclaimer_version = models.CharField(max_length=20)
     created_at = models.DateTimeField(auto_now_add=True)
@@ -178,3 +181,23 @@ class ResultReport(models.Model):
     details = models.TextField(blank=True, max_length=1000)
     status = models.CharField(max_length=20, choices=Status.choices, default=Status.OPEN)
     created_at = models.DateTimeField(auto_now_add=True)
+
+
+class FollowUp(models.Model):
+    """'How are you feeling now?' check-in after a screening."""
+
+    class Response(models.TextChoices):
+        BETTER = "better", "Better"
+        SAME = "same", "About the same"
+        WORSE = "worse", "Worse"
+
+    session = models.OneToOneField(ScreeningSession, on_delete=models.CASCADE, related_name="follow_up")
+    due_at = models.DateTimeField(db_index=True)
+    response = models.CharField(max_length=10, choices=Response.choices, blank=True)
+    saw_health_worker = models.BooleanField(null=True, blank=True)
+    note = models.TextField(blank=True, max_length=1000)
+    answered_at = models.DateTimeField(null=True, blank=True)
+    reminded_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        ordering = ["due_at"]

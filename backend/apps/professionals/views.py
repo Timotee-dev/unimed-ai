@@ -15,7 +15,15 @@ from apps.screenings.serializers import ResultSerializer, reported_symptoms
 from .models import HealthcareProfessional, ProfessionalReview, ProfessionalVerification
 
 MAX_DOC_BYTES = 5 * 1024 * 1024
-ALLOWED_DOC_TYPES = {"application/pdf", "image/jpeg", "image/png"}
+# Checked against the file's first bytes, not just the name or the browser's claim.
+SIGNATURES = {b"%PDF": "application/pdf", b"\x89PNG": "image/png", b"\xff\xd8\xff": "image/jpeg"}
+
+
+def sniff(head):
+    for magic, mime in SIGNATURES.items():
+        if head.startswith(magic):
+            return mime
+    return None
 
 
 class ApplySerializer(serializers.Serializer):
@@ -29,7 +37,9 @@ class ApplySerializer(serializers.Serializer):
     def validate_document(self, file):
         if file.size > MAX_DOC_BYTES:
             raise serializers.ValidationError("The file must be 5 MB or smaller.")
-        if getattr(file, "content_type", "") not in ALLOWED_DOC_TYPES:
+        head = file.read(8)
+        file.seek(0)
+        if sniff(head) is None:
             raise serializers.ValidationError("Upload a PDF, JPG or PNG.")
         return file
 
@@ -65,7 +75,14 @@ class ApplyView(APIView):
         data = serializer.validated_data
         document = data.pop("document", None)
         professional, _ = HealthcareProfessional.objects.update_or_create(user=request.user, defaults={**data, "is_verified": False})
-        verification = ProfessionalVerification.objects.create(professional=professional, document=document or "")
+        verification = ProfessionalVerification(professional=professional)
+        if document:
+            data = document.read()
+            verification.document_data = data
+            verification.document_type = sniff(data[:8])
+            verification.document_size = len(data)
+            verification.document_name = (document.name or "document").rsplit("/", 1)[-1][:150]
+        verification.save()
         record("professional.applied", request, target=verification)
         return Response(ProfessionalSerializer(professional).data, status=status.HTTP_201_CREATED)
 

@@ -2,6 +2,8 @@ from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
+from apps.medical_guidelines.views import PublicReadThrottle
+
 from .models import Symptom
 from .serializers import SymptomSerializer
 
@@ -10,6 +12,7 @@ class SymptomListView(APIView):
     """All active symptoms, grouped by category. Small enough to send in one response."""
 
     permission_classes = [AllowAny]
+    throttle_classes = [PublicReadThrottle]
 
     def get(self, request):
         query = (request.query_params.get("q") or "").strip().lower()
@@ -33,6 +36,7 @@ class UnderstandView(APIView):
     """Recognise symptoms in a short description. Powers the live preview while typing."""
 
     permission_classes = [AllowAny]
+    throttle_classes = [PublicReadThrottle]
 
     def post(self, request):
         from apps.ai_engine.services.extraction import extract_symptoms

@@ -22,7 +22,7 @@ from apps.ai_engine.models import AIModelVersion, RedFlagRule
 from apps.audit.models import AuditLog
 from apps.audit.services import record
 from apps.core.permissions import IsAdminRole
-from apps.medical_guidelines.models import Condition
+from apps.medical_guidelines.models import Condition, FirstAidProtocol
 from apps.notifications.models import ContactMessage
 from apps.notifications.services import notify
 from apps.professionals.models import ProfessionalVerification
@@ -73,7 +73,8 @@ class DashboardView(AdminView):
             "pending_verifications": ProfessionalVerification.objects.filter(status="pending").count(),
             "open_reports": ResultReport.objects.filter(status="open").count(),
             "unhandled_messages": ContactMessage.objects.filter(handled=False).count(),
-            "rules_pending_review": RedFlagRule.objects.filter(review_status="pending", is_active=True).count(),
+            "rules_pending_review": RedFlagRule.objects.filter(is_active=True).exclude(review_status="approved").count(),
+            "guides_pending_review": FirstAidProtocol.objects.exclude(review_status="approved").count(),
             "active_model": {
                 "version": active.version, "algorithm": active.algorithm,
                 "vignette_top3": active.metrics.get("clinical_vignettes", {}).get("top3_accuracy"),
@@ -121,7 +122,8 @@ def verification_row(v):
     p = v.professional
     return {
         "id": v.pk, "status": v.status, "submitted_at": v.submitted_at, "reviewed_at": v.reviewed_at, "notes": v.reviewer_notes,
-        "document_url": v.document.url if v.document else None,
+        "document_url": f"/api/admin/verifications/{v.pk}/document/" if v.document_size else None,
+        "document_name": v.document_name,
         "professional": {"name": p.user.get_full_name(), "email": p.user.email, "profession": p.get_profession_display(),
                          "regulator": p.regulator, "license_number": p.license_number, "institution": p.institution, "specialty": p.specialty},
     }
@@ -129,11 +131,28 @@ def verification_row(v):
 
 class VerificationListView(AdminView):
     def get(self, request):
-        qs = ProfessionalVerification.objects.select_related("professional__user")
+        qs = ProfessionalVerification.objects.select_related("professional__user").defer("document_data")
         status_filter = request.query_params.get("status", "pending")
         if status_filter != "all":
             qs = qs.filter(status=status_filter)
         return paginate(request, qs, self, verification_row)
+
+
+class VerificationDocumentView(AdminView):
+    """Download an applicant's licence document. Every download is audited."""
+
+    def get(self, request, pk):
+        from django.http import HttpResponse
+
+        v = get_object_or_404(ProfessionalVerification, pk=pk)
+        if not v.document_size:
+            return err("This application has no document.", 404)
+        record("admin.verification_document_viewed", request, target=v)
+        ext = {"application/pdf": "pdf", "image/png": "png", "image/jpeg": "jpg"}.get(v.document_type, "bin")
+        response = HttpResponse(bytes(v.document_data), content_type=v.document_type or "application/octet-stream")
+        response["Content-Disposition"] = f'attachment; filename="licence-{v.pk}.{ext}"'
+        response["X-Content-Type-Options"] = "nosniff"
+        return response
 
 
 class VerificationDecisionView(AdminView):
@@ -210,7 +229,15 @@ class ModelListView(AdminView):
         agreement = None
         if reviews.exists():
             agreement = round(reviews.filter(agrees_with_screening=True).count() / reviews.count(), 3)
-        return Response({"models": [model_row(m) for m in models], "professional_agreement": agreement, "reviews_counted": reviews.count()})
+        from apps.screenings.models import FollowUp
+
+        outcomes = {}
+        for f in FollowUp.objects.exclude(response="").select_related("session__result"):
+            top = next((i.label for i in f.session.result.indicators.all() if i.kind == "condition_match"), "No clear match") if hasattr(f.session, "result") else "Unknown"
+            row = outcomes.setdefault(top, {"condition": top, "better": 0, "same": 0, "worse": 0})
+            row[f.response] += 1
+        return Response({"models": [model_row(m) for m in models], "professional_agreement": agreement, "reviews_counted": reviews.count(),
+                         "follow_up_outcomes": sorted(outcomes.values(), key=lambda r: -(r["better"] + r["same"] + r["worse"]))})
 
 
 class ModelActivateView(AdminView):
@@ -229,7 +256,24 @@ class ModelActivateView(AdminView):
 def rule_row(r):
     return {"id": r.pk, "code": r.code, "title": r.title, "level": r.level, "logic": r.logic, "message": r.message,
             "actions": r.actions, "source": r.source, "review_status": r.review_status, "reviewed_at": r.reviewed_at,
-            "reviewed_by": r.reviewed_by.get_full_name() if r.reviewed_by else None, "is_active": r.is_active}
+            "reviewed_by": r.reviewed_by.get_full_name() if r.reviewed_by else None, "clinician": r.clinician, "is_active": r.is_active}
+
+
+def apply_review(request, obj):
+    """Shared by rules and first-aid guides. Approval needs the reviewing clinician's name."""
+    status_value = request.data.get("review_status")
+    clinician = (request.data.get("clinician") or "").strip()[:150]
+    if status_value not in ("pending", "approved", "changes_requested"):
+        return "Invalid review status."
+    if status_value == "approved" and not clinician:
+        return "Enter the name of the clinician who reviewed it."
+    obj.review_status = status_value
+    obj.clinician = clinician if status_value != "pending" else ""
+    obj.reviewed_by = request.user if status_value != "pending" else None
+    obj.reviewed_at = timezone.now() if status_value != "pending" else None
+    obj.save()
+    record(f"admin.{obj.__class__.__name__.lower()}_reviewed", request, target=obj, status=status_value, clinician=clinician)
+    return None
 
 
 class RuleListView(AdminView):
@@ -240,15 +284,32 @@ class RuleListView(AdminView):
 class RuleReviewView(AdminView):
     def post(self, request, pk):
         rule = get_object_or_404(RedFlagRule, pk=pk)
-        status_value = request.data.get("review_status")
-        if status_value not in ("pending", "approved", "changes_requested"):
-            return err("Invalid review status.")
-        rule.review_status = status_value
-        rule.reviewed_by = request.user
-        rule.reviewed_at = timezone.now()
-        rule.save()
-        record("admin.rule_reviewed", request, target=rule, status=status_value, reviewer_note=request.data.get("note", ""))
-        return Response(rule_row(rule))
+        problem = apply_review(request, rule)
+        return err(problem) if problem else Response(rule_row(rule))
+
+
+def guide_row(g):
+    from apps.core.contacts import fill
+
+    return {"id": g.pk, "code": g.code, "title": g.title, "severity": g.severity, "summary": fill(g.summary), "steps": fill(g.steps),
+            "do_not": fill(g.do_not), "get_help": fill(g.get_help), "source": g.source_name, "review_status": g.review_status,
+            "clinician": g.clinician, "reviewed_at": g.reviewed_at}
+
+
+class FirstAidReviewListView(AdminView):
+    def get(self, request):
+        from apps.medical_guidelines.models import FirstAidProtocol
+
+        return Response([guide_row(g) for g in FirstAidProtocol.objects.all()])
+
+
+class FirstAidReviewView(AdminView):
+    def post(self, request, pk):
+        from apps.medical_guidelines.models import FirstAidProtocol
+
+        guide = get_object_or_404(FirstAidProtocol, pk=pk)
+        problem = apply_review(request, guide)
+        return err(problem) if problem else Response(guide_row(guide))
 
 
 def question_row(q):
@@ -346,3 +407,55 @@ class ContactMessageListView(AdminView):
     def post(self, request):
         ContactMessage.objects.filter(pk=request.data.get("id")).update(handled=True)
         return Response({"ok": True})
+
+
+class TranslationListView(AdminView):
+    def get(self, request):
+        from apps.medical_guidelines.models import FirstAidTranslation
+
+        lang = request.query_params.get("lang", "pcm")
+        if lang not in dict(FirstAidTranslation.Language.choices):
+            return err("Unknown language.")
+        existing = {t.protocol_id: t for t in FirstAidTranslation.objects.filter(language=lang)}
+        return Response([
+            {"protocol_id": p.pk, "code": p.code, "english": {"title": p.title, "summary": p.summary, "steps": p.steps, "do_not": p.do_not, "get_help": p.get_help},
+             "translation": translation_row(existing.get(p.pk))}
+            for p in FirstAidProtocol.objects.all()
+        ])
+
+
+def translation_row(t):
+    if t is None:
+        return None
+    return {"title": t.title, "summary": t.summary, "steps": t.steps, "do_not": t.do_not, "get_help": t.get_help,
+            "status": t.status, "translator": t.translator, "clinician": t.clinician, "updated_at": t.updated_at}
+
+
+class TranslationSaveSerializer(serializers.Serializer):
+    title = serializers.CharField(max_length=150)
+    summary = serializers.CharField(allow_blank=True, required=False, default="")
+    steps = serializers.ListField(child=serializers.CharField(max_length=600), min_length=1)
+    do_not = serializers.ListField(child=serializers.CharField(max_length=600), required=False, default=list)
+    get_help = serializers.ListField(child=serializers.CharField(max_length=600), required=False, default=list)
+    status = serializers.ChoiceField(choices=["draft", "approved"])
+    translator = serializers.CharField(max_length=150, allow_blank=True, required=False, default="")
+    clinician = serializers.CharField(max_length=150, allow_blank=True, required=False, default="")
+
+    def validate(self, attrs):
+        if attrs["status"] == "approved" and not (attrs["translator"].strip() and attrs["clinician"].strip()):
+            raise serializers.ValidationError({"status": "Before approving, enter both the fluent speaker who checked the wording and the clinician who checked the meaning."})
+        return attrs
+
+
+class TranslationSaveView(AdminView):
+    def put(self, request, pk, lang):
+        from apps.medical_guidelines.models import FirstAidTranslation
+
+        protocol = get_object_or_404(FirstAidProtocol, pk=pk)
+        if lang not in dict(FirstAidTranslation.Language.choices):
+            return err("Unknown language.")
+        serializer = TranslationSaveSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        t, _ = FirstAidTranslation.objects.update_or_create(protocol=protocol, language=lang, defaults=serializer.validated_data)
+        record("admin.translation_saved", request, target=t, language=lang, status=t.status)
+        return Response(translation_row(t))

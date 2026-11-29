@@ -35,6 +35,7 @@ class HealthcareProfessional(models.Model):
 
 
 def verification_upload_path(instance, filename):
+    """No longer used. Kept because migration 0001 refers to it."""
     return f"verification/{instance.professional_id}/{filename}"
 
 
@@ -45,7 +46,12 @@ class ProfessionalVerification(models.Model):
         REJECTED = "rejected", "Rejected"
 
     professional = models.ForeignKey(HealthcareProfessional, on_delete=models.CASCADE, related_name="verifications")
-    document = models.FileField(upload_to=verification_upload_path, blank=True)
+    # Licence documents are kept in the database, not on disk: they survive redeploys on hosts
+    # with temporary disks, stay private, and are only served to admins through an audited endpoint.
+    document_name = models.CharField(max_length=150, blank=True)
+    document_type = models.CharField(max_length=40, blank=True)
+    document_size = models.PositiveIntegerField(default=0)
+    document_data = models.BinaryField(null=True, blank=True, editable=False)
     status = models.CharField(max_length=20, choices=Status.choices, default=Status.PENDING, db_index=True)
     reviewer = models.ForeignKey(settings.AUTH_USER_MODEL, null=True, blank=True, on_delete=models.SET_NULL, related_name="+")
     reviewer_notes = models.TextField(blank=True)

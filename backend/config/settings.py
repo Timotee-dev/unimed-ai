@@ -57,10 +57,14 @@ INSTALLED_APPS = [
     "apps.referrals",
     "apps.notifications",
     "apps.analytics",
+    "apps.care",
+    "apps.surveillance",
 ]
 
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
+    # Above WhiteNoise so the pages it serves get the same security headers as the API.
+    "apps.core.middleware.SecurityHeadersMiddleware",
     "whitenoise.middleware.WhiteNoiseMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.common.CommonMiddleware",
@@ -68,7 +72,6 @@ MIDDLEWARE = [
     "django.contrib.auth.middleware.AuthenticationMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
-    "apps.core.middleware.SecurityHeadersMiddleware",
 ]
 
 ROOT_URLCONF = "config.urls"
@@ -145,9 +148,11 @@ REST_FRAMEWORK = {
         "rest_framework.throttling.UserRateThrottle",
     ],
     "DEFAULT_THROTTLE_RATES": {
-        "anon": os.environ.get("THROTTLE_ANON", "60/hour"),
-        "user": os.environ.get("THROTTLE_USER", "1000/hour"),
-        "auth": os.environ.get("THROTTLE_AUTH", "10/minute"),
+        # Anonymous limits are per IP address, and a whole campus can share one address.
+        "anon": os.environ.get("THROTTLE_ANON", "1000/hour"),
+        "public_read": os.environ.get("THROTTLE_PUBLIC_READ", "10000/hour"),
+        "user": os.environ.get("THROTTLE_USER", "2000/hour"),
+        "auth": os.environ.get("THROTTLE_AUTH", "30/minute"),
         "screening": os.environ.get("THROTTLE_SCREENING", "30/hour"),
         "contact": "5/hour",
     },
@@ -192,11 +197,9 @@ EMAIL_HOST_PASSWORD = os.environ.get("EMAIL_HOST_PASSWORD", "")
 EMAIL_USE_TLS = env_bool("EMAIL_USE_TLS", True)
 DEFAULT_FROM_EMAIL = os.environ.get("DEFAULT_FROM_EMAIL", "UNIMED AI <no-reply@unimedai.ng>")
 
-# Optional Cloudinary storage for verification documents.
-CLOUDINARY_URL = os.environ.get("CLOUDINARY_URL", "")
-if CLOUDINARY_URL:
-    INSTALLED_APPS += ["cloudinary_storage", "cloudinary"]
-    STORAGES["default"] = {"BACKEND": "cloudinary_storage.storage.RawMediaCloudinaryStorage"}
+# The emergency line shown across the app (web and mobile) and inside guidance text.
+EMERGENCY_LINE_NAME = os.environ.get("EMERGENCY_LINE_NAME", "UNIMED Health Line")
+EMERGENCY_LINE_PHONE = os.environ.get("EMERGENCY_LINE_PHONE", "")
 
 # Screening engine
 AI_ARTIFACT_DIR = BASE_DIR / "apps" / "ai_engine" / "artifacts"

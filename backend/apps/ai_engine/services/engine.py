@@ -11,6 +11,9 @@ Order of operations, on every step of a screening:
 """
 from django.conf import settings
 
+from apps.core.contacts import fill
+
+from . import first_aid
 from .emergency import evaluate_rules, highest_level
 from .knowledge import LEVELS, get_snapshot
 from .model import get_active_model
@@ -88,7 +91,7 @@ def _guidance(condition_code):
     from apps.medical_guidelines.models import MedicalGuideline
 
     items = {g.kind: g for g in MedicalGuideline.objects.filter(condition__code=condition_code)}
-    get = lambda kind: (items[kind].steps if kind in items else [])  # noqa: E731
+    get = lambda kind: (fill(items[kind].steps) if kind in items else [])  # noqa: E731
     sources = []
     if "self_care" in items:
         g = items["self_care"]
@@ -97,8 +100,9 @@ def _guidance(condition_code):
     return get("self_care"), get("avoid"), get("seek_care"), sources
 
 
-def emergency_result(fired, known):
+def emergency_result(fired, known, ctx=None):
     emergencies = [r for r in fired if r["level"] == "emergency"]
+    patterns = pattern_matches(known, ctx or {})
     main = emergencies[0]
     actions = list(main["actions"])
     for extra in emergencies[1:3]:
@@ -118,16 +122,41 @@ def emergency_result(fired, known):
             {"kind": "warning_sign", "rule_code": r["code"], "label": r["title"], "strength": "", "score": None,
              "explanation": r["message"], "supporting": r["matched"]}
             for r in fired
-        ],
+        ] + patterns,
+        "first_aid": first_aid.build(get_snapshot(), known, ctx or {}, fired, [p["condition_code"] for p in patterns]),
         "trace": {"rules_fired": [r["code"] for r in fired], "known": known},
     }
+
+
+def pattern_matches(known, ctx, limit=3):
+    """Conditions the answers resemble. Shown on emergency results for context; they never lower urgency."""
+    snapshot = get_snapshot()
+    positives = [c for c, v in known.items() if v and c in snapshot.symptoms and not snapshot.symptoms[c]["red_flag"]]
+    if len(positives) < 2:
+        return []
+    dist, _ = distribution(snapshot, known, ctx)
+    out = []
+    for rank, (code, score) in enumerate(list(dist.items())[:limit]):
+        if score < 0.10 and rank > 0:
+            break
+        info = snapshot.conditions[code]
+        supporting = sorted((s for s in positives if info.likelihoods.get(s, 0) >= 0.3), key=lambda s: -info.likelihoods[s])
+        if len(supporting) < 2 and not (supporting and score >= 0.5):
+            continue  # too little in common with what was reported to be worth showing
+        out.append({
+            "kind": "condition_match", "condition_code": code, "label": info.name,
+            "strength": "strong" if score >= 0.6 else ("moderate" if score >= 0.3 else "weak"), "score": round(score, 4),
+            "explanation": f"{info.name} commonly causes {_join([snapshot.symptoms[s]['name'] for s in supporting[:4]])}, which you reported." if supporting else "",
+            "supporting": supporting,
+        })
+    return out
 
 
 def assess(known, ctx):
     snapshot = get_snapshot()
     fired, level = check_warning_signs(known, ctx)
     if level == "emergency":
-        return emergency_result(fired, known)
+        return emergency_result(fired, known, ctx)
 
     dist, model = distribution(snapshot, known, ctx)
     cfg = settings.SCREENING
@@ -140,7 +169,7 @@ def assess(known, ctx):
         "top_scores": {c: round(p, 4) for c, p in ranked[:6]},
         "rules_fired": [r["code"] for r in fired],
         "known": known,
-        "context": {k: v for k, v in ctx.items() if k != "chronic_conditions"},
+        "context": {k: v for k, v in ctx.items() if not k.startswith("_")},
     }
 
     # Symptoms none of the leading candidates explain well
@@ -182,6 +211,7 @@ def assess(known, ctx):
             "sources": [{"name": r["source"], "url": "", "review_status": r["review_status"]} for r in urgent_rules],
             "uncertainty_note": reason,
             "indicators": indicators,
+            "first_aid": first_aid.build(snapshot, known, ctx, fired, []),
             "trace": trace,
         }
 
@@ -193,6 +223,8 @@ def assess(known, ctx):
         supporting = sorted(
             (s for s in positives if info.likelihoods.get(s, 0) >= 0.3), key=lambda s: -info.likelihoods[s]
         )
+        if rank > 0 and not supporting:
+            continue  # a lower-ranked match with none of the reported symptoms adds noise, not information
         against = [s for s, v in known.items() if v is False and info.likelihoods.get(s, 0) >= 0.6]
         strength = "strong" if score >= 0.6 else ("moderate" if score >= 0.3 else "weak")
         text = ""
@@ -269,5 +301,6 @@ def assess(known, ctx):
         "sources": sources + [{"name": r["source"], "url": "", "review_status": r["review_status"]} for r in urgent_rules],
         "uncertainty_note": note,
         "indicators": indicators,
+        "first_aid": first_aid.build(snapshot, known, ctx, fired, [c for c, p in ranked[:3] if p >= 0.10]),
         "trace": trace,
     }

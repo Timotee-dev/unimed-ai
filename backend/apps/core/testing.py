@@ -1,3 +1,4 @@
+import io
 import tempfile
 from pathlib import Path
 
@@ -19,7 +20,7 @@ class EngineTestCase(TestCase):
 
     @classmethod
     def setUpTestData(cls):
-        call_command("load_knowledge", verbosity=0, stdout=open("/dev/null", "w") if Path("/dev/null").exists() else None)
+        call_command("load_knowledge", verbosity=0, stdout=io.StringIO())
         if cls.train_model:
             call_command("train_screening_model", per_condition=150, activate=True, min_top3=0.0, stdout=_Silent())
 

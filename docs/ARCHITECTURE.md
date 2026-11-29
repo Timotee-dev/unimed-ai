@@ -34,6 +34,7 @@ The frontend is static files served by WhiteNoise from the same origin as the AP
 | Symptom | Catalogue with everyday synonyms and a probe question | M:N Condition through ConditionSymptom |
 | Condition | A condition the engine recognises: baseline urgency, duration, prevalence | ConditionSymptom, MedicalGuideline |
 | ConditionSymptom | How often a symptom occurs with a condition (0 to 1) | Condition, Symptom |
+| FirstAidProtocol | Step-by-step first-aid guide with don'ts, when to get help, linked medicines, source and review status | Linked from RedFlagRule.first_aid and Condition.first_aid |
 | MedicalGuideline | Self-care, avoid, when-to-seek-care and education text with sources and review status | Condition (optional) |
 | RedFlagRule | Deterministic warning-sign rule with JSON logic, actions, source, review status | |
 | AIModelVersion | Trained model artefact, metrics, validation status, active flag | ScreeningSession |
@@ -66,6 +67,8 @@ All endpoints are under `/api/`. Errors always look like `{"error": {"status", "
 | GET `symptoms/?q=` | anyone | Symptom catalogue and search |
 | POST `symptoms/understand/` | anyone | Recognise symptoms in text |
 | GET `health/education/`, `health/conditions/` | anyone | Health tips and supported conditions |
+| GET `health/first-aid/`, `health/first-aid/{code}/` | anyone | First-aid library and guides |
+| GET `health/config/` | anyone | Emergency line name and number |
 | GET, POST `screenings/` | patient | History and start a screening |
 | GET, DELETE `screenings/{id}/` | owner | Screening detail, delete |
 | POST `screenings/{id}/responses/` | owner | Answer follow-up questions (`finish: true` to stop early) |

@@ -3,7 +3,7 @@ from django.db import transaction
 
 from apps.ai_engine.models import RedFlagRule
 from apps.ai_engine.services.knowledge import load_json
-from apps.medical_guidelines.models import Condition, ConditionSymptom, MedicalGuideline
+from apps.medical_guidelines.models import Condition, ConditionSymptom, FirstAidProtocol, MedicalGuideline
 from apps.screenings.models import ScreeningQuestion
 from apps.symptoms.models import Symptom
 
@@ -60,6 +60,7 @@ class Command(BaseCommand):
                     "name": item["name"], "category": item["category"], "summary": item["summary"],
                     "baseline_urgency": item["baseline_urgency"], "relative_prevalence": item.get("relative_prevalence", 1.0), "typical_duration_min_days": item["duration_days"][0],
                     "typical_duration_max_days": item["duration_days"][1], "applies_to_sex": item.get("sex", ""), "is_active": True,
+                    "first_aid": item.get("first_aid", []),
                 },
             )
             ConditionSymptom.objects.filter(condition=condition).exclude(symptom__code__in=item["symptoms"].keys()).delete()
@@ -91,6 +92,38 @@ class Command(BaseCommand):
                           "tags": item.get("tags", []), "source_name": item["source_name"], "source_url": item["source_url"]},
             )
 
+        protocols = load_json("first_aid.json")
+        for item in protocols:
+            protocol, created = FirstAidProtocol.objects.get_or_create(
+                code=item["code"],
+                defaults={"title": item["title"], "severity": item["severity"], "summary": item["summary"]},
+            )
+            if created or protocol.review_status == "pending":
+                for field in ("title", "severity", "summary", "steps", "do_not", "get_help", "keywords", "medicines", "order"):
+                    setattr(protocol, field, item[field])
+                protocol.tool = item.get("tool", "")
+                protocol.source_name, protocol.source_url = item["source"]["name"], item["source"]["url"]
+                protocol.save()
+
+        drafts = 0
+        from apps.medical_guidelines.models import FirstAidTranslation
+
+        for lang, file in (("pcm", "translations_pcm.json"), ("yo", "translations_yo.json")):
+            try:
+                items = load_json(file)
+            except FileNotFoundError:
+                continue
+            for item in items:
+                protocol = FirstAidProtocol.objects.filter(code=item["code"]).first()
+                if protocol is None:
+                    continue
+                # Drafts only seed an empty slot. Anything edited or approved in the dashboard is left alone.
+                _, created = FirstAidTranslation.objects.get_or_create(
+                    protocol=protocol, language=lang,
+                    defaults={k: item.get(k, [] if k != "summary" else "") for k in ("title", "summary", "steps", "do_not", "get_help")},
+                )
+                drafts += created
+
         rules = load_json("red_flags.json")
         for item in rules:
             rule, created = RedFlagRule.objects.get_or_create(
@@ -98,12 +131,13 @@ class Command(BaseCommand):
                 defaults={"title": item["title"], "level": item["level"], "kind": item.get("kind", "medical"), "logic": item["logic"],
                           "message": item["message"], "actions": item["actions"], "source": item["source"]},
             )
+            rule.first_aid = item.get("first_aid", [])
             if not created and rule.review_status == "pending":
                 for field in ("title", "level", "logic", "message", "actions", "source"):
                     setattr(rule, field, item[field])
                 rule.kind = item.get("kind", "medical")
-                rule.save()
+            rule.save()
 
         self.stdout.write(self.style.SUCCESS(
-            f"Loaded {len(symptoms)} symptoms, {len(conditions)} conditions, {len(rules)} warning-sign rules."
+            f"Loaded {len(symptoms)} symptoms, {len(conditions)} conditions, {len(rules)} warning-sign rules, {len(protocols)} first-aid guides."
         ))

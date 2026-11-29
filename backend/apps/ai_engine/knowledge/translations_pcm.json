@@ -1,0 +1,128 @@
+[
+  {"code": "cpr", "title": "Person no dey breathe: CPR",
+   "summary": "The person no answer when you shout and tap im shoulder, and e no dey breathe well (or na small small gasp e dey do).",
+   "steps": [
+     "Shout for help. Make person call {EMERGENCY} and find motor or ambulance. Put your phone for speaker.",
+     "Lay the person for im back for hard ground.",
+     "Kneel for im side. Put the bottom of one palm for the middle of im chest, then put the other hand on top. Lock your fingers.",
+     "Keep your arm straight, your shoulder dey on top your hand. Press down hard and fast: 5 to 6 cm deep, 100 to 120 times every minute. Make the chest come back up after every press.",
+     "If you don learn am and you fit do am, give 2 breath after every 30 press: tilt the head back, lift the chin, close the nose, blow until the chest rise. If you no sabi, just dey press, no stop.",
+     "No stop until the person begin breathe well, or trained person take over, or you no fit again. Change with another person every 2 minutes if una plenty.",
+     "If e begin breathe well, turn am for im side (recovery position) and dey check im breathing."
+   ],
+   "do_not": ["No stop pressing to check pulse.", "No fear say you go wound am. To do nothing na im worse pass."],
+   "get_help": ["Every time. Person wey no dey breathe need emergency help now now."]},
+
+  {"code": "choking", "title": "Something hook for throat (choking)",
+   "summary": "The person no fit talk, breathe or cough sharp sharp, e fit dey hold im throat. E dey happen well well when person dey chop.",
+   "steps": [
+     "Ask am: \"Something hook you?\" If e fit cough, tell am make e cough hard. Cough na the best way to comot am.",
+     "If e no fit cough or breathe: stand for im back, hold im chest with one hand, bend am forward small, then use the bottom of your other palm knock am 5 times for between im two shoulder.",
+     "After every knock, check im mouth. If you see the thing well, comot am.",
+     "If e still hook: stand for im back, put your two hands round im waist, make fist put am small above im belle button. Hold the fist with your other hand and pull in and up sharp sharp, reach 5 times.",
+     "Dey change: 5 knock for back, 5 pull for belle, until the thing comot.",
+     "If e no answer again, call {EMERGENCY} and start CPR.",
+     "Anybody wey you do belle-pull for suppose see doctor after, even if e feel fine."
+   ],
+   "do_not": ["No push your finger enter im mouth if you no see the thing.", "No do belle-pull for woman wey get big belle. Press im chest instead."],
+   "get_help": ["The thing no gree comot", "The person no answer again", "After belle-pull, make doctor check am"]},
+
+  {"code": "recovery_position", "title": "Person faint but e dey breathe: recovery position",
+   "summary": "The person no wake but e dey breathe well. This position go make im breathing pass well and e no go choke for vomit.",
+   "steps": [
+     "Call {EMERGENCY}, or make another person call.",
+     "Kneel for im side. Put the hand wey near you make am straight out, palm face up.",
+     "Bring im other hand cross im chest, hold the back of that hand for im cheek wey near you.",
+     "Use your other hand bend im far knee up, im foot dey flat for ground.",
+     "Pull the bent knee make the person turn face you, lie for im side.",
+     "Tilt im head back small and lift im chin make breathing pass well.",
+     "Stay with am. Check im breathing every minute. If e stop to breathe, start CPR."
+   ],
+   "do_not": ["No give am food or water.", "No leave am alone."],
+   "get_help": ["Every time. Person wey no wake need emergency help."]},
+
+  {"code": "severe_bleeding", "title": "Blood dey comot plenty",
+   "summary": "Blood dey flow or dey rush comot from wound and e no gree stop.",
+   "steps": [
+     "If you fit, protect your hand: wear glove or put nylon for your hand.",
+     "Press hard for the wound with clean cloth or your hand. Hold am tight, no leave am, at least 10 minutes.",
+     "If blood soak the cloth, add another cloth on top and keep pressing. No remove the first one.",
+     "Make the person lie down. If e dey pale or wan faint, raise im leg up.",
+     "Call {EMERGENCY} or find motor go hospital, while you still dey press.",
+     "When e don reduce, tie the cloth well for the wound."
+   ],
+   "do_not": ["If something stick for the wound, no pull am comot. Press round am.", "No dey open the cloth every time to check."],
+   "get_help": ["Blood no stop after 10 minutes of hard press", "The wound deep or blood dey rush", "The person dey pale, cold, sweat or confuse"]},
+
+  {"code": "seizure", "title": "Person dey shake (seizure, fits)",
+   "summary": "The person fall, body stiff and e dey shake by himself. E fit bite tongue, urinate, or no answer.",
+   "steps": [
+     "Calm down and check the time when e start.",
+     "Move hard or sharp things comot near am. Put something soft under im head.",
+     "Loose anything wey tight for im neck.",
+     "When the shaking stop, turn am for im side (recovery position) and check im breathing.",
+     "Stay with am, talk soft, make e rest until e wake well. To confuse small after na normal."
+   ],
+   "do_not": ["No hold am down or try stop the shaking.", "No put anything for im mouth: no spoon, no finger, no water.", "No give food or drink until e wake well well.", "No use onion, urine or kerosene on am."],
+   "get_help": ["Na im first time", "The shaking pass 5 minutes, or another one start immediately", "E wound, e get belle, e get fever, or e no wake well"]},
+
+  {"code": "burns", "title": "Fire burn and hot water burn",
+   "summary": "Burn from fire, hot water, hot oil, steam or chemical.",
+   "steps": [
+     "Stop the burning: comot from the heat. If cloth catch fire: stop, drop for ground and roll.",
+     "Pour cool running water for the burn for 20 minutes. Start quick. E still dey help even reach 3 hours after.",
+     "Remove ring, watch and cloth near the burn, unless e don stick for skin.",
+     "Cover am light with cling film or clean cloth wey no get fluff.",
+     "Keep the person warm. Na only the burn you go cool, no be the whole body."
+   ],
+   "do_not": ["No use ice, toothpaste, palm oil, butter, egg or any cream.", "No burst the blister.", "No pull cloth wey don stick for the burn."],
+   "get_help": ["The burn big pass im palm", "E dey face, hand, leg, private part or joint", "Deep burn (skin white, brown or black)", "Electric or chemical burn", "E breathe smoke or voice don change"]},
+
+  {"code": "snakebite", "title": "Snake bite",
+   "summary": "Snake bite person. Treat every snake bite as danger until health worker talk otherwise.",
+   "steps": [
+     "Comot from where the snake dey.",
+     "Make the person stay still and calm. Movement dey make poison spread.",
+     "Remove ring, watch, bangle and tight cloth near the bite before e swell.",
+     "Keep the bitten hand or leg still, e no suppose high pass im heart.",
+     "Carry am go hospital now now. Call {EMERGENCY}.",
+     "Remember how the snake be, or snap am from far. No try catch am."
+   ],
+   "do_not": ["No cut the wound or suck the poison.", "No tie rope tight.", "No use black stone, herb, ice or electric shock.", "No give alcohol or painkiller like aspirin or ibuprofen."],
+   "get_help": ["Every time, for every snake bite."]},
+
+  {"code": "poisoning", "title": "Person drink poison or take too much drug",
+   "summary": "Person swallow chemical, kerosene, Sniper, bleach, or take too much medicine.",
+   "steps": [
+     "Call {EMERGENCY} and carry am go hospital now.",
+     "Find out wetin e take, how much, and when. Carry the bottle, nylon or tablets go hospital.",
+     "If e no wake but e dey breathe, turn am for im side. If e no dey breathe, start CPR.",
+     "If the poison touch skin or cloth, remove the cloth and wash the skin with plenty water."
+   ],
+   "do_not": ["No force am to vomit.", "No give milk, palm oil, salt water or anything to 'kill' the poison unless health worker talk.", "No wait until sign show."],
+   "get_help": ["Every time."]},
+
+  {"code": "asthma_attack", "title": "Asthma attack",
+   "summary": "Person wey get asthma dey wheeze, chest tight, e no fit breathe well, and im inhaler no dey work like before.",
+   "steps": [
+     "Make am sit up straight. No make am lie down. Keep am calm.",
+     "Help am use im blue inhaler: 1 puff every 30 to 60 seconds, reach 10 puffs.",
+     "Loose tight cloth. Move am comot from smoke or dust.",
+     "If e dey worse, or e no better after 10 puffs, call {EMERGENCY} and carry am go hospital.",
+     "Even if e calm down, make e see health worker that same day."
+   ],
+   "do_not": ["No make am lie flat.", "No leave am alone."],
+   "get_help": ["No better after 10 puffs", "Lips or finger dey turn blue", "E no fit talk or chop because of breathing", "E dey tire or dey sleep"]},
+
+  {"code": "high_fever", "title": "Body hot well well (high fever)",
+   "summary": "Temperature reach 38°C or more, body dey very hot, person dey shiver or sweat.",
+   "steps": [
+     "Rest, wear light cloth. If you dey shiver, use small cover.",
+     "Drink plenty water, ORS or juice, even if you no feel thirsty.",
+     "Take paracetamol to bring the fever down.",
+     "Use lukewarm water (no be cold) clean the body, or sit near fan.",
+     "Go test for malaria. Everywhere for Nigeria na malaria area."
+   ],
+   "do_not": ["No use cold water or ice. E go make you shiver and the heat go rise.", "No start malaria drug or antibiotic without test.", "If gum or nose dey bleed (fit be Lassa), no take ibuprofen."],
+   "get_help": ["Fever with stiff neck, rash wey no fade, confusion or strange bleeding: emergency", "Fever pass 39.5°C, or e don pass 3 days", "Fever for woman wey get belle or person wey get sickle cell: same day"]}
+]

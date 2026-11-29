@@ -38,7 +38,7 @@ Describe symptoms in your own words. Get danger-sign checks and first-aid steps.
 **Full description:**
 UNIMED AI helps students and staff decide what to do when they feel unwell. Describe your symptoms in plain English or Pidgin, answer a few quick questions, and get a clear urgency level, first-aid steps, what to avoid, and exactly when to get help.
 
-Warning signs such as a stiff neck with fever, unusual bleeding or severe breathing difficulty are checked first, and the app tells you immediately when to call 112.
+Warning signs such as a stiff neck with fever, unusual bleeding or severe breathing difficulty are checked first, and the app tells you immediately to call the UNIMED Health Line or go to hospital.
 
 Every piece of advice shows its source (WHO, NCDC, IFRC). You can share a screening with a verified health professional for a second opinion. Your data is encrypted and deleted whenever you ask.
 

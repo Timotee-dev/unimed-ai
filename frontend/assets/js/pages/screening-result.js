@@ -1,5 +1,9 @@
 import { del, get, post } from "../api.js";
 import { icons } from "../icons.js";
+import { applyContacts, getConfig, tel } from "../contacts.js";
+import { facilities, facilityItem, locate } from "../care-ui.js";
+import { guideCard, medicinesPanel, reliefPanel } from "../first-aid-ui.js";
+import { followUpCard } from "../followup-ui.js";
 import { appShell } from "../shell.js";
 import { $, confirmDialog, el, formatDateTime, mount, param, toast, URGENCY } from "../ui.js";
 
@@ -40,6 +44,47 @@ function tag(r) {
       el("div", { class: "tag-scale-labels", "aria-hidden": "true" }, el("span", { text: "Self-care" }), el("span", { text: "Emergency" }))));
 }
 
+function firstAid(r, title) {
+  const fa = r.first_aid || {};
+  const guides = fa.guides || [];
+  const relief = reliefPanel(fa.symptom_relief || []);
+  const meds = medicinesPanel(fa.medicines || [], fa.medicine_note);
+  if (!guides.length && !relief && !meds) return null;
+  return el("section", { class: "first-aid", "aria-labelledby": "fa-title", style: "margin-top:2rem" },
+    el("h2", { id: "fa-title", style: "font-size:var(--step-3)", text: title }),
+    guides.map((g, i) => guideCard(g, { open: i === 0 && g.severity === "emergency" })),
+    el("div", { class: "result-grid", style: guides.length ? "" : "margin-top:0" }, relief || el("div"), meds || el("div")));
+}
+
+function followUp(session) {
+  const f = session.follow_up;
+  if (!f) return null;
+  if (f.is_due) return followUpCard({ screening: session.id, screened_at: session.created_at, ...f }, { headline: session.result.headline, onDone: () => {} });
+  if (f.response) {
+    return el("p", { class: "notice", style: "margin-top:1.25rem" }, `Your check-in on ${formatDateTime(f.answered_at)}: feeling ${f.response_label.toLowerCase()}.`);
+  }
+  return el("p", { class: "small muted", style: "margin-top:1rem", text: `We'll ask how you're doing on ${formatDateTime(f.due_at)}.` });
+}
+
+function careNearby(r) {
+  if (r.urgency === "self_care") return null;
+  const list = el("ul", { class: "list care-list" });
+  const button = el("button", { class: "btn btn-quiet", type: "button", text: "Show the nearest places" });
+  button.addEventListener("click", async () => {
+    button.disabled = true;
+    let where = {};
+    try { where = await locate(); } catch (err) { toast(err.message); }
+    try {
+      const items = await facilities({ ...where, kind: r.urgency === "emergency" ? "emergency" : "" });
+      mount(list, items.length ? items.slice(0, 3).map(facilityItem) : el("li", { class: "muted", style: "display:block", text: "No places listed yet." }));
+    } catch (err) { toast(err.message, "error"); }
+    button.disabled = false;
+  });
+  return el("section", { class: "panel" },
+    el("h2", { text: r.urgency === "emergency" ? "Nearest emergency care" : "Where to get seen" }),
+    el("div", { class: "row" }, button, el("a", { href: "/care/", text: "See all places" })), list);
+}
+
 function findings(r) {
   if (!r.ai_findings.length) return null;
   return section("What the screening found",
@@ -56,12 +101,12 @@ function findings(r) {
 function guidance(r) {
   const g = r.clinical_guidance;
   return [
-    g.next_steps.length ? section("What to do now", el("ol", { class: "steps" }, g.next_steps.map((s) => el("li", { text: s })))) : null,
+    g.next_steps.length ? section("Next steps", el("ol", { class: "steps" }, g.next_steps.map((s) => el("li", { text: s })))) : null,
     g.avoid.length ? section("Avoid", el("ul", { class: "bullets" }, g.avoid.map((s) => el("li", { text: s })))) : null,
     g.seek_care_if.length ? el("section", { class: "panel urg urg-urgent", style: "border-color:var(--t-urgent)" },
       el("h2", { text: "Get help straight away if" }),
       el("ul", { class: "bullets" }, g.seek_care_if.map((s) => el("li", { text: s }))),
-      el("p", { class: "small", style: "margin-top:1rem" }, "In an emergency, call ", el("a", { href: "tel:112", text: "112" }), ".")) : null,
+      el("p", { class: "small", style: "margin-top:1rem" }, "In an emergency, call ", el("a", { href: "#", "data-line": "", text: "the UNIMED Health Line" }), ".")) : null,
   ];
 }
 
@@ -182,19 +227,32 @@ function about(session) {
     el("div", { class: "row", style: "margin-top:1rem;justify-content:space-between" }, report, remove));
 }
 
-function emergencyView(session) {
+function emergencyView(session, line) {
   const r = session.result;
+  const patterns = r.ai_findings;
   const crisis = r.kind === "crisis";
   return [
     el("div", { class: `emergency-screen${crisis ? " crisis-screen" : ""}`, role: "alert" },
       el("h1", { text: crisis ? "Please talk to someone now" : r.headline }),
       el("p", { text: r.explanation }),
       el("div", { class: "row", style: "margin:1.5rem 0" },
-        el("a", { class: "btn", href: "tel:112" }, el("span", { html: icons.phone, style: "width:24px" }), "Call 112")),
+        line.phone ? el("a", { class: "btn", href: tel(line.phone) }, el("span", { html: icons.phone, style: "width:24px" }), `Call ${line.name}`) : null,
+        el("a", { class: "btn", href: "/sos/", text: "Send my location to someone" })),
       el("ol", {}, r.clinical_guidance.next_steps.map((s) => el("li", { text: s })))),
+    firstAid(r, "While you wait for help"),
+    patterns.length ? el("section", { class: "panel", style: "margin-top:1.5rem" },
+      el("h2", { text: "What else your answers resemble" }),
+      el("p", { class: "small muted", text: `Your symptoms also match the pattern${patterns.length > 1 ? "s" : ""} below. Even if one of these turns out to be the cause, the warning sign above still needs urgent care. Severe malaria, for example, is itself an emergency.` }),
+      patterns.map((f) => el("div", { class: "match" },
+        el("div", { class: "match-head" },
+          el("p", { class: "match-name", text: f.label }),
+          el("span", { class: "row", style: "gap:0" }, el("span", { class: "meter", "data-level": f.strength, "aria-hidden": "true" }, el("i"), el("i"), el("i")), el("span", { class: "meter-label", text: f.strength_label }))),
+        f.explanation ? el("p", { class: "small muted", style: "margin:.35rem 0 0", text: f.explanation }) : null))) : null,
     el("div", { class: "result-grid" },
       el("div", { class: "stack", style: "--gap:1.5rem" }, warnings({ ...r, warning_signs: r.warning_signs.filter((w) => w.label !== r.headline) }), reported(session)),
-      el("div", { class: "stack", style: "--gap:1.5rem" }, about(session), el("a", { class: "btn btn-quiet", href: "/app/", text: "Back to home" }))),
+      el("div", { class: "stack", style: "--gap:1.5rem" }, careNearby(r), followUp(session), about(session),
+        el("a", { class: "btn btn-quiet", href: `/app/screening/summary/?id=${session.id}`, text: "Show this to the nurse" }),
+        el("a", { class: "btn btn-quiet", href: "/app/", text: "Back to home" }))),
   ];
 }
 
@@ -204,10 +262,16 @@ function normalView(session) {
     el("ol", { class: "stepper", "aria-label": "Screening progress" },
       el("li", { class: "done", text: "Your symptoms" }), el("li", { class: "done", text: "A few questions" }), el("li", { "aria-current": "step", text: "Your result" })),
     tag(r),
+    followUp(session),
+    el("p", { class: "row", style: "margin-top:1rem" },
+      el("a", { class: "btn btn-quiet btn-small", href: `/app/screening/summary/?id=${session.id}`, text: "Show this to the nurse" }),
+      r.urgency !== "self_care" ? el("a", { class: "btn btn-quiet btn-small", href: "/care/", text: "Find care near you" }) : null),
     r.uncertainty_note ? el("div", { class: "notice notice-warn", style: "margin-top:1.25rem" }, el("span", { class: "notice-icon", html: icons.info }), el("p", { text: r.uncertainty_note })) : null,
-    el("div", { class: "result-grid" },
+    firstAid(r, "First aid: what to do now"),
+    el("h2", { style: "font-size:var(--step-3);margin-top:2.5rem", text: "About your result" }),
+    el("div", { class: "result-grid", style: "margin-top:1rem" },
       el("div", { class: "stack", style: "--gap:1.5rem" }, guidance(r), findings(r)),
-      el("div", { class: "stack", style: "--gap:1.5rem" }, warnings(r), reported(session), reviewPanel(session), about(session))),
+      el("div", { class: "stack", style: "--gap:1.5rem" }, careNearby(r), warnings(r), reported(session), reviewPanel(session), about(session))),
     el("p", { class: "row", style: "margin-top:2rem" }, el("a", { class: "btn", href: "/app/screening/new/", text: "Start another screening" }), el("a", { class: "btn btn-quiet", href: "/app/", text: "Back to home" })),
   ];
 }
@@ -216,7 +280,9 @@ async function load() {
   try {
     const session = await get(`/screenings/${id}/`);
     if (session.status === "awaiting_answers") return location.replace(`/app/screening/questions/?id=${id}`);
-    mount(root, session.result.outcome === "emergency" ? emergencyView(session) : normalView(session));
+    const { emergency_line: line } = await getConfig();
+    mount(root, session.result.outcome === "emergency" ? emergencyView(session, line) : normalView(session));
+    applyContacts(root);
     document.title = `${URGENCY[session.result.urgency].label} | UNIMED AI`;
   } catch (err) {
     mount(root, el("div", { class: "empty" }, el("p", { text: err.status === 404 ? "This screening doesn't exist or has been deleted." : err.message }), el("a", { href: "/app/history/", text: "Go to your history" })));

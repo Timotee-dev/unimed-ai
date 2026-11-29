@@ -50,6 +50,9 @@
         "name": "WHO Guidelines for malaria (test before treatment)",
         "url": "https://www.who.int/publications/i/item/guidelines-for-malaria"
       }
+    ],
+    "first_aid": [
+      "high_fever"
     ]
   },
   {
@@ -98,6 +101,9 @@
         "name": "WHO Typhoid fact sheet",
         "url": "https://www.who.int/news-room/fact-sheets/detail/typhoid"
       }
+    ],
+    "first_aid": [
+      "high_fever"
     ]
   },
   {
@@ -140,7 +146,8 @@
         "name": "NHS: Common cold",
         "url": "https://www.nhs.uk/conditions/common-cold/"
       }
-    ]
+    ],
+    "first_aid": []
   },
   {
     "code": "influenza",
@@ -182,6 +189,9 @@
         "name": "WHO Influenza (seasonal) fact sheet",
         "url": "https://www.who.int/news-room/fact-sheets/detail/influenza-(seasonal)"
       }
+    ],
+    "first_aid": [
+      "high_fever"
     ]
   },
   {
@@ -223,6 +233,9 @@
         "name": "WHO Pneumonia fact sheet",
         "url": "https://www.who.int/news-room/fact-sheets/detail/pneumonia"
       }
+    ],
+    "first_aid": [
+      "breathing_difficulty"
     ]
   },
   {
@@ -264,7 +277,8 @@
         "name": "NHS: Tonsillitis",
         "url": "https://www.nhs.uk/conditions/tonsillitis/"
       }
-    ]
+    ],
+    "first_aid": []
   },
   {
     "code": "sinusitis",
@@ -302,7 +316,8 @@
         "name": "NHS: Sinusitis",
         "url": "https://www.nhs.uk/conditions/sinusitis-sinus-infection/"
       }
-    ]
+    ],
+    "first_aid": []
   },
   {
     "code": "allergic_rhinitis",
@@ -337,6 +352,9 @@
         "name": "NHS: Allergic rhinitis",
         "url": "https://www.nhs.uk/conditions/allergic-rhinitis/"
       }
+    ],
+    "first_aid": [
+      "mild_allergy"
     ]
   },
   {
@@ -374,6 +392,9 @@
         "name": "Global Initiative for Asthma (GINA)",
         "url": "https://ginasthma.org/"
       }
+    ],
+    "first_aid": [
+      "asthma_attack"
     ]
   },
   {
@@ -418,6 +439,9 @@
         "name": "WHO Diarrhoeal disease fact sheet",
         "url": "https://www.who.int/news-room/fact-sheets/detail/diarrhoeal-disease"
       }
+    ],
+    "first_aid": [
+      "dehydration"
     ]
   },
   {
@@ -460,6 +484,9 @@
         "name": "Nigeria Centre for Disease Control",
         "url": "https://ncdc.gov.ng/"
       }
+    ],
+    "first_aid": [
+      "dehydration"
     ]
   },
   {
@@ -500,7 +527,8 @@
         "name": "NHS: Stomach ulcer",
         "url": "https://www.nhs.uk/conditions/stomach-ulcer/"
       }
-    ]
+    ],
+    "first_aid": []
   },
   {
     "code": "uti",
@@ -540,7 +568,8 @@
         "name": "NHS: Urinary tract infections",
         "url": "https://www.nhs.uk/conditions/urinary-tract-infections-utis/"
       }
-    ]
+    ],
+    "first_aid": []
   },
   {
     "code": "pyelonephritis",
@@ -576,7 +605,8 @@
         "name": "NHS: Kidney infection",
         "url": "https://www.nhs.uk/conditions/kidney-infection/"
       }
-    ]
+    ],
+    "first_aid": []
   },
   {
     "code": "heat_exhaustion",
@@ -617,6 +647,9 @@
         "name": "IFRC International First Aid Guidelines 2020",
         "url": "https://www.ifrc.org/document/international-first-aid-resuscitation-and-education-guidelines"
       }
+    ],
+    "first_aid": [
+      "heat_stroke"
     ]
   },
   {
@@ -657,7 +690,8 @@
         "name": "WHO Headache disorders fact sheet",
         "url": "https://www.who.int/news-room/fact-sheets/detail/headache-disorders"
       }
-    ]
+    ],
+    "first_aid": []
   },
   {
     "code": "migraine",
@@ -695,7 +729,8 @@
         "name": "WHO Headache disorders fact sheet",
         "url": "https://www.who.int/news-room/fact-sheets/detail/headache-disorders"
       }
-    ]
+    ],
+    "first_aid": []
   },
   {
     "code": "conjunctivitis",
@@ -732,7 +767,8 @@
         "name": "NHS: Conjunctivitis",
         "url": "https://www.nhs.uk/conditions/conjunctivitis/"
       }
-    ]
+    ],
+    "first_aid": []
   },
   {
     "code": "chickenpox",
@@ -772,7 +808,8 @@
         "name": "NHS: Chickenpox",
         "url": "https://www.nhs.uk/conditions/chickenpox/"
       }
-    ]
+    ],
+    "first_aid": []
   },
   {
     "code": "fungal_skin",
@@ -807,7 +844,8 @@
         "name": "NHS: Ringworm",
         "url": "https://www.nhs.uk/conditions/ringworm/"
       }
-    ]
+    ],
+    "first_aid": []
   },
   {
     "code": "urticaria",
@@ -841,6 +879,9 @@
         "name": "NHS: Hives",
         "url": "https://www.nhs.uk/conditions/hives/"
       }
+    ],
+    "first_aid": [
+      "mild_allergy"
     ]
   },
   {
@@ -880,7 +921,8 @@
         "name": "NHS: Period pain",
         "url": "https://www.nhs.uk/conditions/period-pain/"
       }
-    ]
+    ],
+    "first_aid": []
   },
   {
     "code": "muscle_strain",
@@ -917,6 +959,9 @@
         "name": "IFRC International First Aid Guidelines 2020",
         "url": "https://www.ifrc.org/document/international-first-aid-resuscitation-and-education-guidelines"
       }
+    ],
+    "first_aid": [
+      "sprain"
     ]
   },
   {
@@ -952,7 +997,8 @@
         "name": "NHS: Swollen ankles, feet and legs (oedema)",
         "url": "https://www.nhs.uk/conditions/oedema/"
       }
-    ]
+    ],
+    "first_aid": []
   },
   {
     "code": "stress_anxiety",
@@ -995,6 +1041,9 @@
         "name": "WHO Mental health fact sheet",
         "url": "https://www.who.int/news-room/fact-sheets/detail/mental-health-strengthening-our-response"
       }
+    ],
+    "first_aid": [
+      "panic_attack"
     ]
   },
   {
@@ -1042,6 +1091,9 @@
         "name": "Nigeria Centre for Disease Control",
         "url": "https://ncdc.gov.ng/"
       }
+    ],
+    "first_aid": [
+      "infection_precautions"
     ]
   }
 ]

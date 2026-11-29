@@ -1,3 +1,4 @@
+import { applyContacts } from "../contacts.js";
 import { get, post } from "../api.js";
 import { homeFor } from "../shell.js";
 import { $, busy, clearFormErrors, formData, param, showFormErrors } from "../ui.js";
@@ -21,3 +22,5 @@ form.addEventListener("submit", async (e) => {
     busy(button, false);
   }
 });
+
+applyContacts();

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Find care near you | UNIMED AI</title>
+  <meta name="description" content="Hospitals, clinics, health centres and pharmacies near you, with phone numbers and directions.">
+  <meta name="theme-color" content="#0e2a47">
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="preload" href="/assets/fonts/atkinson-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/atkinson-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/main.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header id="site-header"></header>
+  <main id="main">
+
+<div class="wrap page-head">
+  <h1>Find care near you</h1>
+  <p class="lede">Hospitals, clinics and pharmacies, nearest first. Call ahead if you can.</p>
+  <div class="row" style="margin-top:1.25rem">
+    <button class="btn" type="button" id="care-locate">Use my location</button>
+    <label class="sr-only" for="care-kind">Type of place</label>
+    <select class="input" id="care-kind" style="max-width:15rem">
+      <option value="">All places</option>
+      <option value="emergency">Emergency units only</option>
+      <option value="hospital">Hospitals</option>
+      <option value="health_centre">Health centres</option>
+      <option value="clinic">Clinics</option>
+      <option value="pharmacy">Pharmacies</option>
+      <option value="laboratory">Laboratories</option>
+    </select>
+  </div>
+  <p class="small muted" id="care-status" role="status" aria-live="polite" style="margin-top:.75rem"></p>
+</div>
+<div class="wrap" style="padding-bottom:4rem">
+  <ul class="list care-list" id="care-list"><li class="loading">Loading...</li></ul>
+</div>
+
+  </main>
+  <footer id="site-footer"></footer>
+  <script type="module" src="/assets/js/pages/care.js"></script>
+</body>
+</html>

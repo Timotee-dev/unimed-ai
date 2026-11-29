@@ -131,7 +131,7 @@ export function confirmDialog({ title, body, confirm = "Confirm", danger = false
   return new Promise((resolve) => {
     const field = input ? el("div", { class: "field", style: "margin-top:1rem" },
       el("label", { for: "dlg-input", text: input.label }),
-      el("input", { id: "dlg-input", class: "input", type: input.type || "text", autocomplete: input.autocomplete || "off" })) : null;
+      el("input", { id: "dlg-input", class: "input", type: input.type || "text", autocomplete: input.autocomplete || "off", value: input.value || "" })) : null;
     const ok = el("button", { class: `btn ${danger ? "btn-danger" : ""}`, type: "button", text: confirm });
     const cancel = el("button", { class: "btn btn-quiet", type: "button", text: "Cancel" });
     const dlg = el("dialog", { "aria-labelledby": "dlg-title" },

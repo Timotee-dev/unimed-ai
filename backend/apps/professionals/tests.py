@@ -92,3 +92,40 @@ class VerificationTests(EngineTestCase):
         self.assertEqual(applicant.role, "professional")
         self.assertTrue(applicant.professional_profile.is_verified)
         self.assertEqual(ProfessionalVerification.objects.get().status, "approved")
+
+
+class VerificationDocumentTests(EngineTestCase):
+    train_model = False
+
+    def apply(self, user, content, name="licence.pdf", content_type="application/pdf"):
+        from django.core.files.uploadedfile import SimpleUploadedFile
+
+        upload = SimpleUploadedFile(name, content, content_type=content_type)
+        return self.client_for(user).post("/api/professionals/apply/", {
+            "profession": "doctor", "regulator": "MDCN", "license_number": "MD-1", "institution": "UHC", "document": upload,
+        }, format="multipart")
+
+    def test_document_stored_privately_and_downloadable_by_admin_only(self):
+        applicant = self.make_user(email="doc3@test.ng")
+        pdf = b"%PDF-1.4 fake licence content"
+        self.assertEqual(self.apply(applicant, pdf).status_code, 201)
+        v = ProfessionalVerification.objects.get()
+        self.assertEqual(bytes(v.document_data), pdf)
+        self.assertEqual(v.document_type, "application/pdf")
+
+        url = f"/api/admin/verifications/{v.pk}/document/"
+        self.assertEqual(self.client_for(applicant).get(url).status_code, 403)
+        admin = self.client_for(self.make_user(email="boss@test.ng", role="admin"))
+        res = admin.get(url)
+        self.assertEqual(res.status_code, 200)
+        self.assertEqual(res.content, pdf)
+        self.assertIn("attachment", res["Content-Disposition"])
+        self.assertTrue(AuditLog.objects.filter(action="admin.verification_document_viewed").exists())
+        listing = admin.get("/api/admin/verifications/").json()["results"][0]
+        self.assertEqual(listing["document_url"], url)
+
+    def test_rejects_files_that_are_not_really_pdf_or_images(self):
+        applicant = self.make_user(email="doc4@test.ng")
+        res = self.apply(applicant, b"MZ\x90\x00 pretend exe", name="licence.pdf")
+        self.assertEqual(res.status_code, 400)
+        self.assertFalse(ProfessionalVerification.objects.exists())

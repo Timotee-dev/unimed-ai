@@ -1,5 +1,6 @@
 import { get, post } from "../api.js";
 import { icons } from "../icons.js";
+import { followUpCard } from "../followup-ui.js";
 import { fillIcons, historyItem } from "../screening-ui.js";
 import { appShell } from "../shell.js";
 import { $, el, mount, toast } from "../ui.js";
@@ -41,4 +42,14 @@ get("/users/me/").then((full) => {
 
 get("/health/education/").then((items) => {
   mount($("#tips"), items.slice(0, 3).map((a) => el("li", { style: "padding:.6rem 0" }, el("a", { href: `/app/learn/#${a.code}`, text: a.title }))));
+}).catch(() => {});
+
+get("/health/first-aid/").then((guides) => {
+  const pick = ["cpr", "choking", "severe_bleeding", "seizure", "burns"];
+  mount($("#fa-quick"), pick.map((c) => guides.find((g) => g.code === c)).filter(Boolean)
+    .map((g) => el("li", { style: "padding:.55rem 0" }, el("a", { href: `/first-aid/guide/?code=${g.code}`, text: g.title }))));
+}).catch(() => {});
+
+get("/screenings/follow-ups/").then((due) => {
+  if (due.length) $("#verify-banner").before(...due.slice(0, 2).map((item) => followUpCard(item)));
 }).catch(() => {});

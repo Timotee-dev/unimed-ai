@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>SOS | UNIMED AI</title>
+  <meta name="description" content="Get emergency help and send your location to someone you trust.">
+  <meta name="theme-color" content="#0e2a47">
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="preload" href="/assets/fonts/atkinson-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/atkinson-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/main.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header id="site-header"></header>
+  <main id="main">
+
+<div class="wrap sos" style="padding:2rem 0 4rem">
+  <h1>Get help now</h1>
+  <p class="lede">Do these in order. Sending your location by SMS works even without data.</p>
+  <ol class="sos-steps">
+    <li>
+      <h2>Call for help</h2>
+      <div class="row" id="sos-calls"><a class="btn btn-danger sos-big" href="#" data-line-button>Call the UNIMED Health Line</a></div>
+      <p class="small muted" id="sos-no-line" hidden>The health line number hasn't been set up yet. Go to the nearest hospital or call someone close by.</p>
+    </li>
+    <li>
+      <h2>Tell someone where you are</h2>
+      <p class="muted" id="sos-contact-text">We'll add your location to the message.</p>
+      <button class="btn sos-big" type="button" id="sos-locate">Get my location</button>
+      <p class="small" id="sos-status" role="status" aria-live="polite"></p>
+      <div id="sos-send" class="sos-send" hidden></div>
+    </li>
+    <li>
+      <h2>While you wait</h2>
+      <ul class="fa-grid" id="sos-guides"></ul>
+      <p class="row" style="margin-top:1rem;gap:1.5rem"><a href="/first-aid/">All first-aid guides</a><a href="/medical-id/">Show my medical ID</a><a href="/care/">Find care near you</a></p>
+    </li>
+  </ol>
+</div>
+
+  </main>
+  <footer id="site-footer"></footer>
+  <script type="module" src="/assets/js/pages/sos.js"></script>
+</body>
+</html>

@@ -45,10 +45,12 @@ class RedFlagRule(models.Model):
     logic = models.JSONField(help_text='{"all": [...], "any": [...], "context": {...}}')
     message = models.TextField()
     actions = models.JSONField(default=list)
+    first_aid = models.JSONField(default=list, blank=True, help_text="Codes of first-aid guides to show when this rule fires")
     source = models.CharField(max_length=255)
     review_status = models.CharField(max_length=20, choices=ReviewStatus.choices, default=ReviewStatus.PENDING)
     reviewed_by = models.ForeignKey(settings.AUTH_USER_MODEL, null=True, blank=True, on_delete=models.SET_NULL, related_name="+")
     reviewed_at = models.DateTimeField(null=True, blank=True)
+    clinician = models.CharField(max_length=150, blank=True, help_text="Name and title of the clinician who reviewed it")
     is_active = models.BooleanField(default=True)
 
     class Meta:

@@ -10,6 +10,8 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from threading import Lock
 
+from apps.core.contacts import fill
+
 KNOWLEDGE_DIR = Path(__file__).resolve().parent.parent / "knowledge"
 LEVELS = ["self_care", "see_soon", "urgent", "emergency"]
 BACKGROUND_RATE = 0.03  # chance a symptom shows up with a condition it isn't linked to
@@ -30,6 +32,7 @@ class ConditionInfo:
     sex: str
     likelihoods: dict
     prevalence: float = 1.0
+    first_aid: list = field(default_factory=list)
     pk: int = None
 
 
@@ -81,13 +84,14 @@ def build_snapshot():
     for c in Condition.objects.filter(is_active=True).prefetch_related("symptom_links__symptom"):
         snap.conditions[c.code] = ConditionInfo(
             pk=c.pk, code=c.code, name=c.name, summary=c.summary, baseline_urgency=c.baseline_urgency,
-            duration=(c.typical_duration_min_days, c.typical_duration_max_days), sex=c.applies_to_sex, prevalence=c.relative_prevalence,
+            duration=(c.typical_duration_min_days, c.typical_duration_max_days), sex=c.applies_to_sex, prevalence=c.relative_prevalence, first_aid=c.first_aid or [],
             likelihoods={link.symptom.code: float(link.likelihood) for link in c.symptom_links.all() if link.symptom.is_active},
         )
     for r in RedFlagRule.objects.filter(is_active=True):
         snap.rules.append({
             "pk": r.pk, "code": r.code, "title": r.title, "level": r.level, "kind": r.kind, "logic": r.logic,
-            "message": r.message, "actions": r.actions, "source": r.source, "review_status": r.review_status,
+            "message": fill(r.message), "actions": fill(r.actions), "source": r.source, "review_status": r.review_status,
+            "first_aid": r.first_aid or [],
         })
     snap.safety_probes = {k: v for k, v in load_json("safety_probes.json").items() if not k.startswith("_comment")}
 

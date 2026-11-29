@@ -4,8 +4,11 @@ class SecurityHeadersMiddleware:
     CSP = (
         "default-src 'self'; "
         "script-src 'self'; "
-        "style-src 'self' https://fonts.googleapis.com; "
-        "font-src 'self' https://fonts.gstatic.com; "
+        # Style attributes are allowed (the interface sets widths and colours inline); style sheets must be our own.
+        "style-src 'self' 'unsafe-inline'; "
+        "style-src-elem 'self'; "
+        "style-src-attr 'unsafe-inline'; "
+        "font-src 'self'; "
         "img-src 'self' data:; "
         "connect-src 'self'; "
         "frame-ancestors 'none'; "
@@ -18,9 +21,9 @@ class SecurityHeadersMiddleware:
 
     def __call__(self, request):
         response = self.get_response(request)
-        if not request.path.startswith("/admin/"):
+        if not request.path.startswith("/django-admin/"):
             response.setdefault("Content-Security-Policy", self.CSP)
-        response.setdefault("Permissions-Policy", "camera=(), microphone=(), geolocation=()")
+        response.setdefault("Permissions-Policy", "camera=(), microphone=(self), geolocation=(self), payment=(), usb=()")
         if request.path.startswith("/api/"):
             response.setdefault("Cache-Control", "no-store")
         return response

@@ -1,34 +1,149 @@
 [
-  {"code": "edu-malaria-prevention", "title": "Preventing malaria in the hostel", "tags": ["malaria", "prevention", "mosquito"],
-   "summary": "Malaria is the most common reason students visit the health centre. A few habits cut your risk a lot.",
-   "steps": ["Sleep under an insecticide-treated net every night, and tuck it under the mattress.", "Clear stagnant water around the hostel: buckets, gutters, old tyres and bottle caps.", "Close windows at dusk or fit them with mosquito netting.", "If you develop a fever, get tested before taking any antimalarial."],
-   "source_name": "WHO Malaria fact sheet", "source_url": "https://www.who.int/news-room/fact-sheets/detail/malaria"},
-  {"code": "edu-lassa", "title": "Lassa fever: what Ondo State residents should know", "tags": ["lassa", "rats", "fever", "ondo"],
-   "summary": "Ondo State regularly reports some of the highest numbers of Lassa fever cases in Nigeria, especially in the dry season (November to April).",
-   "steps": ["Store food in covered containers so rats can't reach it.", "Don't dry food on open ground or roadsides.", "Keep your room and surroundings clean and block holes where rats can enter.", "If you have a fever that doesn't improve after malaria treatment, go to a hospital and mention Lassa fever.", "NCDC toll-free line: 6232."],
-   "source_name": "Nigeria Centre for Disease Control (NCDC)", "source_url": "https://ncdc.gov.ng/"},
-  {"code": "edu-safe-water", "title": "Safe food and water: avoiding typhoid and cholera", "tags": ["typhoid", "cholera", "water", "food"],
-   "summary": "Typhoid and cholera both spread through contaminated food and water.",
-   "steps": ["Drink water that is boiled, treated or sealed from a trusted source.", "Wash your hands with soap after using the toilet and before eating.", "Eat food that is freshly cooked and still hot.", "Wash fruits and vegetables with clean water, or peel them."],
-   "source_name": "WHO Typhoid fact sheet", "source_url": "https://www.who.int/news-room/fact-sheets/detail/typhoid"},
-  {"code": "edu-ors", "title": "How to make and use ORS", "tags": ["diarrhoea", "dehydration", "ors"],
-   "summary": "Oral rehydration solution replaces the water and salts lost through diarrhoea and vomiting. It prevents most deaths from dehydration.",
-   "steps": ["Pharmacy ORS sachets are best. Mix exactly as the packet says.", "No sachet? Mix 6 level teaspoons of sugar and half a level teaspoon of salt in 1 litre of clean, cooled boiled water.", "Take small sips often. If you vomit, wait 10 minutes and start again slowly.", "Make a fresh batch every 24 hours."],
-   "source_name": "WHO Diarrhoeal disease fact sheet", "source_url": "https://www.who.int/news-room/fact-sheets/detail/diarrhoeal-disease"},
-  {"code": "edu-antibiotics", "title": "Why you shouldn't buy antibiotics without a prescription", "tags": ["antibiotics", "medicine", "resistance"],
-   "summary": "Using antibiotics when you don't need them, or not finishing the course, helps bacteria become resistant.",
-   "steps": ["Antibiotics don't work on colds, flu or most sore throats. Those are caused by viruses.", "Take antibiotics only when a health worker prescribes them.", "Finish the full course, even if you feel better.", "Never share or use leftover antibiotics."],
-   "source_name": "WHO Antimicrobial resistance fact sheet", "source_url": "https://www.who.int/news-room/fact-sheets/detail/antimicrobial-resistance"},
-  {"code": "edu-exam-stress", "title": "Coping with exam stress", "tags": ["stress", "mental health", "sleep", "exams"],
-   "summary": "Stress before and during exams is normal, but it shouldn't take over your health.",
-   "steps": ["Keep a regular sleep time. Reading all night usually lowers your scores.", "Break study into 45-minute blocks with short walks in between.", "Cut down on energy drinks and coffee after mid-afternoon.", "Talk to a friend, a lecturer you trust, or the university counselling unit if stress feels unmanageable."],
-   "source_name": "WHO Mental health fact sheet", "source_url": "https://www.who.int/news-room/fact-sheets/detail/mental-health-strengthening-our-response"},
-  {"code": "edu-sickle-cell", "title": "Living well with sickle cell disease on campus", "tags": ["sickle cell", "genotype", "crisis"],
-   "summary": "Knowing your genotype matters. People with SS or SC genotypes can prevent many crises with simple daily habits.",
-   "steps": ["Drink water regularly throughout the day, especially in hot weather.", "Avoid extreme cold, overexertion and dehydration.", "Treat any fever as urgent and get seen the same day.", "Keep your clinic's number and your emergency contact on your phone."],
-   "source_name": "NHS: Sickle cell disease", "source_url": "https://www.nhs.uk/conditions/sickle-cell-disease/"},
-  {"code": "edu-emergency", "title": "When to call 112", "tags": ["emergency", "112"],
-   "summary": "112 is Nigeria's toll-free emergency number. It connects you to emergency services from any network.",
-   "steps": ["Call 112 for difficulty breathing, chest pain, seizures, severe bleeding, unconsciousness or serious accidents.", "Give your exact location first, then describe what happened.", "Stay on the line and follow the instructions you are given.", "Save the campus security and health centre numbers on your phone as well."],
-   "source_name": "Nigerian Communications Commission: 112 emergency number", "source_url": "https://www.ncc.gov.ng/"}
+ {
+  "code": "edu-malaria-prevention",
+  "title": "Preventing malaria in the hostel",
+  "tags": [
+   "malaria",
+   "prevention",
+   "mosquito"
+  ],
+  "summary": "Malaria is the most common reason students visit the health centre. A few habits cut your risk a lot.",
+  "steps": [
+   "Sleep under an insecticide-treated net every night, and tuck it under the mattress.",
+   "Clear stagnant water around the hostel: buckets, gutters, old tyres and bottle caps.",
+   "Close windows at dusk or fit them with mosquito netting.",
+   "If you develop a fever, get tested before taking any antimalarial."
+  ],
+  "source_name": "WHO Malaria fact sheet",
+  "source_url": "https://www.who.int/news-room/fact-sheets/detail/malaria"
+ },
+ {
+  "code": "edu-lassa",
+  "title": "Lassa fever: what Ondo State residents should know",
+  "tags": [
+   "lassa",
+   "rats",
+   "fever",
+   "ondo"
+  ],
+  "summary": "Ondo State regularly reports some of the highest numbers of Lassa fever cases in Nigeria, especially in the dry season (November to April).",
+  "steps": [
+   "Store food in covered containers so rats can't reach it.",
+   "Don't dry food on open ground or roadsides.",
+   "Keep your room and surroundings clean and block holes where rats can enter.",
+   "If you have a fever that doesn't improve after malaria treatment, go to a hospital and mention Lassa fever.",
+   "NCDC toll-free line: 6232."
+  ],
+  "source_name": "Nigeria Centre for Disease Control (NCDC)",
+  "source_url": "https://ncdc.gov.ng/"
+ },
+ {
+  "code": "edu-safe-water",
+  "title": "Safe food and water: avoiding typhoid and cholera",
+  "tags": [
+   "typhoid",
+   "cholera",
+   "water",
+   "food"
+  ],
+  "summary": "Typhoid and cholera both spread through contaminated food and water.",
+  "steps": [
+   "Drink water that is boiled, treated or sealed from a trusted source.",
+   "Wash your hands with soap after using the toilet and before eating.",
+   "Eat food that is freshly cooked and still hot.",
+   "Wash fruits and vegetables with clean water, or peel them."
+  ],
+  "source_name": "WHO Typhoid fact sheet",
+  "source_url": "https://www.who.int/news-room/fact-sheets/detail/typhoid"
+ },
+ {
+  "code": "edu-ors",
+  "title": "How to make and use ORS",
+  "tags": [
+   "diarrhoea",
+   "dehydration",
+   "ors"
+  ],
+  "summary": "Oral rehydration solution replaces the water and salts lost through diarrhoea and vomiting. It prevents most deaths from dehydration.",
+  "steps": [
+   "Pharmacy ORS sachets are best. Mix exactly as the packet says.",
+   "No sachet? Mix 6 level teaspoons of sugar and half a level teaspoon of salt in 1 litre of clean, cooled boiled water.",
+   "Take small sips often. If you vomit, wait 10 minutes and start again slowly.",
+   "Make a fresh batch every 24 hours."
+  ],
+  "source_name": "WHO Diarrhoeal disease fact sheet",
+  "source_url": "https://www.who.int/news-room/fact-sheets/detail/diarrhoeal-disease"
+ },
+ {
+  "code": "edu-antibiotics",
+  "title": "Why you shouldn't buy antibiotics without a prescription",
+  "tags": [
+   "antibiotics",
+   "medicine",
+   "resistance"
+  ],
+  "summary": "Using antibiotics when you don't need them, or not finishing the course, helps bacteria become resistant.",
+  "steps": [
+   "Antibiotics don't work on colds, flu or most sore throats. Those are caused by viruses.",
+   "Take antibiotics only when a health worker prescribes them.",
+   "Finish the full course, even if you feel better.",
+   "Never share or use leftover antibiotics."
+  ],
+  "source_name": "WHO Antimicrobial resistance fact sheet",
+  "source_url": "https://www.who.int/news-room/fact-sheets/detail/antimicrobial-resistance"
+ },
+ {
+  "code": "edu-exam-stress",
+  "title": "Coping with exam stress",
+  "tags": [
+   "stress",
+   "mental health",
+   "sleep",
+   "exams"
+  ],
+  "summary": "Stress before and during exams is normal, but it shouldn't take over your health.",
+  "steps": [
+   "Keep a regular sleep time. Reading all night usually lowers your scores.",
+   "Break study into 45-minute blocks with short walks in between.",
+   "Cut down on energy drinks and coffee after mid-afternoon.",
+   "Talk to a friend, a lecturer you trust, or the university counselling unit if stress feels unmanageable."
+  ],
+  "source_name": "WHO Mental health fact sheet",
+  "source_url": "https://www.who.int/news-room/fact-sheets/detail/mental-health-strengthening-our-response"
+ },
+ {
+  "code": "edu-sickle-cell",
+  "title": "Living well with sickle cell disease on campus",
+  "tags": [
+   "sickle cell",
+   "genotype",
+   "crisis"
+  ],
+  "summary": "Knowing your genotype matters. People with SS or SC genotypes can prevent many crises with simple daily habits.",
+  "steps": [
+   "Drink water regularly throughout the day, especially in hot weather.",
+   "Avoid extreme cold, overexertion and dehydration.",
+   "Treat any fever as urgent and get seen the same day.",
+   "Keep your clinic's number and your emergency contact on your phone."
+  ],
+  "source_name": "NHS: Sickle cell disease",
+  "source_url": "https://www.nhs.uk/conditions/sickle-cell-disease/"
+ },
+ {
+  "code": "edu-emergency",
+  "title": "What to do in a medical emergency",
+  "tags": [
+   "emergency",
+   "health line"
+  ],
+  "summary": "Know who to call before you need to. Save {EMERGENCY} on your phone now, along with the number of someone close by who can take you to hospital.",
+  "steps": [
+   "Call {EMERGENCY} for difficulty breathing, chest pain, seizures, severe bleeding, unconsciousness or serious accidents.",
+   "Give your exact location first (hostel, block and room number), then describe what happened.",
+   "If no one answers, don't wait. Get a friend, porter or taxi to take you to the nearest hospital emergency unit.",
+   "Keep your emergency contact's number saved in your profile and on your phone."
+  ],
+  "source_name": "IFRC International First Aid Guidelines 2020",
+  "source_url": "https://www.ifrc.org/document/international-first-aid-resuscitation-and-education-guidelines"
+ }
 ]

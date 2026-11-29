@@ -1,4 +1,7 @@
 """Screening workflow: persistence around the engine in apps.ai_engine.services.engine."""
+import logging
+from datetime import timedelta
+
 from django.conf import settings
 from django.db import transaction
 from django.utils import timezone
@@ -9,7 +12,46 @@ from apps.ai_engine.services.extraction import extract_symptoms
 from apps.medical_guidelines.models import Condition
 from apps.symptoms.models import Symptom
 
-from .models import RiskIndicator, ScreeningQuestion, ScreeningResponse, ScreeningResult, ScreeningSession, SessionSymptom
+from .models import FollowUp, RiskIndicator, ScreeningQuestion, ScreeningResponse, ScreeningResult, ScreeningSession, SessionSymptom
+
+logger = logging.getLogger(__name__)
+FOLLOW_UP_HOURS = {"emergency": 6, "urgent": 12, "see_soon": 24, "self_care": 24}
+
+FOLLOW_UP_ADVICE = {
+    "better": {
+        "level": "good",
+        "title": "Good to hear you're feeling better",
+        "steps": ["Keep resting and drinking enough fluids until you're fully well.", "If you were given medicine, finish the full course.", "Start a new screening if anything new comes up."],
+    },
+    "same": {
+        "level": "watch",
+        "title": "No better yet",
+        "steps": ["Keep following the first-aid steps from your result.", "If you haven't seen a health worker yet, plan to within the next day.", "Start a new screening if you have new symptoms. Your answers may have changed."],
+    },
+    "worse": {
+        "level": "act",
+        "title": "Please get seen today",
+        "steps": ["Go to the health centre or a hospital today. Don't wait for it to settle.", "If you have any danger sign, such as difficulty breathing, confusion, severe pain or bleeding, call {EMERGENCY} now.", "Take your screening summary with you so the nurse doesn't start from zero."],
+    },
+}
+
+
+def answer_follow_up(session, response, saw_health_worker=None, note=""):
+    from apps.core.contacts import fill
+
+    follow_up, _ = FollowUp.objects.get_or_create(session=session, defaults={"due_at": timezone.now()})
+    follow_up.response = response
+    follow_up.saw_health_worker = saw_health_worker
+    follow_up.note = (note or "")[:1000]
+    follow_up.answered_at = timezone.now()
+    follow_up.save()
+    advice = dict(FOLLOW_UP_ADVICE[response])
+    advice["steps"] = fill(advice["steps"])
+    if response == "worse" and session.result.urgency in ("urgent", "emergency"):
+        advice["title"] = "Go to hospital now"
+        advice["level"] = "emergency"
+        advice["steps"] = [fill("Go to the nearest hospital or the health centre now. Don't wait to see if it settles."), *advice["steps"][1:]]
+    return follow_up, advice
 
 
 class ScreeningError(Exception):
@@ -36,6 +78,9 @@ def build_context(session):
         "genotype": getattr(profile, "genotype", "") or None,
         "age": getattr(profile, "age", None),
         "has_chronic_condition": bool(getattr(profile, "chronic_conditions", "")),
+        # Private: used only for medicine safety checks, never written to the result trace.
+        "_allergies": (getattr(profile, "allergies", "") or "").lower(),
+        "_chronic": (getattr(profile, "chronic_conditions", "") or "").lower(),
     }
     return ctx
 
@@ -70,6 +115,7 @@ def start_screening(user, data):
         severity=data["severity"],
         temperature_c=data.get("temperature_c"),
         is_pregnant=data.get("is_pregnant") if getattr(profile, "sex", "") != "male" else False,
+        area_id=data.get("area"),
         context={"age_band": age_band(getattr(profile, "age", None)), "sex": getattr(profile, "sex", ""), "genotype": getattr(profile, "genotype", "")},
     )
     for symptom in symptoms.values():
@@ -149,6 +195,7 @@ def finalise(session, known=None, ctx=None):
         seek_care_if=outcome["seek_care_if"],
         sources=outcome["sources"],
         uncertainty_note=outcome["uncertainty_note"],
+        first_aid=outcome.get("first_aid", {}),
         engine_trace={**outcome["trace"], "kind": outcome.get("kind", "medical")},
         disclaimer_version=settings.SCREENING["DISCLAIMER_VERSION"],
     )
@@ -173,4 +220,15 @@ def finalise(session, known=None, ctx=None):
     session.pending_question_codes = []
     session.model_version = model_version
     session.save(update_fields=["status", "completed_at", "pending_question_codes", "model_version"])
+
+    # Check in later: sooner after an emergency or urgent result.
+    hours = FOLLOW_UP_HOURS.get(outcome["urgency"], 24)
+    FollowUp.objects.get_or_create(session=session, defaults={"due_at": session.completed_at + timedelta(hours=hours)})
+
+    try:
+        from apps.surveillance.services import check_after_screening
+
+        check_after_screening(session)
+    except Exception:  # outbreak counting must never break someone's screening
+        logger.exception("Outbreak check failed for screening %s", session.pk)
     return session

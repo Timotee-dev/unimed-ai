@@ -1,5 +1,20 @@
 # Deploying UNIMED AI (Render + PostgreSQL)
 
+## Quick way: the Blueprint
+
+1. Make a Fernet key on your computer and save a copy somewhere safe (losing it makes saved health details unreadable):
+   ```
+   python -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())"
+   ```
+2. In Render, choose **New > Blueprint**, connect GitHub and pick `Timotee-dev/unimed-ai`. Render reads `render.yaml` and creates the database and the website together.
+3. When it asks for `FIELD_ENCRYPTION_KEY`, paste the key. Leave `EMERGENCY_LINE_PHONE` empty until the school confirms the number.
+4. Wait for the first deploy (about 5 minutes), then open the address Render shows. If it isn't `https://unimed-ai.onrender.com`, set the `UNIMED_API_URL` variable on GitHub to it (see [ANDROID.md](ANDROID.md)).
+5. Do the first-time setup in section 4 below.
+
+The site's address is picked up automatically, so `ALLOWED_HOSTS`, `CSRF_TRUSTED_ORIGINS` and `SITE_URL` don't need setting. Add the email settings when you're ready to send real emails.
+
+## By hand
+
 ## 1. Create the database
 
 In Render, create a **PostgreSQL** instance and copy its *Internal Database URL*.
@@ -25,9 +40,7 @@ In Render, create a **PostgreSQL** instance and copy its *Internal Database URL*
 | `SECRET_KEY` | a long random string |
 | `FIELD_ENCRYPTION_KEY` | output of `python -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())"`. **Back it up.** Losing it makes encrypted health data unreadable. |
 | `DATABASE_URL` | the Render internal database URL |
-| `ALLOWED_HOSTS` | `your-app.onrender.com` (plus your own domain) |
-| `CSRF_TRUSTED_ORIGINS` | `https://your-app.onrender.com` |
-| `SITE_URL` | `https://your-app.onrender.com` |
+| `ALLOWED_HOSTS`, `CSRF_TRUSTED_ORIGINS`, `SITE_URL` | not needed for the `.onrender.com` address (Render tells the app its own address). Set them only for your own domain. |
 | `EMAIL_BACKEND` and the SMTP settings | so verification and reset emails send for real |
 | `CORS_ALLOWED_ORIGINS` | leave unset (defaults to `https://localhost`, where the Android app's pages live). Only change it if you know why. |
 

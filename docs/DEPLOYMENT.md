@@ -29,6 +29,14 @@ In Render, create a **PostgreSQL** instance and copy its *Internal Database URL*
 | `CSRF_TRUSTED_ORIGINS` | `https://your-app.onrender.com` |
 | `SITE_URL` | `https://your-app.onrender.com` |
 | `EMAIL_BACKEND` and the SMTP settings | so verification and reset emails send for real |
+| `CORS_ALLOWED_ORIGINS` | leave unset (defaults to `https://localhost`, where the Android app's pages live). Only change it if you know why. |
+
+Name the web service `unimed-ai` so its address is `https://unimed-ai.onrender.com`, the address the Android app uses by default. If Render gives you a different address, set the `UNIMED_API_URL` variable on GitHub (see [ANDROID.md](ANDROID.md)) and rebuild the app.
+
+## Free plan limits to plan around
+
+* **A Free web service sleeps after 15 minutes without visitors** and takes about a minute to wake. The app and website show "Connecting to UNIMED AI…" while it wakes. Open the site a few minutes before a demo or presentation.
+* **A Free Postgres database expires 30 days after it's created** and is deleted 14 days after that unless it's upgraded. Before the presentation, either upgrade the database to a paid plan or create the Free database no more than a few weeks before you need it.
 
 ## 4. First-time setup
 

@@ -89,6 +89,10 @@ Training writes an evaluation report to `docs/model-reports/`. The latest one is
 6. **First aid first.** Every result leads with what to do right now: step-by-step guides linked to the warning signs and likely condition (35 guides, including CPR, choking, bleeding, seizures, stroke, heart attack, asthma, anaphylaxis, snakebite, burns and sickle cell crisis), relief steps for each reported symptom (50 symptoms), and adult over-the-counter medicine doses. Each medicine is checked against pregnancy, the allergies and long-term conditions in the profile, reported bleeding and suspected conditions, and shown as "don't take this" with the reason when unsafe. The first-aid library is public at `/first-aid/`, so no sign-in is needed in an emergency. After one visit, every guide is saved on the device and works with no internet (see `frontend/sw.js`; bump its `VERSION` when first-aid pages, styles or scripts change).
 7. **Urgency and guidance.** Urgency starts from the condition and is raised by severity, unusually long duration, risk factors (pregnancy, SS/SC genotype, long-term condition, age 60+) and urgent warning signs. Guidance comes from the sourced guideline library, never generated text.
 
+## Android app
+
+The `mobile/` folder turns the website into an Android app with Capacitor. GitHub builds it (no Android Studio needed); see [docs/ANDROID.md](docs/ANDROID.md).
+
 ## Around the screening
 
 * **SOS** (`/sos/`): one page to call the UNIMED Health Line and send your location to your emergency contact by WhatsApp or SMS. SMS works with no mobile data. A button for it is on every signed-in page.

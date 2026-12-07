@@ -22,15 +22,15 @@ jobs:
     env:
       HAS_UPLOAD_KEY: ${{ secrets.UNIMED_KEYSTORE_BASE64 != '' }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version: 24
           cache: npm
           cache-dependency-path: mobile/package-lock.json
 
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: 21
@@ -52,28 +52,46 @@ jobs:
         if: env.HAS_UPLOAD_KEY == 'true'
         run: echo "${{ secrets.UNIMED_KEYSTORE_BASE64 }}" | base64 --decode > "$RUNNER_TEMP/upload.jks"
 
+      # Without the real key, still prove the Play Store build works, signed with a
+      # throwaway key that is never uploaded anywhere.
+      - name: Make a throwaway key to test the release build
+        if: env.HAS_UPLOAD_KEY != 'true'
+        run: |
+          keytool -genkeypair -keystore "$RUNNER_TEMP/check.jks" -storetype PKCS12 -alias check -keyalg RSA -keysize 2048 \
+            -validity 1 -storepass checkpass -keypass checkpass -dname "CN=Release build check" > /dev/null
+
       - name: Build
         working-directory: mobile/android
         env:
-          UNIMED_KEYSTORE_PATH: ${{ env.HAS_UPLOAD_KEY == 'true' && format('{0}/upload.jks', runner.temp) || '' }}
-          UNIMED_KEYSTORE_PASSWORD: ${{ secrets.UNIMED_KEYSTORE_PASSWORD }}
-          UNIMED_KEY_ALIAS: ${{ secrets.UNIMED_KEY_ALIAS }}
-          UNIMED_KEY_PASSWORD: ${{ secrets.UNIMED_KEY_PASSWORD }}
+          UNIMED_KEYSTORE_PATH: ${{ env.HAS_UPLOAD_KEY == 'true' && format('{0}/upload.jks', runner.temp) || format('{0}/check.jks', runner.temp) }}
+          UNIMED_KEYSTORE_PASSWORD: ${{ env.HAS_UPLOAD_KEY == 'true' && secrets.UNIMED_KEYSTORE_PASSWORD || 'checkpass' }}
+          UNIMED_KEY_ALIAS: ${{ env.HAS_UPLOAD_KEY == 'true' && secrets.UNIMED_KEY_ALIAS || 'check' }}
+          UNIMED_KEY_PASSWORD: ${{ env.HAS_UPLOAD_KEY == 'true' && secrets.UNIMED_KEY_PASSWORD || 'checkpass' }}
         run: |
           chmod +x gradlew
-          TASKS="assembleDebug"
-          if [ "$HAS_UPLOAD_KEY" = "true" ]; then TASKS="$TASKS bundleRelease assembleRelease"; fi
-          ./gradlew --no-daemon $TASKS -PappVersionCode=${{ github.run_number }} -PappVersionName=1.0.${{ github.run_number }}
+          ./gradlew --no-daemon assembleDebug bundleRelease assembleRelease \
+            -PappVersionCode=${{ github.run_number }} -PappVersionName=1.0.${{ github.run_number }}
+
+      - name: Show what's inside the app
+        run: |
+          APK=mobile/android/app/build/outputs/apk/release/app-release.apk
+          AAPT="$(ls -d "$ANDROID_HOME"/build-tools/*/ | sort -V | tail -1)aapt2"
+          "$AAPT" dump badging "$APK" | grep -E "^package:|^application-label:|^sdkVersion|^targetSdkVersion"
+          "$AAPT" dump permissions "$APK"
+          unzip -l "$APK" | grep -E "assets/public/(index.html|welcome/index.html)$" || (echo "pages missing" && exit 1)
+          unzip -p "$APK" assets/public/assets/js/runtime-config.js
+          unzip -p "$APK" assets/capacitor.plugins.json
+          ls -la mobile/android/app/build/outputs/bundle/release/
 
       - name: Keep the test APK
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v5
         with:
           name: unimed-ai-test-apk-1.0.${{ github.run_number }}
           path: mobile/android/app/build/outputs/apk/debug/app-debug.apk
 
       - name: Keep the Play Store bundle
         if: env.HAS_UPLOAD_KEY == 'true'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v5
         with:
           name: unimed-ai-play-store-1.0.${{ github.run_number }}
           path: |

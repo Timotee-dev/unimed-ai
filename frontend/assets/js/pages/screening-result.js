@@ -6,6 +6,7 @@ import { guideCard, medicinesPanel, reliefPanel } from "../first-aid-ui.js";
 import { followUpCard } from "../followup-ui.js";
 import { appShell } from "../shell.js";
 import { $, confirmDialog, el, formatDateTime, mount, param, toast, URGENCY } from "../ui.js";
+import { remindFollowUp } from "../native.js";
 
 await appShell();
 const id = param("id");
@@ -59,6 +60,7 @@ function firstAid(r, title) {
 function followUp(session) {
   const f = session.follow_up;
   if (!f) return null;
+  if (!f.response && !f.is_due) remindFollowUp(session.id, f.due_at);
   if (f.is_due) return followUpCard({ screening: session.id, screened_at: session.created_at, ...f }, { headline: session.result.headline, onDone: () => {} });
   if (f.response) {
     return el("p", { class: "notice", style: "margin-top:1.25rem" }, `Your check-in on ${formatDateTime(f.answered_at)}: feeling ${f.response_label.toLowerCase()}.`);

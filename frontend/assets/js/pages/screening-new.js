@@ -116,7 +116,6 @@ renderBrowse();
 map = mountBodyMap($("#bodymap"), $("#bodymap-extra"), renderRegion);
 fillIcons(form, icons);
 attachVoice($("#mic"), description, $("#mic-status"));
-$("#mic").hidden = !(window.SpeechRecognition || window.webkitSpeechRecognition);
 
 get("/surveillance/areas/").then((areas) => {
   if (!areas.length) return;

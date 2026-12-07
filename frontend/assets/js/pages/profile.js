@@ -1,5 +1,5 @@
 import { api, del, get, patch, post } from "../api.js";
-import { appShell } from "../shell.js";
+import { appShell, signOut } from "../shell.js";
 import { $, busy, clearFormErrors, confirmDialog, el, formatDate, mount, showFormErrors, toast } from "../ui.js";
 
 const me = await appShell({ roles: ["patient", "professional", "admin"] });
@@ -132,3 +132,5 @@ loadProfile();
 loadConsents();
 loadPro();
 if (location.hash === "#delete") $("#delete").scrollIntoView();
+
+$("#signout-btn").addEventListener("click", signOut);

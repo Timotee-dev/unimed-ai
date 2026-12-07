@@ -24,6 +24,7 @@ class RegisterSerializer(serializers.Serializer):
     password = serializers.CharField(write_only=True, trim_whitespace=False)
     accept_terms = serializers.BooleanField()
     accept_data_processing = serializers.BooleanField()
+    client = serializers.ChoiceField(choices=["web", "mobile"], default="web")
 
     def validate_email(self, value):
         value = value.strip().lower()

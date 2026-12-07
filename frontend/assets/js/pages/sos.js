@@ -4,6 +4,7 @@ import { intlPhone, loadCard } from "../device-card.js";
 import { icons } from "../icons.js";
 import { publicShell } from "../shell.js";
 import { $, el, mount, toast } from "../ui.js";
+import { canShare, shareText } from "../native.js";
 
 publicShell();
 const line = await applyContacts();
@@ -48,6 +49,8 @@ function showSend(text) {
   buttons.push(
     el("a", { class: "btn btn-quiet", href: `https://wa.me/?text=${enc}` }, "Send on WhatsApp to someone else"),
     el("a", { class: "btn btn-quiet", href: `sms:?body=${enc}` }, "Send as a text to someone else"),
+    canShare() ? el("button", { class: "btn btn-quiet", type: "button", text: "Send with another app",
+      onclick: () => shareText("SOS", text).catch(() => {}) }) : null,
     el("button", { class: "btn btn-quiet", type: "button", onclick: async () => {
       try { await navigator.clipboard.writeText(text); toast("Message copied."); } catch { toast("Couldn't copy. Select the text below instead.", "error"); }
     } }, "Copy the message"));

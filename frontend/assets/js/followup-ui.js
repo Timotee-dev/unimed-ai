@@ -1,5 +1,6 @@
 import { post } from "./api.js";
 import { el, formatDateTime, mount, toast } from "./ui.js";
+import { cancelFollowUp } from "./native.js";
 
 const CHOICES = [["better", "Better"], ["same", "About the same"], ["worse", "Worse"]];
 
@@ -12,6 +13,7 @@ export function followUpCard(item, { headline, onDone } = {}) {
     onclick: async () => {
       try {
         const res = await post(`/screenings/${item.screening}/follow-up/`, { response: value, saw_health_worker: saw.checked });
+        cancelFollowUp(item.screening);
         const a = res.advice;
         mount(box,
           el("h2", { text: a.title, style: a.level === "act" || a.level === "emergency" ? "color:var(--t-emergency)" : "" }),

@@ -614,3 +614,8 @@ dialog::backdrop { background: rgba(14, 42, 71, 0.55); }
 .facility-form > .row { grid-column: 1 / -1; }
 @media (max-width: 720px) { .translate-grid { grid-template-columns: 1fr; } }
 .facility-form .field { margin: 0; }
+
+/* Small phones: the brand stays on one line; Sign out moves to the Profile page. */
+.mobile-top .brand { white-space: nowrap; }
+.mobile-top .row { gap: 0.5rem; flex-wrap: nowrap; }
+@media (max-width: 430px) { .mobile-top .hide-narrow { display: none; } }

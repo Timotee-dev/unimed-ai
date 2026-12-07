@@ -90,6 +90,51 @@ class AuthTests(TestCase):
         self.assertEqual(no_token.status_code, 403)
 
 
+class MobileAppTests(TestCase):
+    """The Android app loads its pages from https://localhost and signs in with a token."""
+
+    APP = "https://localhost"
+
+    def test_app_sign_up_returns_token_without_a_session(self):
+        client = APIClient(enforce_csrf_checks=True)
+        res = client.post("/api/auth/register/", {**REG, "client": "mobile"}, format="json")
+        self.assertEqual(res.status_code, 201)
+        self.assertNotIn("sessionid", client.cookies)
+        api = APIClient(enforce_csrf_checks=True, HTTP_AUTHORIZATION=f"Token {res.json()['token']}")
+        self.assertEqual(api.get("/api/users/me/").json()["email"], "ada@test.ng")
+        # Token requests don't need a CSRF token.
+        self.assertEqual(api.patch("/api/users/me/", {"first_name": "Adaeze"}, format="json").status_code, 200)
+
+    def test_cors_is_open_to_the_app_only_and_only_for_the_api(self):
+        preflight = self.client.options("/api/auth/login/", HTTP_ORIGIN=self.APP, HTTP_ACCESS_CONTROL_REQUEST_METHOD="POST",
+                                        HTTP_ACCESS_CONTROL_REQUEST_HEADERS="authorization, content-type")
+        self.assertEqual(preflight.status_code, 204)
+        self.assertEqual(preflight["Access-Control-Allow-Origin"], self.APP)
+        self.assertIn("Authorization", preflight["Access-Control-Allow-Headers"])
+        self.assertNotIn("Access-Control-Allow-Credentials", preflight)
+        res = self.client.get("/api/health/config/", HTTP_ORIGIN=self.APP)
+        self.assertEqual(res["Access-Control-Allow-Origin"], self.APP)
+        self.assertIn("Origin", res["Vary"])
+        other = self.client.get("/api/health/config/", HTTP_ORIGIN="https://evil.example")
+        self.assertNotIn("Access-Control-Allow-Origin", other)
+        page = self.client.get("/", HTTP_ORIGIN=self.APP)
+        self.assertNotEqual(page.get("Access-Control-Allow-Origin"), self.APP)
+
+    def test_password_reset_signs_the_app_out(self):
+        from rest_framework.authtoken.models import Token
+
+        user = User.objects.create_user(email="t@test.ng", password="Kola-nut-77")
+        token = APIClient().post("/api/auth/login/", {"email": "t@test.ng", "password": "Kola-nut-77", "client": "mobile"}, format="json").json()["token"]
+        self.client.post("/api/auth/password-reset/", {"email": "t@test.ng"}, format="json")
+        uid, reset = re.search(r"uid=(\S+)&token=(\S+)", mail.outbox[0].body).groups()
+        self.client.post("/api/auth/password-reset/confirm/", {"uid": uid, "token": reset, "new_password": "Plantain-chips-9"}, format="json")
+        self.assertFalse(Token.objects.filter(user=user).exists())
+        stale = APIClient(HTTP_AUTHORIZATION=f"Token {token}").get("/api/users/me/")
+        self.assertEqual(stale.status_code, 403)
+        # The app looks for this message to know it must sign in again.
+        self.assertEqual(stale.json()["error"]["message"], "Invalid token.")
+
+
 class AccountDeletionTests(TestCase):
     def test_delete_account_requires_password_and_removes_data(self):
         user = User.objects.create_user(email="d@test.ng", password="Kola-nut-77")

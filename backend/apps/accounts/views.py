@@ -65,9 +65,14 @@ class RegisterView(AuthThrottleMixin, APIView):
                 ConsentRecord.objects.create(user=user, kind=kind, version=settings.CONSENT_VERSION, granted=True, ip_address=ip)
 
         emails.send_verification_email(user)
-        login(request, user, backend="django.contrib.auth.backends.ModelBackend")
-        record("auth.register", request, actor=user, target=user)
-        return Response({"user": UserSerializer(user).data}, status=status.HTTP_201_CREATED)
+        payload = {"user": UserSerializer(user).data}
+        if data["client"] == "mobile":
+            # The app can't use the session cookie, so it gets a token instead.
+            payload["token"] = Token.objects.create(user=user).key
+        else:
+            login(request, user, backend="django.contrib.auth.backends.ModelBackend")
+        record("auth.register", request, actor=user, target=user, client=data["client"])
+        return Response(payload, status=status.HTTP_201_CREATED)
 
 
 class LoginView(AuthThrottleMixin, APIView):
@@ -164,6 +169,7 @@ class PasswordResetConfirmView(AuthThrottleMixin, APIView):
         password_validation.validate_password(data["new_password"], user)
         user.set_password(data["new_password"])
         user.save(update_fields=["password"])
+        Token.objects.filter(user=user).delete()  # sign the app out everywhere too
         Token.objects.filter(user=user).delete()
         record("auth.password_reset", request, actor=user)
         return Response({"ok": True})

@@ -1,14 +1,21 @@
 // Page chrome: public header/footer and the signed-in app shell (sidebar + mobile tab bar).
-import { get, post } from "./api.js";
+import { get, post, saveGuidesForOffline } from "./api.js";
 import { applyContacts } from "./contacts.js";
 import { clearCard } from "./device-card.js";
 import { icons } from "./icons.js";
+import { IS_APP } from "./runtime-config.js";
 import { $, el } from "./ui.js";
 
-// Offline support: saves the first-aid guides on the device (see /sw.js).
-if ("serviceWorker" in navigator) {
+// Offline support: saves the first-aid guides on the device. The website uses /sw.js;
+// the app already has its pages on the phone and keeps the guide data in api.js.
+if (IS_APP) {
+  saveGuidesForOffline();
+} else if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => navigator.serviceWorker.register("/sw.js").catch(() => {}));
 }
+
+// In the app, pages are files like /app/index.html; treat that the same as /app/.
+const here = () => location.pathname.replace(/index\.html$/, "");
 window.addEventListener("offline", () => {
   import("./ui.js").then(({ toast }) => toast("You're offline. First-aid guides still work without internet."));
 });
@@ -27,8 +34,9 @@ function brand(href = "/") {
 }
 
 function isCurrent(href) {
-  if (href === "/pro/") return location.pathname === "/pro/" || location.pathname.startsWith("/pro/case");
-  return location.pathname === href || (href !== "/" && location.pathname.startsWith(href));
+  const path = here();
+  if (href === "/pro/") return path === "/pro/" || path.startsWith("/pro/case");
+  return path === href || (href !== "/" && path.startsWith(href));
 }
 
 export function publicShell() {
@@ -100,11 +108,11 @@ const NAV = {
 };
 
 function navLink([href, label, icon], exact) {
-  const current = exact ? location.pathname === href : isCurrent(href) && (href !== "/app/" || location.pathname === "/app/");
+  const current = exact ? here() === href : isCurrent(href) && (href !== "/app/" || here() === "/app/");
   return el("a", { href, "aria-current": current ? "page" : null }, el("span", { html: icons[icon] }), label);
 }
 
-async function signOut() {
+export async function signOut() {
   clearCard();
   try {
     await post("/auth/logout/");
@@ -113,13 +121,31 @@ async function signOut() {
   }
 }
 
+// Shown instead of sending people to sign in when the real problem is no internet.
+function offlineNotice() {
+  const main = document.querySelector("main") || document.body;
+  main.replaceChildren(el("section", { class: "empty", style: "margin:2rem auto;max-width:32rem" },
+    el("h1", { text: "You're offline" }),
+    el("p", { text: "Your account needs internet. These still work without it:" }),
+    el("p", { class: "row" },
+      el("a", { class: "btn btn-danger", href: "/sos/", text: "SOS" }),
+      el("a", { class: "btn", href: "/first-aid/", text: "First aid" }),
+      el("a", { class: "btn btn-quiet", href: "/medical-id/", text: "Medical ID" }),
+      el("a", { class: "btn btn-quiet", href: "/care/", text: "Find care" })),
+    el("button", { class: "btn btn-quiet", type: "button", text: "Try again", onclick: () => location.reload() })));
+}
+
 // Builds the signed-in layout and returns the current user, or redirects to sign-in.
 export async function appShell({ roles = ["patient"] } = {}) {
   let me;
   try {
     me = await get("/users/me/");
-  } catch {
-    location.replace(`/login/?next=${encodeURIComponent(location.pathname + location.search)}`);
+  } catch (err) {
+    if (err.status === 0) {
+      offlineNotice();
+      return new Promise(() => {});
+    }
+    location.replace(`/login/?next=${encodeURIComponent(here() + location.search)}`);
     return new Promise(() => {});
   }
   if (!roles.includes(me.role)) {
@@ -128,7 +154,7 @@ export async function appShell({ roles = ["patient"] } = {}) {
   }
 
   const links = NAV[me.role] || NAV.patient;
-  const bell = el("a", { href: "/app/notifications/", class: "bell", "aria-current": location.pathname.startsWith("/app/notifications") ? "page" : null },
+  const bell = el("a", { href: "/app/notifications/", class: "bell", "aria-current": here().startsWith("/app/notifications") ? "page" : null },
     el("span", { html: icons.bell }), "Notifications");
   const sidebar = el("aside", { class: "sidebar" },
     brand(homeFor(me)),
@@ -149,7 +175,7 @@ export async function appShell({ roles = ["patient"] } = {}) {
     el("div", { class: "row" },
       el("a", { href: "/sos/", class: "btn btn-danger btn-small", text: "SOS" }),
       el("a", { href: "/app/notifications/", class: "btn btn-quiet btn-small", "aria-label": "Notifications", html: icons.bell }),
-      el("button", { class: "btn btn-quiet btn-small", type: "button", onclick: signOut, text: "Sign out" }))));
+      el("button", { class: "btn btn-quiet btn-small hide-narrow", type: "button", onclick: signOut, text: "Sign out" }))));
 
   applyContacts();
   get("/notifications/").then((n) => {

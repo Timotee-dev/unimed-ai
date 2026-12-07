@@ -1,0 +1,80 @@
+name: Android app
+
+# Builds the UNIMED AI Android app on GitHub's machines.
+#  * Every build makes a test APK you can install on a phone (Actions > this run > Artifacts).
+#  * When the upload key secrets are set, it also makes the signed .aab for Google Play.
+# Set the repository variable UNIMED_API_URL (Settings > Secrets and variables > Actions > Variables)
+# to the live site, e.g. https://unimed-ai.onrender.com.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, mobile-app]
+    paths:
+      - "mobile/**"
+      - "frontend/**"
+      - ".github/workflows/android.yml"
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      HAS_UPLOAD_KEY: ${{ secrets.UNIMED_KEYSTORE_BASE64 != '' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: mobile/package-lock.json
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - uses: android-actions/setup-android@v3
+
+      - name: Install app tools
+        working-directory: mobile
+        run: npm ci
+
+      - name: Copy the website into the app
+        working-directory: mobile
+        env:
+          UNIMED_API_URL: ${{ vars.UNIMED_API_URL }}
+        run: npm run build && npx cap sync android
+
+      - name: Unpack the upload key
+        if: env.HAS_UPLOAD_KEY == 'true'
+        run: echo "${{ secrets.UNIMED_KEYSTORE_BASE64 }}" | base64 --decode > "$RUNNER_TEMP/upload.jks"
+
+      - name: Build
+        working-directory: mobile/android
+        env:
+          UNIMED_KEYSTORE_PATH: ${{ env.HAS_UPLOAD_KEY == 'true' && format('{0}/upload.jks', runner.temp) || '' }}
+          UNIMED_KEYSTORE_PASSWORD: ${{ secrets.UNIMED_KEYSTORE_PASSWORD }}
+          UNIMED_KEY_ALIAS: ${{ secrets.UNIMED_KEY_ALIAS }}
+          UNIMED_KEY_PASSWORD: ${{ secrets.UNIMED_KEY_PASSWORD }}
+        run: |
+          chmod +x gradlew
+          TASKS="assembleDebug"
+          if [ "$HAS_UPLOAD_KEY" = "true" ]; then TASKS="$TASKS bundleRelease assembleRelease"; fi
+          ./gradlew --no-daemon $TASKS -PappVersionCode=${{ github.run_number }} -PappVersionName=1.0.${{ github.run_number }}
+
+      - name: Keep the test APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: unimed-ai-test-apk-1.0.${{ github.run_number }}
+          path: mobile/android/app/build/outputs/apk/debug/app-debug.apk
+
+      - name: Keep the Play Store bundle
+        if: env.HAS_UPLOAD_KEY == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: unimed-ai-play-store-1.0.${{ github.run_number }}
+          path: |
+            mobile/android/app/build/outputs/bundle/release/app-release.aab
+            mobile/android/app/build/outputs/apk/release/app-release.apk

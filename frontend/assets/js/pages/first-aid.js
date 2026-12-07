@@ -1,3 +1,4 @@
+import { IS_APP } from "../runtime-config.js";
 import { get } from "../api.js";
 import { levelClass } from "../first-aid-ui.js";
 import { publicShell } from "../shell.js";
@@ -30,6 +31,10 @@ function render(query) {
 $("#fa-q").addEventListener("input", (e) => render(e.target.value));
 render("");
 
-if ("serviceWorker" in navigator) {
+if (IS_APP) {
+  let saved = null;
+  try { saved = localStorage.getItem("unimed.guides-saved"); } catch { /* storage blocked */ }
+  $("#offline-ready").hidden = !saved;
+} else if ("serviceWorker" in navigator) {
   navigator.serviceWorker.ready.then(() => { $("#offline-ready").hidden = false; }).catch(() => {});
 }

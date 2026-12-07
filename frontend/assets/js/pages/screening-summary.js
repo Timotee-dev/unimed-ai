@@ -1,6 +1,7 @@
 import { get } from "../api.js";
 import { appShell } from "../shell.js";
 import { $, el, formatDateTime, mount, param, URGENCY } from "../ui.js";
+import { canPrint, canShare, shareText } from "../native.js";
 
 const me = await appShell();
 const id = param("id");
@@ -70,11 +71,13 @@ try {
     r.professional_assessment ? [el("h2", { text: "Professional review" }), el("p", { text: `${r.professional_assessment.professional} (${r.professional_assessment.profession}): ${r.professional_assessment.recommendation}. ${r.professional_assessment.advice}` })] : null,
     el("p", { class: "small subtle", style: "margin-top:2rem", text: `Screening reference ${s.id}` }));
 
-  $("#print-btn").addEventListener("click", () => window.print());
-  if (navigator.share) {
+  const print = $("#print-btn");
+  if (canPrint()) print.addEventListener("click", () => window.print());
+  else print.hidden = true;
+  if (canShare()) {
     const share = $("#share-btn");
     share.hidden = false;
-    share.addEventListener("click", () => navigator.share({ title: "UNIMED AI screening summary", text: plainText(s, r) }).catch(() => {}));
+    share.addEventListener("click", () => shareText("UNIMED AI screening summary", plainText(s, r)).catch(() => {}));
   }
 } catch (err) {
   mount(root, el("div", { class: "form-error", text: err.message }));

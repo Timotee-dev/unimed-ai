@@ -3,7 +3,7 @@
 // Private data (screenings, profiles, anything else under /api/) is never cached.
 //
 // Bump VERSION whenever first-aid pages, styles or scripts change, so phones fetch the new copies.
-const VERSION = "unimed-2026-11-29d";
+const VERSION = "unimed-2026-12-07a";
 const CACHE = `${VERSION}-static`;
 
 const PRECACHE = [
@@ -27,6 +27,8 @@ const PRECACHE = [
   "/assets/js/contacts.js",
   "/assets/js/first-aid-ui.js",
   "/assets/js/device-card.js",
+  "/assets/js/runtime-config.js",
+  "/assets/js/native.js",
   "/assets/js/care-ui.js",
   "/assets/js/pages/public.js",
   "/assets/js/pages/first-aid.js",

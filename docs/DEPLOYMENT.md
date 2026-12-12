@@ -6,12 +6,14 @@
    ```
    python -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())"
    ```
-2. In Render, choose **New > Blueprint**, connect GitHub and pick `Timotee-dev/unimed-ai`. Render reads `render.yaml` and creates the database and the website together.
-3. When it asks for `FIELD_ENCRYPTION_KEY`, paste the key. Leave `EMERGENCY_LINE_PHONE` empty until the school confirms the number.
-4. Wait for the first deploy (about 5 minutes), then open the address Render shows. If it isn't `https://unimed-ai.onrender.com`, set the `UNIMED_API_URL` variable on GitHub to it (see [ANDROID.md](ANDROID.md)).
-5. Do the first-time setup in section 4 below.
+2. In Supabase, create a project (Pro plan). Open **Connect**, choose **Session pooler**, and copy the connection string with your database password filled in. Use the pooler: the direct address is IPv6-only and Render can't reach it.
+3. In Render, choose **New > Blueprint**, connect GitHub and pick `Timotee-dev/unimed-ai` (branch `main`). Render reads `render.yaml` and creates the website on the Standard plan.
+4. When it asks, paste `DATABASE_URL` (the Supabase string), `FIELD_ENCRYPTION_KEY` (the key) and your Brevo SMTP login and key as `EMAIL_HOST_USER` and `EMAIL_HOST_PASSWORD`. Leave `EMERGENCY_LINE_PHONE` empty until the school confirms the number.
+5. Wait for the first deploy (about 5 minutes). It works straight away at the `onrender.com` address Render shows.
+6. Domain: in the service's **Settings > Custom Domains**, add `unimedai.com.ng` and `www.unimedai.com.ng`. In WhoGoHost's DNS, add the A record and the CNAME record Render shows, then wait for Render to mark both as verified.
+7. Do the first-time setup in section 4 below.
 
-The site's address is picked up automatically, so `ALLOWED_HOSTS`, `CSRF_TRUSTED_ORIGINS` and `SITE_URL` don't need setting. Add the email settings when you're ready to send real emails.
+`ALLOWED_HOSTS`, `CSRF_TRUSTED_ORIGINS` and `SITE_URL` are set for unimedai.com.ng in `render.yaml`; the onrender.com address is added automatically.
 
 ## By hand
 

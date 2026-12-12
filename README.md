@@ -3,7 +3,9 @@
 Health screening and first-aid guidance for the University of Medical Sciences, Ondo.
 A user describes their symptoms in their own words (English or Pidgin). UNIMED AI checks for danger signs first, asks a few targeted questions, then gives a preliminary screening result, an urgency level and sourced first-aid guidance. A user can share a screening with a verified health professional for review.
 
-GS Venture Creation project, 2026/2027 session.
+Website: https://unimedai.com.ng. The Android app is built from this repository (see below).
+
+GES 311 Venture Creation project by Group 13, Department of Computer Science, 2026/2027 session.
 
 ## What's in the box
 
@@ -12,7 +14,9 @@ GS Venture Creation project, 2026/2027 session.
 | Backend | Python, Django, Django REST Framework, PostgreSQL |
 | Screening engine | scikit-learn (logistic regression), rule engine, TF-IDF symptom recognition |
 | Frontend | HTML5, CSS3, vanilla JavaScript (ES modules), no frameworks |
-| Auth | Django sessions for the web, token auth for the coming Android app |
+| Auth | Django sessions for the web, token auth for the Android app |
+| Android | Capacitor wrapper around the same frontend, built by GitHub Actions |
+| Hosting | Render (web service, Standard plan), Supabase (PostgreSQL), Brevo (email) |
 
 ```
 unimed_ai/
@@ -35,7 +39,9 @@ unimed_ai/
       audit/                append-only audit log
       core/                 encryption fields, permissions, security headers, test helpers
   frontend/                 every page and asset, served by Django at the site root
-  docs/                     architecture, deployment, Play Store guide, model reports
+  mobile/                   Android app (Capacitor) and its build scripts
+  docs/                     architecture, deployment, Android, Play Store guide, model reports
+  render.yaml               Render Blueprint for the live site
 ```
 
 ## Run it locally (Windows)
@@ -43,7 +49,7 @@ unimed_ai/
 You need Python 3.12 or newer.
 
 ```bat
-cd /d C:\Users\HPBV\Desktop\unimed_ai\backend
+cd /d C:\Users\HPBV\Desktop\Websites\unimed_ai\backend
 python -m pip install -r requirements.txt
 copy .env.example .env
 python manage.py migrate
@@ -91,7 +97,18 @@ Training writes an evaluation report to `docs/model-reports/`. The latest one is
 
 ## Android app
 
-The `mobile/` folder turns the website into an Android app with Capacitor. GitHub builds it (no Android Studio needed); see [docs/ANDROID.md](docs/ANDROID.md).
+The `mobile/` folder turns the website into an Android app with Capacitor. GitHub builds it (no Android Studio needed); see [docs/ANDROID.md](docs/ANDROID.md). Each push builds a test APK and a signed AAB for Google Play. The app talks to the live site at https://unimedai.com.ng.
+
+## Deploying
+
+The live site runs on Render from the `main` branch, using `render.yaml`:
+
+* **Web service:** Render, Standard plan (1 CPU, 2 GB), always on.
+* **Database:** Supabase PostgreSQL. Use the **Session pooler** connection string as `DATABASE_URL`; the direct address is IPv6-only and Render can't reach it.
+* **Email:** Brevo SMTP for verification and password-reset emails.
+* **Domain:** unimedai.com.ng (WhoGoHost), pointed at Render under Settings > Custom Domains.
+
+Every push to `main` redeploys the site. Full steps, environment variables and first-time setup are in [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
 
 ## Around the screening
 
@@ -122,3 +139,26 @@ Admin dashboard, then **Warning-sign rules** and **First-aid guides**: a clinici
 ## Security and privacy
 
 Scrypt password hashing, CSRF protection, a strict Content Security Policy, per-endpoint rate limits, role-based access, Fernet encryption of free-text health data at rest, consent records for every share, licence documents stored privately in the database (checked by file signature, downloadable only by admins, every download audited), break-glass access (with a recorded reason) for admins viewing medical details, an append-only audit log, and full account deletion. Designed against the Nigeria Data Protection Act 2023.
+
+## Team
+
+Group 13, GES 311 Venture Creation, University of Medical Sciences, Ondo.
+
+| Name | Role |
+|---|---|
+| Arifalo Timothy Moyinoluwa | Group Leader / Lead Developer |
+| Olawoye Ayomide Excel | The Business |
+| Ogbuagu Kingsley Chibueze | The Business |
+| Oke Korede Victor | The Market |
+| Imasuen Praise Oyenmwosa | The Market |
+| Iluyomade Adewale David | The Future |
+| Imasuen Perfect Aiyevbosa | The Future |
+| Ogede Enoch Kolade | The Finances |
+| Akintunde David Precious | The Finances |
+| Olowolayemo Jesupemi Victory | Supporting Documentation |
+
+The website and Android app were designed and built by Arifalo Timothy Moyinoluwa.
+
+## Acknowledgements
+
+We thank our GES 311 lecturer, Dr. Babatunde, for his guidance throughout the course. The name UNIMED AI was his suggestion. The full acknowledgements are on the website at [/acknowledgements/](https://unimedai.com.ng/acknowledgements/).

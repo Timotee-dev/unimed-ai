@@ -1,6 +1,6 @@
 // Builds the app's web files (mobile/www) from the website in ../frontend.
 //
-//   UNIMED_API_URL=https://your-site.onrender.com npm run build
+//   UNIMED_API_URL=https://unimedai.com.ng npm run build
 //
 // What changes compared with the website:
 //  * runtime-config.js points the API at the live server and turns on app mode
@@ -18,7 +18,7 @@ const root = join(here, "..");
 const site = join(root, "..", "frontend");
 const www = join(root, "www");
 
-const api = (process.env.UNIMED_API_URL || "https://unimed-ai.onrender.com").replace(/\/+$/, "");
+const api = (process.env.UNIMED_API_URL || "https://unimedai.com.ng").replace(/\/+$/, "");
 if (!/^https:\/\/[^/]+$/.test(api)) {
   console.error(`UNIMED_API_URL must be an https address with no path, like https://unimed-ai.onrender.com (got "${api}").`);
   process.exit(1);

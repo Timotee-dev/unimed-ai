@@ -69,7 +69,7 @@ export function publicShell() {
           el("h4", { text: "In an emergency" }),
           el("p", {}, "Call ", el("a", { href: "#", "data-line": "", text: "the UNIMED Health Line" }), " or go to the nearest hospital. For infectious disease advice, call the NCDC on ", el("a", { href: "tel:6232", text: "6232" }), ".")),
         el("div", {}, el("h4", { text: "UNIMED AI" }), el("ul", {},
-          [["/how-it-works/", "How it works"], ["/features/", "Features"], ["/about/", "About the project"], ["/contact/", "Contact"]].map(([h, t]) => el("li", {}, el("a", { href: h, text: t }))))),
+          [["/how-it-works/", "How it works"], ["/features/", "Features"], ["/about/", "About the project"], ["/acknowledgements/", "Acknowledgements"], ["/contact/", "Contact"]].map(([h, t]) => el("li", {}, el("a", { href: h, text: t }))))),
         el("div", {}, el("h4", { text: "Your data" }), el("ul", {},
           [["/privacy/", "Privacy notice"], ["/terms/", "Terms of use"], ["/delete-account/", "Delete your account"], ["/safety/", "Limits of screening"]].map(([h, t]) => el("li", {}, el("a", { href: h, text: t })))))),
       el("div", { class: "footer-note" },

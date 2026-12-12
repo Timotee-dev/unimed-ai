@@ -1,16 +1,10 @@
 # Render Blueprint: in Render, choose New > Blueprint and pick this repository.
-# It creates the database and the website together. See docs/DEPLOYMENT.md.
-databases:
-  - name: unimed-ai-db
-    plan: free
-    databaseName: unimed_ai
-    user: unimed_ai
-
+# The database is on Supabase; paste its connection string when Render asks. See docs/DEPLOYMENT.md.
 services:
   - type: web
     name: unimed-ai
     runtime: python
-    plan: free
+    plan: standard
     rootDir: backend
     buildCommand: pip install -r requirements.txt && python manage.py collectstatic --noinput
     startCommand: python manage.py migrate && python manage.py load_knowledge && python manage.py train_screening_model --activate && gunicorn config.wsgi --bind 0.0.0.0:$PORT --workers 2 --timeout 120
@@ -19,10 +13,15 @@ services:
         value: "false"
       - key: SECRET_KEY
         generateValue: true
+      # Supabase > Connect > Session pooler connection string (works over IPv4 from Render).
       - key: DATABASE_URL
-        fromDatabase:
-          name: unimed-ai-db
-          property: connectionString
+        sync: false
+      - key: ALLOWED_HOSTS
+        value: unimedai.com.ng,www.unimedai.com.ng
+      - key: CSRF_TRUSTED_ORIGINS
+        value: https://unimedai.com.ng,https://www.unimedai.com.ng
+      - key: SITE_URL
+        value: https://unimedai.com.ng
       # Paste a key made with:
       #   python -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())"
       # and keep a copy somewhere safe. Losing it makes saved health details unreadable.
@@ -33,3 +32,16 @@ services:
       # The health line's phone number, once the school confirms it.
       - key: EMERGENCY_LINE_PHONE
         sync: false
+      # Brevo SMTP, for verification and password-reset emails.
+      - key: EMAIL_BACKEND
+        value: django.core.mail.backends.smtp.EmailBackend
+      - key: EMAIL_HOST
+        value: smtp-relay.brevo.com
+      - key: EMAIL_PORT
+        value: "587"
+      - key: EMAIL_HOST_USER
+        sync: false
+      - key: EMAIL_HOST_PASSWORD
+        sync: false
+      - key: DEFAULT_FROM_EMAIL
+        value: UNIMED AI <no-reply@unimedai.com.ng>

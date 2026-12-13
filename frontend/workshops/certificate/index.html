@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Certificate of attendance | UNIMED AI</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0e2a47">
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/atkinson-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/atkinson-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/main.css">
+</head>
+<body class="cert-page">
+  <div class="cert-bar no-print">
+    <a href="/workshops/">Back to workshops</a>
+    <button class="btn btn-small" type="button" id="print" hidden>Print or save as PDF</button>
+  </div>
+  <main id="main">
+    <p id="cert-msg" class="wrap muted" style="padding:3rem 0">Loading your certificate...</p>
+    <article class="cert" id="cert" hidden>
+      <header class="cert-head">
+        <span class="cert-logo" id="cert-logo"></span>
+        <span>UNIMED AI<br><small>First-aid training</small></span>
+      </header>
+      <h1 class="cert-title">Certificate of attendance</h1>
+      <p class="cert-line">This certifies that</p>
+      <p class="cert-name" id="c-name"></p>
+      <p class="cert-line" id="c-body"></p>
+      <p class="cert-topics" id="c-topics"></p>
+      <footer class="cert-foot">
+        <div><span class="cert-sign"></span><b id="c-trainer"></b><small>Trainer</small></div>
+        <div><span class="cert-sign"></span><b>For UNIMED AI</b><small>Group 13, University of Medical Sciences, Ondo</small></div>
+        <div class="cert-no"><small>Certificate no.</small><b id="c-no"></b></div>
+      </footer>
+      <p class="cert-note">This certificate records attendance at a basic first-aid workshop. It is not a clinical qualification.</p>
+    </article>
+  </main>
+  <script type="module" src="/assets/js/pages/certificate.js"></script>
+</body>
+</html>

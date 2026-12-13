@@ -404,7 +404,119 @@ async function outbreaks() {
   ];
 }
 
-const TABS = { overview, verifications, users, screenings, models, rules, guides, translations, facilities, outbreaks, questions, reports, messages, audit };
+// ---------- workshops ----------
+const naira = (n) => `₦${Number(n || 0).toLocaleString("en-NG")}`;
+const localInput = (iso) => {
+  if (!iso) return "";
+  const d = new Date(iso);
+  return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
+};
+
+function workshopForm(w, onSaved) {
+  w = w || { title: "First-aid workshop", starts_at: "", duration_minutes: 120, venue: "", topics: "CPR, choking, bleeding, burns and the recovery position", capacity: 25, price: 3000, trainer: "", is_published: true };
+  const id = (k) => `ws-${w.id || "new"}-${k}`;
+  const field = (key, label, attrs = {}) => {
+    const node = el("input", { id: id(key), class: "input", value: key === "starts_at" ? localInput(w[key]) : (w[key] ?? ""), ...attrs });
+    return { key, node, wrap: el("div", { class: "field" }, el("label", { for: id(key), text: label }), node) };
+  };
+  const fields = [field("title", "Title", { required: true }), field("starts_at", "Date and start time", { type: "datetime-local", required: true }),
+    field("duration_minutes", "Length (minutes)", { type: "number", min: 15, step: 15 }), field("venue", "Venue", { required: true, placeholder: "e.g. Health Centre training room" }),
+    field("topics", "Topics"), field("capacity", "Places", { type: "number", min: 1 }), field("price", "Price per place (₦)", { type: "number", min: 0, step: 100 }),
+    field("trainer", "Trainer (printed on certificates)", { placeholder: "e.g. Nurse A. Bello, UNIMED Health Centre" })];
+  const shown = el("input", { type: "checkbox", checked: !!w.is_published });
+  const save = el("button", { class: "btn btn-small", type: "submit", text: w.id ? "Save changes" : "Add workshop" });
+  const form = el("form", { class: "facility-form" }, fields.map((x) => x.wrap),
+    el("label", { class: "check" }, shown, el("span", { text: "Show on the Workshops page" })),
+    el("div", { class: "row" }, save, w.id ? el("button", { class: "btn btn-quiet btn-small", type: "button", text: "Delete", onclick: async () => {
+      if (!(await confirmDialog({ title: `Delete ${w.title}?`, body: "Only workshops with no bookings can be deleted.", confirm: "Delete", danger: true }))) return;
+      try { await del(`/workshops/admin/${w.id}/`); toast("Workshop deleted."); onSaved(); } catch (err) { toast(err.message, "error"); }
+    } }) : null));
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const body = { is_published: shown.checked };
+    for (const x of fields) {
+      const v = x.node.value.trim();
+      body[x.key] = x.key === "starts_at" ? (v ? new Date(v).toISOString() : null) : x.node.type === "number" ? Number(v) : v;
+    }
+    try {
+      if (w.id) await patch(`/workshops/admin/${w.id}/`, body); else await post("/workshops/admin/", body);
+      toast(w.id ? "Changes saved." : "Workshop added.");
+      onSaved();
+    } catch (err) { toast(err.message, "error"); }
+  });
+  return form;
+}
+
+const BOOKING_ACTIONS = {
+  pending: [["Paid in cash", { status: "paid", payment_method: "cash" }], ["Paid by transfer", { status: "paid", payment_method: "transfer" }], ["Cancel", { status: "cancelled" }]],
+  paid: [["Attended", { status: "attended" }], ["Cancel", { status: "cancelled" }]],
+  attended: [["Undo attendance", { status: "paid" }]],
+  cancelled: [["Restore", { status: "pending" }]],
+};
+
+async function workshopBookings(w, box) {
+  const bookings = await get(`/workshops/admin/${w.id}/bookings/`);
+  const reload = () => workshopBookings(w, box).catch((err) => toast(err.message, "error"));
+  const act = (b, body, label) => async () => {
+    if (body.status === "cancelled" && !(await confirmDialog({ title: `Cancel ${b.full_name}'s place?`, body: "The place becomes free for someone else.", confirm: "Cancel place", danger: true }))) return;
+    try { await patch(`/workshops/admin/bookings/${b.id}/`, body); toast(`${b.full_name}: ${label.toLowerCase()}.`); reload(); } catch (err) { toast(err.message, "error"); }
+  };
+  mount(box,
+    el("div", { class: "row-between", style: "margin:1rem 0 .75rem" },
+      el("b", { text: `${bookings.filter((b) => b.status !== "cancelled").length} of ${w.capacity} places taken` }),
+      bookings.length ? el("a", { class: "btn btn-quiet btn-small", href: `/api/workshops/admin/${w.id}/bookings/?export=csv`, text: "Download list (CSV)" }) : null),
+    bookings.length ? table(["Reference", "Name", "Phone", "Status", "Paid", ""], bookings.map((b) => el("tr", {},
+      el("td", { class: "small", style: "white-space:nowrap", text: b.reference }),
+      el("td", {}, el("b", { text: b.full_name }), b.email ? [el("br"), el("span", { class: "small muted", text: b.email })] : null),
+      el("td", { class: "small" }, el("a", { href: `tel:${b.phone}`, text: b.phone })),
+      el("td", {}, el("span", { class: `badge${b.status === "paid" || b.status === "attended" ? " badge-ok" : ""}`, style: "white-space:nowrap", text: b.status_label })),
+      el("td", { class: "small num", text: b.amount_paid ? `${naira(b.amount_paid)}${b.payment_method ? `, ${b.payment_method}` : ""}` : "" }),
+      el("td", {}, el("div", { class: "row", style: "gap:.35rem" }, (BOOKING_ACTIONS[b.status] || []).map(([label, body]) =>
+        el("button", { class: "btn btn-quiet btn-small", type: "button", text: label, onclick: act(b, body, label) }))))))) :
+      el("p", { class: "muted", text: "No bookings yet." }));
+}
+
+async function workshops() {
+  const data = await get("/workshops/admin/");
+  const reload = async () => mount(panel, await workshops());
+  const editorTitle = el("b", { text: "Add a workshop" });
+  const editorBody = el("div", {}, workshopForm(null, reload));
+  const editor = el("details", { class: "panel", style: "margin-bottom:1rem" }, el("summary", {}, editorTitle), editorBody);
+  const edit = (w) => () => {
+    editorTitle.textContent = `Edit ${w.title}, ${formatDate(w.starts_at)}`;
+    mount(editorBody, workshopForm(w, reload), el("button", { class: "btn btn-quiet btn-small", type: "button", style: "margin-top:.75rem", text: "Cancel", onclick: reload }));
+    editor.open = true;
+    editor.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+  const totals = data.reduce((t, w) => ({ booked: t.booked + w.seats_taken, attended: t.attended + w.attended, money: t.money + w.money_received }), { booked: 0, attended: 0, money: 0 });
+  return [
+    el("p", { class: "muted", text: "Students book from the Workshops page and pay in cash at the workshop or by bank transfer. Mark each person as paid when the money arrives, and as attended at the end of the session; attended people can then print their certificate with their booking reference." }),
+    el("div", { class: "stats", style: "margin-bottom:1rem" },
+      el("div", { class: "stat" }, el("b", { text: String(data.length) }), el("span", { text: "Workshops" })),
+      el("div", { class: "stat" }, el("b", { text: String(totals.booked) }), el("span", { text: "Places booked" })),
+      el("div", { class: "stat" }, el("b", { text: String(totals.attended) }), el("span", { text: "Attended" })),
+      el("div", { class: "stat" }, el("b", { text: naira(totals.money) }), el("span", { text: "Money received" }))),
+    editor,
+    data.length ? el("div", {}, data.map((w) => {
+      const box = el("div");
+      const open = el("button", { class: "btn btn-small", type: "button", text: "Bookings" });
+      open.addEventListener("click", () => {
+        if (box.childElementCount) { box.replaceChildren(); return; }
+        mount(box, el("p", { class: "loading", text: "Loading..." }));
+        workshopBookings(w, box).catch((err) => mount(box, el("div", { class: "form-error", text: err.message })));
+      });
+      return el("section", { class: "panel", style: "margin-bottom:.75rem" },
+        el("div", { class: "row-between" },
+          el("div", {}, el("b", { text: `${formatDateTime(w.starts_at)}, ${w.venue}` }), " ",
+            w.is_published ? null : el("span", { class: "badge", text: "Hidden" }),
+            el("br"), el("span", { class: "small muted", text: `${w.title}. ${naira(w.price)} a place. ${w.seats_taken} of ${w.capacity} booked, ${w.paid} paid, ${w.attended} attended. ${naira(w.money_received)} received.` })),
+          el("div", { class: "row", style: "gap:.4rem" }, open, el("button", { class: "btn btn-quiet btn-small", type: "button", text: "Edit", onclick: edit(w) }))),
+        box);
+    })) : el("div", { class: "empty" }, el("p", { text: "No workshops yet. Add the first date above and it appears on the Workshops page straight away." })),
+  ];
+}
+
+const TABS = { overview, verifications, users, screenings, models, rules, guides, translations, facilities, workshops, outbreaks, questions, reports, messages, audit };
 
 async function show(name) {
   $$("#admin-tabs button").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.tab === name)));

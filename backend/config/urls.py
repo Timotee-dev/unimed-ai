@@ -18,6 +18,7 @@ urlpatterns = [
     path("api/admin/", include("apps.analytics.urls")),
     path("api/care/", include("apps.care.urls")),
     path("api/surveillance/", include("apps.surveillance.urls")),
+    path("api/workshops/", include("apps.workshops.urls")),
 ]
 
 if settings.DEBUG:

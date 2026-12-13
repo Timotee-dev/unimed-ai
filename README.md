@@ -36,6 +36,7 @@ unimed_ai/
       analytics/            administrator API (dashboard, verification, models, rules, guides, translations, audit)
       care/                 hospitals, clinics and pharmacies for Find care
       surveillance/         campus areas and outbreak watch
+      workshops/            paid first-aid workshops: dates, bookings, payments, certificates
       audit/                append-only audit log
       core/                 encryption fields, permissions, security headers, test helpers
   frontend/                 every page and asset, served by Django at the site root
@@ -97,7 +98,7 @@ Training writes an evaluation report to `docs/model-reports/`. The latest one is
 
 ## Android app
 
-The `mobile/` folder turns the website into an Android app with Capacitor. GitHub builds it (no Android Studio needed); see [docs/ANDROID.md](docs/ANDROID.md). Each push builds a test APK and a signed AAB for Google Play. The app talks to the live site at https://unimedai.com.ng.
+The `mobile/` folder turns the website into an Android app with Capacitor. GitHub builds it (no Android Studio needed); see [docs/ANDROID.md](docs/ANDROID.md). Each push builds a test APK and, once the upload key is set, the signed release APK. The app talks to the live site at https://unimedai.com.ng and is offered as a free download at https://unimedai.com.ng/download/ (put the signed release APK in `frontend/downloads/unimed-ai.apk`; steps in ANDROID.md).
 
 ## Deploying
 
@@ -120,6 +121,8 @@ Every push to `main` redeploys the site. Full steps, environment variables and f
 * **Show this to the nurse** (`/app/screening/summary/`): a one-page, printable summary of the screening and the first aid given.
 * **Tap where it hurts**: a body map on the new-screening page that narrows the symptom list to that part of the body.
 * **Speak instead of typing**: voice input on the symptom box, using the browser's own speech recognition (Chrome on Android supports it; the button hides where it isn't available).
+* **First-aid workshops** (`/workshops/`): students pick a date and book with their name and phone number, then pay in cash at the workshop or by bank transfer. Admins add dates, mark people as paid and attended, and download the list as CSV under Admin > Workshops. Anyone marked attended can print a certificate with their booking reference and phone number.
+* **Android download** (`/download/`): the APK with install steps; it says "coming soon" until the file is uploaded.
 * **Pidgin and Yoruba guides**: translations are written in the admin page and only shown once a fluent speaker and a clinician have both checked them. Ten Pidgin drafts are included to start from.
 
 First aid, SOS, Medical ID and Find care all work offline after one visit.
@@ -161,4 +164,4 @@ The website and Android app were designed and built by Arifalo Timothy Moyinoluw
 
 ## Acknowledgements
 
-We thank our GES 311 lecturer, Dr. Babatunde, for his guidance throughout the course. The name UNIMED AI was his suggestion. The full acknowledgements are on the website at [/acknowledgements/](https://unimedai.com.ng/acknowledgements/).
+We thank our GES 311 lecturers, Dr Babatunde S. Asenuga and Dr. Rachel A. Ololade, for their guidance throughout the course. The name UNIMED AI was his suggestion. The full acknowledgements are on the website at [/acknowledgements/](https://unimedai.com.ng/acknowledgements/).

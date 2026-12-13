@@ -45,3 +45,6 @@ services:
         sync: false
       - key: DEFAULT_FROM_EMAIL
         value: UNIMED AI <no-reply@unimedai.com.ng>
+      # Optional: shown after a workshop booking, e.g. the group's bank details. Empty = cash at the workshop or transfer on confirmation.
+      - key: WORKSHOP_PAYMENT_INSTRUCTIONS
+        sync: false

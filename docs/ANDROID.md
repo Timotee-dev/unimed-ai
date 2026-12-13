@@ -39,9 +39,25 @@ You don't need Android Studio. GitHub builds the app every time `mobile/` or `fr
 2. **Add the upload key once.** Add the four secrets listed in the upload key's `README-upload-key.txt` (Settings > Secrets and variables > Actions > Secrets). Keep the `.jks` file and its password outside the repository.
 3. **Download the build.** Open the finished run under Actions. At the bottom, under Artifacts:
    * `unimed-ai-test-apk-…`: an APK to install straight onto a phone for testing (allow "install unknown apps" when asked).
-   * `unimed-ai-play-store-…`: `app-release.aab` is the file you upload to Google Play. It only appears once the upload key secrets are set.
+   * `unimed-ai-release-…`: `app-release.apk` is the signed file for the website's download page, and `app-release.aab` is the Google Play bundle if the team ever uses Play. It only appears once the upload key secrets are set.
 
 Each build's version number is the GitHub run number, so every upload to Google Play is automatically higher than the last.
+
+## Offering the app on the website
+
+The app is distributed from the website's download page, [unimedai.com.ng/download/](https://unimedai.com.ng/download/), not from Google Play. The page checks for `frontend/downloads/unimed-ai.apk`: if the file is there it shows the download button with the file size and date; if not, it tells visitors the app is coming soon.
+
+To publish a new version:
+
+1. Run the **Android app** workflow (or wait for the build after a push) and download the `unimed-ai-release-…` artifact. It is only made when the upload key secrets are set.
+2. Unzip it and rename `app-release.apk` to `unimed-ai.apk`.
+3. Put it in `frontend/downloads/`, replacing the old file, then commit and push. Render redeploys and the download page shows the new date.
+
+Always use the **release** APK signed with the team's upload key. Android only installs an update over the old app when both are signed with the same key, so never put the test APK (`app-debug.apk`) on the website, and never lose the `.jks` file.
+
+`frontend/downloads/` is left out of the app's own files by `build-www.mjs`, so the app never contains a copy of itself.
+
+From 2027 Google requires apps installed outside the Play Store to come from a verified developer on certified Android phones. Register the app's package name (`com.unimedai.health`) and signing key at [developer.android.com/developer-verification](https://developer.android.com/developer-verification) before then.
 
 ## Building on your own computer (optional)
 

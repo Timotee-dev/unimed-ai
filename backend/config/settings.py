@@ -68,6 +68,7 @@ INSTALLED_APPS = [
     "apps.analytics",
     "apps.care",
     "apps.surveillance",
+    "apps.workshops",
 ]
 
 MIDDLEWARE = [
@@ -165,6 +166,8 @@ REST_FRAMEWORK = {
         "auth": os.environ.get("THROTTLE_AUTH", "30/minute"),
         "screening": os.environ.get("THROTTLE_SCREENING", "30/hour"),
         "contact": "5/hour",
+        "booking": "10/hour",
+        "booking_lookup": "60/hour",
     },
     "EXCEPTION_HANDLER": "apps.core.exceptions.api_exception_handler",
 }
@@ -228,3 +231,9 @@ LOGGING = {
     "handlers": {"console": {"class": "logging.StreamHandler"}},
     "root": {"handlers": ["console"], "level": os.environ.get("LOG_LEVEL", "INFO")},
 }
+
+# Shown after a workshop booking, e.g. bank details. Leave empty for the default (cash at the workshop or transfer).
+WORKSHOP_PAYMENT_INSTRUCTIONS = os.environ.get("WORKSHOP_PAYMENT_INSTRUCTIONS", "")
+
+# Android app download served from frontend/downloads/
+WHITENOISE_MIMETYPES = {".apk": "application/vnd.android.package-archive"}

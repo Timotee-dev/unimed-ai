@@ -9,6 +9,7 @@
 //    launcher that opens the right page (see app-files/assets/js/app-launch.js).
 //  * Every page loads app-native.js for the back button and notification taps.
 //  * The service worker is left out: the app already has every page on the phone.
+//  * frontend/downloads/ (the APK offered on the website) is left out too.
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -25,7 +26,9 @@ if (!/^https:\/\/[^/]+$/.test(api)) {
 }
 
 rmSync(www, { recursive: true, force: true });
-cpSync(site, www, { recursive: true, filter: (src) => !src.endsWith("sw.js") });
+// Leave out the service worker and the downloadable APK itself (the app must not contain a copy of itself).
+const skip = (src) => src.endsWith("sw.js") || /[\\/]downloads([\\/]|$)/.test(src);
+cpSync(site, www, { recursive: true, filter: (src) => !skip(src) });
 cpSync(join(root, "app-files"), www, { recursive: true });
 
 mkdirSync(join(www, "welcome"), { recursive: true });

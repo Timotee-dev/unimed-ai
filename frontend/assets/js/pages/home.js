@@ -1,8 +1,12 @@
 import { post } from "../api.js";
+import { IS_APP } from "../runtime-config.js";
 import { publicShell } from "../shell.js";
 import { $, el, mount } from "../ui.js";
 
 publicShell();
+
+// The app is already installed, so the "Get the Android app" box is only for the website.
+if (IS_APP) document.querySelectorAll("[data-web-only]").forEach((n) => n.remove());
 
 const text = $("#try-text");
 const out = $("#try-out");

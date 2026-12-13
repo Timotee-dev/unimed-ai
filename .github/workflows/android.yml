@@ -89,11 +89,11 @@ jobs:
           name: unimed-ai-test-apk-1.0.${{ github.run_number }}
           path: mobile/android/app/build/outputs/apk/debug/app-debug.apk
 
-      - name: Keep the Play Store bundle
+      - name: Keep the signed release (website APK and Play bundle)
         if: env.HAS_UPLOAD_KEY == 'true'
         uses: actions/upload-artifact@v5
         with:
-          name: unimed-ai-play-store-1.0.${{ github.run_number }}
+          name: unimed-ai-release-1.0.${{ github.run_number }}
           path: |
             mobile/android/app/build/outputs/bundle/release/app-release.aab
             mobile/android/app/build/outputs/apk/release/app-release.apk

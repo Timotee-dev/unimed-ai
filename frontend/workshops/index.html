@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>First-aid workshops | UNIMED AI</title>
+  <meta name="description" content="Book a place on a hands-on UNIMED AI first-aid workshop: CPR, choking, bleeding and burns.">
+  <meta name="theme-color" content="#0e2a47">
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="preload" href="/assets/fonts/atkinson-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/atkinson-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/main.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header id="site-header"></header>
+  <main id="main">
+
+<div class="wrap page-head">
+  <h1>First-aid workshops</h1>
+  <p class="lede">Two hours of practice with a trainer: CPR on a manikin, choking, bleeding, burns and the recovery position. Everyone who attends gets a certificate.</p>
+</div>
+
+<div class="wrap split" style="padding-bottom:4rem">
+  <div>
+    <h2 style="margin-top:0;font-size:var(--step-2)">Book a place</h2>
+    <div id="workshop-list"><p class="muted">Loading dates...</p></div>
+    <form id="book-form" class="panel" novalidate hidden style="margin-top:1rem">
+      <div class="form-error" role="alert" tabindex="-1" hidden></div>
+      <div class="field"><label for="b-name">Full name</label><span class="hint">As it should appear on your certificate.</span><input class="input" id="b-name" name="full_name" required autocomplete="name" maxlength="120"></div>
+      <div class="field"><label for="b-phone">Phone number</label><span class="hint">The team calls this number to confirm your place.</span><input class="input" id="b-phone" name="phone" type="tel" inputmode="tel" required autocomplete="tel" placeholder="0803 123 4567"></div>
+      <div class="field"><label for="b-email">Email <span class="subtle">(optional)</span></label><span class="hint">For a copy of your booking.</span><input class="input" id="b-email" name="email" type="email" autocomplete="email"></div>
+      <div class="sr-only" aria-hidden="true"><label for="b-website">Leave this empty</label><input id="b-website" name="website" tabindex="-1" autocomplete="off"></div>
+      <p style="margin-top:1.25rem"><button class="btn" type="submit">Book my place</button></p>
+    </form>
+    <div id="book-done" hidden></div>
+  </div>
+
+  <div>
+    <div class="prose">
+      <h2 style="margin-top:0;font-size:var(--step-2)">How it works</h2>
+      <ol class="steps">
+        <li>Choose a date and book. You get a booking reference straight away.</li>
+        <li>Pay in cash at the start of the workshop, or by bank transfer when the team calls to confirm. Online card payment is coming later.</li>
+        <li>Come to the venue on time. Gloves and manikins are provided.</li>
+        <li>After the workshop, use your reference to view and print your certificate.</li>
+      </ol>
+    </div>
+
+    <form id="lookup-form" class="panel panel-mist" novalidate style="margin-top:1.5rem">
+      <h2 style="margin-top:0">Already booked?</h2>
+      <p class="muted">Check your booking or get your certificate.</p>
+      <div class="form-error" role="alert" tabindex="-1" hidden></div>
+      <div class="field"><label for="l-ref">Booking reference</label><input class="input" id="l-ref" name="ref" required placeholder="WS-ABC234" autocapitalize="characters"></div>
+      <div class="field"><label for="l-phone">Phone number used to book</label><input class="input" id="l-phone" name="phone" type="tel" inputmode="tel" required></div>
+      <p style="margin-top:1.25rem"><button class="btn btn-quiet" type="submit">Check booking</button></p>
+      <div id="lookup-result"></div>
+    </form>
+  </div>
+</div>
+
+  </main>
+  <footer id="site-footer"></footer>
+  <script type="module" src="/assets/js/pages/workshops.js"></script>
+</body>
+</html>

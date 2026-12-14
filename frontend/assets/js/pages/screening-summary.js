@@ -59,7 +59,7 @@ try {
     el("dl", { class: "kv" },
       row("Urgency", URGENCY[r.urgency].label),
       r.warning_signs.length ? row("Warning signs", r.warning_signs.map((w) => w.label).join("; ")) : null,
-      r.ai_findings.length ? row("Patterns matched (AI)", r.ai_findings.map((f) => `${f.label} (${f.strength_label.toLowerCase()})`).join("; ")) : null,
+      r.ai_findings.length ? row("For the health worker: patterns matched (not a diagnosis)", r.ai_findings.map((f) => `${f.label} (${f.strength_label.toLowerCase()})`).join("; ")) : null,
       r.risk_factors.length ? row("Risk factors", r.risk_factors.join("; ")) : null,
       row("Model", `${r.model.version || "knowledge-base scoring"}, ${r.model.clinically_validated ? "clinically validated" : "not yet clinically validated"}`)),
 

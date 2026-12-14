@@ -87,19 +87,6 @@ function careNearby(r) {
     el("div", { class: "row" }, button, el("a", { href: "/care/", text: "See all places" })), list);
 }
 
-function findings(r) {
-  if (!r.ai_findings.length) return null;
-  return section("What the screening found",
-    el("p", { class: "small muted", text: "Patterns your answers resemble, from the screening model. These are possibilities, not a diagnosis." }),
-    r.ai_findings.map((f) => el("div", { class: "match" },
-      el("div", { class: "match-head" },
-        el("p", { class: "match-name", text: f.label }),
-        el("span", { class: "row", style: "gap:0" },
-          el("span", { class: "meter", "data-level": f.strength, "aria-hidden": "true" }, el("i"), el("i"), el("i")),
-          el("span", { class: "meter-label", text: f.strength_label }))),
-      f.explanation ? el("p", { class: "small muted", style: "margin:.35rem 0 0", text: f.explanation }) : null)));
-}
-
 function guidance(r) {
   const g = r.clinical_guidance;
   return [
@@ -231,7 +218,6 @@ function about(session) {
 
 function emergencyView(session, line) {
   const r = session.result;
-  const patterns = r.ai_findings;
   const crisis = r.kind === "crisis";
   return [
     el("div", { class: `emergency-screen${crisis ? " crisis-screen" : ""}`, role: "alert" },
@@ -242,14 +228,6 @@ function emergencyView(session, line) {
         el("a", { class: "btn", href: "/sos/", text: "Send my location to someone" })),
       el("ol", {}, r.clinical_guidance.next_steps.map((s) => el("li", { text: s })))),
     firstAid(r, "While you wait for help"),
-    patterns.length ? el("section", { class: "panel", style: "margin-top:1.5rem" },
-      el("h2", { text: "What else your answers resemble" }),
-      el("p", { class: "small muted", text: `Your symptoms also match the pattern${patterns.length > 1 ? "s" : ""} below. Even if one of these turns out to be the cause, the warning sign above still needs urgent care. Severe malaria, for example, is itself an emergency.` }),
-      patterns.map((f) => el("div", { class: "match" },
-        el("div", { class: "match-head" },
-          el("p", { class: "match-name", text: f.label }),
-          el("span", { class: "row", style: "gap:0" }, el("span", { class: "meter", "data-level": f.strength, "aria-hidden": "true" }, el("i"), el("i"), el("i")), el("span", { class: "meter-label", text: f.strength_label }))),
-        f.explanation ? el("p", { class: "small muted", style: "margin:.35rem 0 0", text: f.explanation }) : null))) : null,
     el("div", { class: "result-grid" },
       el("div", { class: "stack", style: "--gap:1.5rem" }, warnings({ ...r, warning_signs: r.warning_signs.filter((w) => w.label !== r.headline) }), reported(session)),
       el("div", { class: "stack", style: "--gap:1.5rem" }, careNearby(r), followUp(session), about(session),
@@ -272,7 +250,7 @@ function normalView(session) {
     firstAid(r, "First aid: what to do now"),
     el("h2", { style: "font-size:var(--step-3);margin-top:2.5rem", text: "About your result" }),
     el("div", { class: "result-grid", style: "margin-top:1rem" },
-      el("div", { class: "stack", style: "--gap:1.5rem" }, guidance(r), findings(r)),
+      el("div", { class: "stack", style: "--gap:1.5rem" }, guidance(r)),
       el("div", { class: "stack", style: "--gap:1.5rem" }, careNearby(r), warnings(r), reported(session), reviewPanel(session), about(session))),
     el("p", { class: "row", style: "margin-top:2rem" }, el("a", { class: "btn", href: "/app/screening/new/", text: "Start another screening" }), el("a", { class: "btn btn-quiet", href: "/app/", text: "Back to home" })),
   ];

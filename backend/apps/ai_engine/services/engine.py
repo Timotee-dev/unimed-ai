@@ -29,10 +29,6 @@ def _join(items):
     return ", ".join(items[:-1]) + " and " + items[-1]
 
 
-def _lower_first(name):
-    return name[:1].lower() + name[1:]
-
-
 def _bump(level, steps=1, cap="urgent"):
     idx = min(LEVELS.index(level) + steps, LEVELS.index(cap))
     return LEVELS[max(idx, LEVELS.index(level))]
@@ -245,7 +241,7 @@ def assess(known, ctx):
         reasons.append("you rated your symptoms as severe")
     if DURATION_MIN_DAYS.get(ctx.get("duration"), 0) > top.duration[1]:
         urgency = _bump(urgency)
-        reasons.append(f"they have lasted longer than {_lower_first(top.name)} usually does")
+        reasons.append("they have lasted longer than expected")
     risk_factors = []
     if ctx.get("is_pregnant"):
         risk_factors.append("You may be pregnant")
@@ -275,11 +271,17 @@ def assess(known, ctx):
     steps += [s for s in self_care if s not in steps]
 
     score = ranked[0][1]
-    if score >= 0.6:
-        headline = f"Your symptoms are most consistent with {_lower_first(top.name)}"
-    else:
-        headline = f"Your symptoms may fit {_lower_first(top.name)}, but other causes are possible"
-    explanation = top.summary
+    # First aid, not diagnosis: the result never names an illness. The likely patterns stay in
+    # `indicators` for the engine trace, staff and clinicians, and drive the first-aid advice.
+    headline = {
+        "self_care": "Here's how to look after yourself",
+        "see_soon": "Here's what to do until you're seen",
+        "urgent": "Get seen today. Here's what to do in the meantime",
+    }.get(urgency, "Here's what to do until you're seen")
+    explanation = (
+        "UNIMED AI doesn't tell you what illness you have. A health worker can, often with a quick test. "
+        "Until then, the steps below help you stay safe and feel better."
+    )
     if reasons:
         explanation += " We've raised the urgency because " + _join(reasons) + "."
 
